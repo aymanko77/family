@@ -3,28 +3,39 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>أبناء إبراهيم سليمان — آل البق وأبو النجا</title>
-<meta name="description" content="نبذة عن أبناء إبراهيم سليمان (آل البق وأبو النجا)" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234d6bfe'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'%3E%D8%A5%3C/text%3E%3C/svg%3E" />
+<title>ديوان عائلة أبناء إبراهيم سليمان البوقي — آل البق وأبو النجا</title>
+<meta name="description" content="ديوان عائلة أبناء إبراهيم سليمان البوقي (آل البق وأبو النجا) — النسب، شجرة العائلة، القيادات التعليمية، وصور العائلة" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f49c9'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'%3E%D8%A5%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#070b14; --card:#0f172a; --border:rgba(255,255,255,.08);
-    --text:#e8eefc; --muted:#94a3b8; --dim:#64748b;
-    --blue:#4d6bfe; --blue-2:#6d8bff; --blue-3:#9db0ff;
-    --green:#34d399; --red:#fb7185; --max:1120px;
+    --bg:#0d1526;
+    --bg-elev:#131f38;
+    --card:#162442;
+    --border:rgba(255,255,255,.09);
+    --text:#e8eefc;
+    --muted:#94a3b8;
+    --dim:#64748b;
+    --blue:#4d6bfe;
+    --blue-2:#6d8bff;
+    --blue-3:#9db0ff;
+    --gold:#fbbf24;
+    --gold-2:#d97706;
+    --green:#34d399;
+    --red:#fb7185;
+    --max:1120px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
     font-family:"Cairo",system-ui,sans-serif;
-    background:
-      radial-gradient(circle at 15% -5%,rgba(77,107,254,.20),transparent 40%),
-      radial-gradient(circle at 95% 10%,rgba(77,107,254,.10),transparent 40%),
-      var(--bg);
-    color:var(--text); line-height:1.85; overflow-x:hidden;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.85;
+    overflow-x:hidden;
+    padding-bottom:96px;
   }
   a{color:inherit;text-decoration:none}
   ul{list-style:none}
@@ -32,124 +43,163 @@
 
   header{
     position:sticky;top:0;z-index:100;
-    background:rgba(7,11,20,.82);
-    -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+    background:rgba(13,21,38,.95);
+    -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
     border-bottom:1px solid var(--border);
   }
   .nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.98rem}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.96rem}
   .brand-mark{
     width:36px;height:36px;border-radius:10px;
-    background:linear-gradient(135deg,var(--blue),#2f49c9);
-    box-shadow:0 0 22px rgba(77,107,254,.35);
+    background:linear-gradient(135deg,var(--blue),#243b9e);
+    box-shadow:0 0 18px rgba(77,107,254,.3);
     display:grid;place-items:center;color:#fff;font-weight:800;
   }
-  .nav-links{display:flex;align-items:center;gap:6px;font-size:.92rem}
-  .nav-links a{padding:8px 16px;border-radius:9px;color:var(--muted);transition:.2s;font-weight:600;cursor:pointer;}
-  .nav-links a:hover{color:var(--text);background:rgba(77,107,254,.12)}
-  .menu-btn{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text);font-size:1.2rem;cursor:pointer;}
+  .nav-links{display:flex;align-items:center;gap:4px;font-size:.88rem;flex-wrap:wrap}
+  .nav-links a{padding:8px 12px;border-radius:9px;color:var(--muted);transition:.2s;font-weight:600;cursor:pointer;}
+  .nav-links a:hover{color:#fff;background:rgba(77,107,254,.18)}
+  .menu-btn{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);font-size:1.2rem;cursor:pointer;}
 
-  .hero{padding:64px 0 34px;text-align:center}
+  /* ===== Hero + العداد ===== */
+  .hero{
+    padding:64px 0 42px;
+    text-align:center;
+    border-bottom:1px solid var(--border);
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 16px;border-radius:999px;
+    background:rgba(77,107,254,.14);
+    border:1px solid rgba(77,107,254,.38);
+    color:var(--blue-3);font-size:.8rem;font-weight:800;
+    margin-bottom:18px;letter-spacing:.2px;
+  }
   .hero h1{
-    font-size:clamp(1.7rem,4.3vw,2.7rem);font-weight:900;line-height:1.35;letter-spacing:-1px;
-    margin-bottom:10px;background:linear-gradient(180deg,#fff 25%,#b9c6ff 100%);
+    font-size:clamp(1.65rem,4.2vw,2.75rem);font-weight:900;line-height:1.35;letter-spacing:-.8px;
+    margin-bottom:12px;color:#fff;
+  }
+  .hero h1 span{
+    background:linear-gradient(180deg,#fff 25%,#c7d2fe 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .hero-subtitle{font-size:clamp(1rem,2vw,1.15rem);color:var(--blue-3);font-weight:700;margin-bottom:26px;}
-  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero-subtitle{
+    font-size:clamp(.96rem,1.9vw,1.12rem);
+    color:var(--blue-3);font-weight:700;margin-bottom:24px;
+    max-width:760px;margin-inline:auto;
+  }
 
+  .hero-counter-wrap{display:flex;justify-content:center;margin-bottom:26px;}
+  .counter-card{
+    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+    min-width:220px;padding:18px 34px;border-radius:20px;
+    background:var(--bg-elev);
+    border:1px solid rgba(251,191,36,.38);
+    box-shadow:0 14px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+    position:relative;overflow:hidden;
+  }
+  .counter-card::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.14),transparent 70%);
+    pointer-events:none;
+  }
+  .counter-label{font-size:.82rem;font-weight:700;color:var(--blue-3);margin-bottom:2px;}
+  .counter-number{
+    font-size:clamp(2rem,5vw,2.9rem);font-weight:900;line-height:1.1;
+    color:#fde68a;letter-spacing:-1px;font-variant-numeric:tabular-nums;
+    text-shadow:0 0 26px rgba(251,191,36,.28);
+  }
+  .counter-sub{font-size:.78rem;font-weight:700;color:var(--muted);margin-top:4px;}
+
+  .hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    padding:12px 26px;border-radius:11px;font-weight:700;font-size:.94rem;
+    padding:11px 22px;border-radius:11px;font-weight:700;font-size:.92rem;
     border:1px solid transparent;cursor:pointer;font-family:inherit;transition:.2s;white-space:nowrap;
   }
-  .btn-primary{background:linear-gradient(135deg,var(--blue),#3b55d9);color:#fff;box-shadow:0 8px 24px rgba(77,107,254,.3);}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(77,107,254,.45)}
-  .btn-ghost{border-color:rgba(77,107,254,.4);background:rgba(77,107,254,.08);color:#fff;}
-  .btn-ghost:hover{background:rgba(77,107,254,.18);border-color:rgba(77,107,254,.6)}
+  .btn-primary{background:linear-gradient(135deg,var(--blue),#324cc7);color:#fff;box-shadow:0 8px 22px rgba(77,107,254,.28);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(77,107,254,.42)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1302;box-shadow:0 8px 22px rgba(251,191,36,.25);}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(251,191,36,.4)}
+  .btn-ghost{border-color:rgba(77,107,254,.35);background:rgba(77,107,254,.08);color:#fff;}
+  .btn-ghost:hover{background:rgba(77,107,254,.18);border-color:rgba(77,107,254,.55)}
 
-  section{padding:52px 0;scroll-margin-top:80px}
-  .section-title{text-align:center;margin-bottom:36px}
+  section{padding:52px 0;scroll-margin-top:82px}
+  .section-title{text-align:center;margin-bottom:34px}
   .section-title h2{
-    display:inline-block;font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:900;letter-spacing:-.8px;
-    padding-bottom:14px;position:relative;background:linear-gradient(180deg,#fff 30%,#b9c6ff 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
+    display:inline-block;font-size:clamp(1.45rem,3.1vw,2rem);font-weight:900;letter-spacing:-.7px;
+    padding-bottom:14px;position:relative;color:#fff;
   }
   .section-title h2::after{
     content:"";position:absolute;bottom:0;right:50%;transform:translateX(50%);
-    width:56px;height:3px;border-radius:2px;
+    width:58px;height:3px;border-radius:2px;
     background:linear-gradient(90deg,transparent,var(--blue),transparent);
+  }
+  .section-title.gold h2::after{
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
   }
 
   .intro-box{
     max-width:900px;margin:0 auto;
-    background:
-      radial-gradient(circle at 15% 15%,rgba(77,107,254,.22),transparent 55%),
-      linear-gradient(180deg,rgba(15,23,42,.95),rgba(11,18,32,.95));
-    border:1px solid rgba(77,107,254,.4);border-right:5px solid var(--blue);
-    border-radius:18px;padding:36px 38px;
-    box-shadow:0 25px 70px rgba(0,0,0,.5),0 0 80px rgba(77,107,254,.15);
-    position:relative;overflow:hidden;
+    background:var(--bg-elev);
+    border:1px solid rgba(77,107,254,.32);border-right:4px solid var(--blue);
+    border-radius:18px;padding:34px 36px;
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
   }
-  .intro-box::before{
-    content:"";position:absolute;top:-100px;left:-80px;
-    width:320px;height:320px;border-radius:50%;
-    background:var(--blue);filter:blur(110px);opacity:.25;pointer-events:none;
-  }
-  .intro-box p{color:#e8eefc;font-size:clamp(1.02rem,1.9vw,1.15rem);line-height:2.15;margin-bottom:20px;position:relative;z-index:1;}
+  .intro-box p{color:#e8eefc;font-size:clamp(.98rem,1.8vw,1.1rem);line-height:2.15;margin-bottom:18px;}
   .intro-box p:last-child{margin-bottom:0}
   .intro-box strong{color:#fff;font-weight:800}
 
+  /* ===== شجرة العائلة ===== */
   .tree-wrap{max-width:960px;margin:0 auto;}
   .tree-legend{
     display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px;padding:14px;
-    background:rgba(77,107,254,.05);border:1px solid rgba(77,107,254,.2);border-radius:14px;
+    background:rgba(77,107,254,.06);border:1px solid rgba(77,107,254,.2);border-radius:14px;
   }
   .legend-item{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);font-weight:600;padding:4px 10px;}
-  .legend-box{width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,rgba(77,107,254,.35),rgba(77,107,254,.15));border:1px solid rgba(77,107,254,.6);flex:0 0 auto;}
+  .legend-box{width:16px;height:16px;border-radius:5px;background:rgba(77,107,254,.25);border:1px solid rgba(77,107,254,.6);flex:0 0 auto;}
   .legend-box.simple{width:10px;height:10px;border-radius:50%;background:var(--blue-2);border:none;}
 
   .ftree-root{text-align:center;margin-bottom:10px;}
   .root-avatar{
     width:76px;height:76px;border-radius:50%;
-    background:linear-gradient(135deg,var(--blue),#2f49c9);
-    box-shadow:0 0 0 7px rgba(77,107,254,.15),0 0 40px rgba(77,107,254,.5);
+    background:linear-gradient(135deg,var(--blue),#243b9e);
+    box-shadow:0 0 0 7px rgba(77,107,254,.14),0 0 36px rgba(77,107,254,.4);
     display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.8rem;margin:0 auto 12px;
   }
   .root-name{font-size:1.2rem;font-weight:900;color:#fff;letter-spacing:-.4px;}
   .root-sub{font-size:.85rem;color:var(--muted);margin-top:2px;font-weight:600;}
-  .root-connector{width:2px;height:26px;margin:14px auto;background:linear-gradient(180deg,var(--blue),rgba(77,107,254,.4));border-radius:2px;}
+  .root-connector{width:2px;height:26px;margin:14px auto;background:linear-gradient(180deg,var(--blue),rgba(77,107,254,.35));border-radius:2px;}
 
-  .main-branches{display:flex;flex-direction:column;gap:36px;}
+  .main-branches{display:flex;flex-direction:column;gap:34px;}
   .main-branch{
-    background:linear-gradient(180deg,rgba(15,23,42,.6),rgba(11,18,32,.6));
-    border:1px solid rgba(77,107,254,.25);border-radius:20px;padding:28px 24px 24px;position:relative;
+    background:var(--bg-elev);
+    border:1px solid rgba(77,107,254,.22);border-radius:20px;padding:28px 24px 24px;
   }
   .branch-header{
     display:flex;align-items:center;justify-content:center;gap:12px;padding-bottom:20px;margin-bottom:24px;
     border-bottom:1px dashed rgba(77,107,254,.25);
   }
   .branch-header .branch-name{
-    font-size:clamp(1.2rem,2.5vw,1.5rem);font-weight:900;color:#fff;letter-spacing:-.4px;
-    padding:8px 24px;background:linear-gradient(135deg,rgba(77,107,254,.5),rgba(77,107,254,.2));
-    border:1.5px solid rgba(77,107,254,.7);border-radius:12px;box-shadow:0 8px 24px rgba(77,107,254,.25);
+    font-size:clamp(1.2rem,2.5vw,1.48rem);font-weight:900;color:#fff;letter-spacing:-.4px;
+    padding:8px 24px;background:linear-gradient(135deg,rgba(77,107,254,.45),rgba(77,107,254,.18));
+    border:1.5px solid rgba(77,107,254,.65);border-radius:12px;
   }
   .branch-header .branch-role{font-size:.82rem;color:var(--blue-3);font-weight:700;padding:4px 12px;background:rgba(77,107,254,.15);border-radius:999px;}
 
   .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;}
   .person-card{
-    background:linear-gradient(180deg,rgba(17,28,51,.75),rgba(15,23,42,.75));
+    background:var(--card);
     border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden;transition:.25s;
   }
   .person-card:hover{border-color:rgba(77,107,254,.35)}
   .person-name{
     display:block;padding:14px 18px;font-size:1.05rem;font-weight:900;color:#fff;
-    background:linear-gradient(135deg,rgba(77,107,254,.45),rgba(77,107,254,.18));
-    border-bottom:1.5px solid rgba(77,107,254,.5);letter-spacing:-.2px;text-align:center;
+    background:linear-gradient(135deg,rgba(77,107,254,.4),rgba(77,107,254,.16));
+    border-bottom:1.5px solid rgba(77,107,254,.45);letter-spacing:-.2px;text-align:center;
   }
   .person-note{
     display:block;padding:6px 14px;font-size:.78rem;color:var(--blue-3);
-    background:rgba(77,107,254,.08);border-bottom:1px solid rgba(77,107,254,.2);
+    background:rgba(77,107,254,.08);border-bottom:1px solid rgba(77,107,254,.18);
     text-align:center;font-weight:600;
   }
   .person-body{padding:14px 16px 16px;}
@@ -165,12 +215,152 @@
   .tag.known{background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.35)}
   .tag.ended{background:rgba(251,113,133,.12);color:var(--red);border:1px solid rgba(251,113,133,.35)}
   .tag.none{background:rgba(148,163,184,.12);color:#cbd5e1;border:1px solid rgba(148,163,184,.3)}
+  .tag.rahma{background:rgba(251,191,36,.15);color:var(--gold);border:1px solid rgba(251,191,36,.4)}
 
   .sub-label{display:inline-block;color:var(--blue-3);font-size:.75rem;font-weight:800;margin-top:8px;margin-bottom:2px;padding:2px 8px;background:rgba(77,107,254,.10);border-radius:6px;}
 
+  /* ===== القيادات التعليمية ===== */
+  .pioneers-banner{
+    max-width:920px;margin:0 auto 32px;
+    background:var(--bg-elev);
+    border:1px solid rgba(251,191,36,.32);border-right:4px solid var(--gold);
+    border-radius:20px;padding:32px 34px;
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
+    text-align:center;
+  }
+  .pioneer-badge-top{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 18px;border-radius:999px;
+    background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.42);
+    color:#fde68a;font-size:.82rem;font-weight:800;margin-bottom:14px;
+  }
+  .pioneers-banner h3{
+    font-size:clamp(1.15rem,2.3vw,1.45rem);font-weight:900;color:#fff;margin-bottom:12px;line-height:1.5;
+  }
+  .pioneers-banner p{
+    color:#cbd5e1;font-size:.96rem;line-height:2;max-width:780px;margin:0 auto;
+  }
+  .pioneers-banner .sponsor-line{
+    display:inline-block;margin-top:14px;padding:6px 16px;border-radius:10px;
+    background:rgba(77,107,254,.12);border:1px solid rgba(77,107,254,.3);
+    color:var(--blue-3);font-weight:700;font-size:.86rem;
+  }
+
+  .pioneers-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));
+    gap:18px;max-width:1020px;margin:0 auto;
+  }
+  .pioneer-card{
+    position:relative;
+    background:var(--card);
+    border:1px solid rgba(251,191,36,.22);border-radius:16px;
+    padding:22px 20px 20px;transition:.25s;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .pioneer-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(251,191,36,.55);
+    box-shadow:0 16px 36px rgba(0,0,0,.45);
+  }
+  .pioneer-card.rahma{
+    border-color:rgba(77,107,254,.28);
+    background:linear-gradient(180deg,var(--card),#131f38);
+  }
+  .pioneer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+  .pioneer-num{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1302;
+    display:grid;place-items:center;font-weight:900;font-size:.9rem;
+  }
+  .pioneer-card.rahma .pioneer-num{
+    background:linear-gradient(135deg,var(--blue),#243b9e);color:#fff;
+  }
+  .pioneer-titles{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;}
+  .p-title-badge{
+    font-size:.7rem;font-weight:800;padding:2px 10px;border-radius:999px;
+    background:rgba(251,191,36,.14);color:#fde68a;border:1px solid rgba(251,191,36,.35);
+  }
+  .p-title-badge.blue{
+    background:rgba(77,107,254,.15);color:var(--blue-3);border-color:rgba(77,107,254,.35);
+  }
+  .pioneer-name{
+    font-size:1.08rem;font-weight:900;color:#fff;letter-spacing:-.2px;line-height:1.5;
+  }
+  .pioneer-role{
+    font-size:.88rem;color:#cbd5e1;line-height:1.85;
+    padding-top:10px;border-top:1px dashed rgba(255,255,255,.1);
+    margin-top:auto;
+  }
+  .pioneer-role strong{color:#fde68a;font-weight:700}
+
+  .pioneers-footer-note{
+    max-width:920px;margin:24px auto 0;text-align:center;
+    padding:14px 20px;border-radius:12px;
+    background:var(--bg-elev);border:1px solid var(--border);
+    color:var(--muted);font-size:.88rem;font-weight:600;
+  }
+
+  /* ===== معرض صور العائلة ===== */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+    gap:16px;max-width:1080px;margin:0 auto;
+  }
+  .gallery-item{
+    position:relative;border-radius:16px;overflow:hidden;
+    border:1px solid rgba(77,107,254,.28);
+    background:var(--bg-elev);
+    aspect-ratio:4/3;cursor:pointer;
+    box-shadow:0 12px 28px rgba(0,0,0,.35);
+    transition:.28s;
+  }
+  .gallery-item:hover{
+    transform:translateY(-4px);
+    border-color:rgba(77,107,254,.65);
+    box-shadow:0 16px 36px rgba(0,0,0,.5);
+  }
+  .gallery-item img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .45s ease;
+  }
+  .gallery-item:hover img{transform:scale(1.05);}
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed;inset:0;z-index:200;
+    background:rgba(6,10,19,.94);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    padding:24px;opacity:0;pointer-events:none;transition:.25s;
+  }
+  .lightbox.open{opacity:1;pointer-events:auto;}
+  .lightbox img{
+    max-width:min(94vw,980px);max-height:82vh;
+    border-radius:14px;border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 25px 80px rgba(0,0,0,.85);
+  }
+  .lightbox-close{
+    position:fixed;top:20px;left:20px;width:44px;height:44px;border-radius:12px;
+    background:rgba(251,113,133,.18);border:1px solid rgba(251,113,133,.45);
+    color:#fda4af;font-size:1.1rem;cursor:pointer;display:grid;place-items:center;
+    font-family:inherit;font-weight:800;transition:.2s;
+  }
+  .lightbox-close:hover{background:rgba(251,113,133,.32);transform:scale(1.05);}
+  .lightbox-nav{
+    position:fixed;top:50%;transform:translateY(-50%);
+    width:46px;height:46px;border-radius:50%;
+    background:rgba(19,31,56,.85);border:1px solid rgba(255,255,255,.2);
+    color:#fff;font-size:1.4rem;cursor:pointer;display:grid;place-items:center;
+    font-family:inherit;transition:.2s;z-index:210;
+  }
+  .lightbox-nav:hover{background:rgba(77,107,254,.5);}
+  .lightbox-nav.prev{right:20px;}
+  .lightbox-nav.next{left:20px;}
+
+  /* ===== ملاحظات ===== */
   .notes-box{
     max-width:900px;margin:0 auto;
-    background:linear-gradient(180deg,rgba(17,28,51,.7),rgba(15,23,42,.7));
+    background:var(--bg-elev);
     border:1px solid var(--border);border-radius:18px;padding:28px 32px;
   }
   .notes-box h3{font-size:1.05rem;color:#fff;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);}
@@ -179,58 +369,69 @@
   .notes-box li::before{content:"•";color:var(--blue-2);position:absolute;right:0;font-weight:900;font-size:1.2rem;line-height:1;top:8px;}
   .credit{text-align:center;color:var(--blue-3);font-size:.92rem;padding-top:16px;border-top:1px solid var(--border);font-weight:700;}
 
-  footer{border-top:1px solid var(--border);padding:22px 0;margin-top:20px;text-align:center;color:var(--dim);font-size:.83rem;}
+  footer{
+    border-top:1px solid var(--border);
+    padding:28px 0 36px;
+    margin-top:12px;
+    text-align:center;
+    color:var(--muted);
+    font-size:.84rem;
+    background:var(--bg-elev);
+  }
 
   .back-top{
     position:fixed;bottom:22px;left:22px;width:46px;height:46px;border-radius:12px;
-    background:linear-gradient(135deg,var(--blue),#3b55d9);color:#fff;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--blue),#324cc7);color:#fff;border:none;cursor:pointer;
     display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:800;
-    opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(77,107,254,.45);z-index:90;
+    opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 26px rgba(0,0,0,.4);z-index:90;
   }
   .back-top.show{opacity:1;pointer-events:auto}
   .back-top:hover{transform:translateY(-3px)}
 
-  @media(max-width:860px){
-    .nav-links{display:none;position:absolute;top:calc(100% + 6px);right:0;left:0;flex-direction:column;align-items:stretch;gap:4px;padding:10px;background:rgba(11,18,32,.98);border:1px solid var(--border);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.7);}
+  @media(max-width:900px){
+    .nav-links{display:none;position:absolute;top:calc(100% + 6px);right:0;left:0;flex-direction:column;align-items:stretch;gap:4px;padding:10px;background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.6);}
     .nav-links.open{display:flex}
     .menu-btn{display:grid;place-items:center}
   }
   @media(max-width:640px){
     .container{width:calc(100% - 24px)}
-    .hero{padding:44px 0 24px}
+    .hero{padding:42px 0 28px}
     .intro-box{padding:24px 20px;border-right-width:4px}
-    .intro-box p{font-size:1rem;line-height:2}
-    section{padding:42px 0}
+    .intro-box p{font-size:.96rem;line-height:2}
+    .pioneers-banner{padding:22px 18px;border-right-width:4px}
+    section{padding:40px 0}
     .main-branch{padding:20px 14px 18px}
     .branch-header{flex-direction:column;gap:8px;padding-bottom:16px;margin-bottom:18px}
     .cards-grid{grid-template-columns:1fr}
+    .pioneers-grid{grid-template-columns:1fr}
     .person-name{font-size:1rem;padding:12px 14px}
     .person-body{padding:12px 12px 14px}
     .desc-list{font-size:.88rem}
     .desc-list ul{padding-right:12px;margin-right:4px}
     .root-avatar{width:64px;height:64px;font-size:1.5rem}
     .notes-box{padding:20px 18px}
+    .gallery-grid{grid-template-columns:1fr}
   }
 
   /* ===== AI Chat ===== */
   .chat-fab{
-    position:fixed;bottom:22px;right:22px;z-index:95;
-    width:54px;height:54px;border-radius:16px;
-    background:linear-gradient(135deg,var(--blue),#3b55d9);color:#fff;border:none;cursor:pointer;
-    display:grid;place-items:center;font-size:1.35rem;line-height:1;
-    box-shadow:0 10px 30px rgba(77,107,254,.45);transition:.25s;
+    position:fixed;bottom:20px;right:20px;z-index:95;
+    width:56px;height:56px;border-radius:16px;
+    background:linear-gradient(135deg,var(--blue),#324cc7);color:#fff;border:none;cursor:pointer;
+    display:grid;place-items:center;font-size:1.4rem;line-height:1;
+    box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 20px rgba(77,107,254,.35);transition:.25s;
   }
-  .chat-fab:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(77,107,254,.6)}
+  .chat-fab:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 26px rgba(77,107,254,.5)}
   .chat-fab.hidden{opacity:0;pointer-events:none;transform:scale(.75)}
 
   .chat-panel{
-    position:fixed;bottom:22px;right:22px;z-index:96;
-    width:min(400px, calc(100vw - 32px));
-    height:min(600px, calc(100vh - 96px));
+    position:fixed;bottom:20px;right:20px;z-index:96;
+    width:min(420px, calc(100vw - 28px));
+    height:min(610px, calc(100vh - 90px));
     display:flex;flex-direction:column;overflow:hidden;
-    background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(9,14,25,.98));
+    background:var(--bg-elev);
     border:1px solid rgba(77,107,254,.35);border-radius:18px;
-    box-shadow:0 25px 70px rgba(0,0,0,.75),0 0 60px rgba(77,107,254,.15);
+    box-shadow:0 25px 70px rgba(0,0,0,.7);
     transform:translateY(18px) scale(.97);opacity:0;pointer-events:none;
     transition:.25s cubic-bezier(.2,.8,.3,1);
   }
@@ -238,13 +439,13 @@
 
   .chat-head{
     display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;
-    border-bottom:1px solid var(--border);background:rgba(77,107,254,.08);flex:0 0 auto;
+    border-bottom:1px solid var(--border);background:var(--card);flex:0 0 auto;
   }
   .chat-head-info{display:flex;align-items:center;gap:10px;min-width:0}
   .chat-avatar{
     width:38px;height:38px;border-radius:11px;flex:0 0 auto;
-    background:linear-gradient(135deg,var(--blue),#2f49c9);
-    display:grid;place-items:center;font-size:1.05rem;box-shadow:0 0 18px rgba(77,107,254,.45);
+    background:linear-gradient(135deg,var(--blue),#243b9e);
+    display:grid;place-items:center;font-size:1.05rem;
   }
   .chat-title{font-size:.94rem;font-weight:800;color:#fff;line-height:1.4}
   .chat-status{font-size:.72rem;color:var(--muted);font-weight:600;line-height:1.4}
@@ -257,57 +458,81 @@
   .chat-messages{
     flex:1 1 auto;overflow-y:auto;padding:16px;
     display:flex;flex-direction:column;gap:10px;
-    scrollbar-width:thin;scrollbar-color:rgba(77,107,254,.5) transparent;
+    scrollbar-width:thin;scrollbar-color:rgba(77,107,254,.45) transparent;
   }
   .chat-messages::-webkit-scrollbar{width:6px}
   .chat-messages::-webkit-scrollbar-thumb{background:rgba(77,107,254,.45);border-radius:3px}
 
+  /* شاشة الترحيب الهادئة قبل بدء المستخدم */
+  .chat-empty-state{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:22px 12px;gap:12px;flex:1;
+  }
+  .chat-empty-icon{
+    width:54px;height:54px;border-radius:16px;
+    background:rgba(77,107,254,.16);border:1px solid rgba(77,107,254,.35);
+    display:grid;place-items:center;font-size:1.5rem;
+  }
+  .chat-empty-title{font-size:.96rem;font-weight:800;color:#fff;}
+  .chat-empty-sub{font-size:.82rem;color:var(--muted);line-height:1.8;max-width:280px;}
+  .chat-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:4px;}
+  .chat-chip{
+    font-family:inherit;font-size:.78rem;font-weight:700;
+    padding:7px 13px;border-radius:999px;cursor:pointer;
+    background:var(--card);border:1px solid rgba(77,107,254,.32);color:var(--blue-3);
+    transition:.2s;
+  }
+  .chat-chip:hover{background:rgba(77,107,254,.2);color:#fff;border-color:rgba(77,107,254,.6);}
+
   .msg{
-    max-width:92%;padding:10px 14px;border-radius:14px;
+    max-width:93%;padding:10px 14px;border-radius:14px;
     font-size:.87rem;line-height:1.95;white-space:pre-line;
     word-wrap:break-word;overflow-wrap:anywhere;animation:msgIn .25s ease;
   }
   @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .msg.bot{
     align-self:flex-start;
-    background:linear-gradient(180deg,rgba(77,107,254,.16),rgba(77,107,254,.07));
+    background:var(--card);
     border:1px solid rgba(77,107,254,.3);color:#e8eefc;border-top-right-radius:4px;
   }
   .msg.user{
     align-self:flex-end;
-    background:linear-gradient(135deg,var(--blue),#3b55d9);
-    color:#fff;border-top-left-radius:4px;box-shadow:0 6px 18px rgba(77,107,254,.3);
+    background:linear-gradient(135deg,var(--blue),#324cc7);
+    color:#fff;border-top-left-radius:4px;
   }
-  .msg.typing{display:flex;gap:5px;align-items:center;padding:13px 16px}
-  .msg.typing span{width:7px;height:7px;border-radius:50%;background:var(--blue-2);opacity:.4;animation:blink 1.2s infinite;}
-  .msg.typing span:nth-child(2){animation-delay:.18s}
-  .msg.typing span:nth-child(3){animation-delay:.36s}
+  .msg.typing{display:flex;gap:6px;align-items:center;padding:12px 16px;color:var(--muted);font-size:.8rem;font-weight:600;}
+  .msg.typing .dots{display:inline-flex;gap:5px;align-items:center;}
+  .msg.typing .dots span{width:7px;height:7px;border-radius:50%;background:var(--blue-2);opacity:.4;animation:blink 1.2s infinite;}
+  .msg.typing .dots span:nth-child(2){animation-delay:.18s}
+  .msg.typing .dots span:nth-child(3){animation-delay:.36s}
   @keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
 
   .chat-input-row{
     display:flex;gap:8px;padding:11px 12px;
-    border-top:1px solid var(--border);background:rgba(7,11,20,.65);flex:0 0 auto;
+    border-top:1px solid var(--border);background:var(--bg);flex:0 0 auto;
   }
   .chat-input-row input{
     flex:1;min-width:0;font-family:inherit;font-size:.87rem;
     padding:10px 14px;border-radius:11px;
-    background:rgba(255,255,255,.04);border:1px solid var(--border);
+    background:var(--card);border:1px solid var(--border);
     color:var(--text);outline:none;transition:.2s;
   }
-  .chat-input-row input:focus{border-color:rgba(77,107,254,.6);background:rgba(77,107,254,.08);}
+  .chat-input-row input:focus{border-color:rgba(77,107,254,.6);}
   .chat-input-row input::placeholder{color:var(--dim)}
   .chat-send{
     font-family:inherit;font-size:.84rem;font-weight:800;
     padding:10px 18px;border-radius:11px;cursor:pointer;
-    background:linear-gradient(135deg,var(--blue),#3b55d9);color:#fff;border:none;
-    transition:.2s;box-shadow:0 6px 18px rgba(77,107,254,.3);
+    background:linear-gradient(135deg,var(--blue),#324cc7);color:#fff;border:none;
+    transition:.2s;
   }
-  .chat-send:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(77,107,254,.45)}
+  .chat-send:hover{transform:translateY(-1px)}
 
   @media(max-width:640px){
-    .chat-fab{width:50px;height:50px;right:14px;bottom:14px;font-size:1.2rem;border-radius:14px}
-    .chat-panel{right:10px;left:10px;bottom:10px;width:auto;height:min(78vh,620px);border-radius:16px;}
-    .msg{max-width:94%;font-size:.84rem;line-height:1.9}
+    .chat-fab{width:52px;height:52px;right:14px;bottom:14px;font-size:1.25rem;border-radius:14px}
+    .chat-panel{right:10px;left:10px;bottom:10px;width:auto;height:min(78vh,600px);border-radius:16px;}
+    .msg{max-width:95%;font-size:.84rem;line-height:1.9}
+    .lightbox-nav.prev{right:10px;}
+    .lightbox-nav.next{left:10px;}
   }
 </style>
 </head>
@@ -317,11 +542,13 @@
   <div class="container nav">
     <a href="#top" class="brand" data-scroll="top">
       <span class="brand-mark">إ</span>
-      <span>أبناء إبراهيم سليمان</span>
+      <span>ديوان عائلة أبناء إبراهيم سليمان</span>
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#nisab" data-scroll="nisab">النسب</a>
       <a href="#tree" data-scroll="tree">الذرية</a>
+      <a href="#pioneers" data-scroll="pioneers">القيادات التعليمية</a>
+      <a href="#gallery" data-scroll="gallery">صور العائلة</a>
       <a href="#notes" data-scroll="notes">ملاحظات</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
@@ -331,11 +558,23 @@
 <main id="top">
   <section class="hero">
     <div class="container">
-      <h1>نبذة عن أبناء إبراهيم سليمان</h1>
-      <p class="hero-subtitle">آل البق وأبو النجا</p>
+      <span class="hero-badge">الصفحة الرسمية لعائلات البق وأبو النجا</span>
+      <h1><span>ديوان عائلة أبناء إبراهيم سليمان البوقي</span></h1>
+      <p class="hero-subtitle">سجل النسب، شجرة الذرية، وتكريم القيادات التعليمية — قرية عنيبس</p>
+
+      <div class="hero-counter-wrap">
+        <div class="counter-card" aria-label="عدد أفراد العائلة">
+          <span class="counter-label">عدد أفراد العائلة</span>
+          <span class="counter-number" id="familyCounter" data-target="1900">0</span>
+          <span class="counter-sub">فردًا من العائلة</span>
+        </div>
+      </div>
+
       <div class="hero-actions">
         <a href="#nisab" class="btn btn-primary" data-scroll="nisab">النسب</a>
         <a href="#tree" class="btn btn-ghost" data-scroll="tree">الذرية</a>
+        <a href="#pioneers" class="btn btn-gold" data-scroll="pioneers">🏅 القيادات التعليمية</a>
+        <a href="#gallery" class="btn btn-ghost" data-scroll="gallery">📸 صور العائلة</a>
       </div>
     </div>
   </section>
@@ -738,6 +977,147 @@
     </div>
   </section>
 
+  <section id="pioneers">
+    <div class="container">
+      <div class="section-title gold"><h2>القيادات التعليمية بالعائلة</h2></div>
+
+      <div class="pioneers-banner">
+        <div class="pioneer-badge-top">🏅 مبادرة كتابة وتدوين القيادات التعليمية بالعائلة</div>
+        <h3>حرصاً منا على ذكر وتكريم القيادات التعليمية بالعائلة</h3>
+        <p>وتحت رعاية <strong>الصفحة الرسمية لعائلات البق وأبو النجا</strong>، يسرنا أن ننشر أسماء أبناء العائلة الذين تركوا بصمة في المؤسسات التعليمية، تذكيراً وتقديراً لدورهم تجاه العملية التعليمية وإخلاصهم في العمل وحسن سيرتهم طوال فترة عملهم، وهم كالتالي:</p>
+        <div class="sponsor-line">الصفحة الرسمية لعائلات البق وأبو النجا</div>
+      </div>
+
+      <div class="pioneers-grid">
+        <article class="pioneer-card">
+          <div class="pioneer-top">
+            <span class="pioneer-num">1</span>
+            <div class="pioneer-titles">
+              <span class="p-title-badge">دكتور</span>
+              <span class="p-title-badge">عميد معهد</span>
+            </div>
+          </div>
+          <h3 class="pioneer-name">الدكتور علي عبد المقصود أبو النجا</h3>
+          <p class="pioneer-role">رئيس قسم الدراسات القرآنية بكلية المعلمين بعرعر بالمملكة العربية السعودية، ورئيس مجلس إدارة وعميد <strong>معهد طلائع الإسلام الأزهري</strong>.</p>
+        </article>
+
+        <article class="pioneer-card rahma">
+          <div class="pioneer-top">
+            <span class="pioneer-num">2</span>
+            <div class="pioneer-titles">
+              <span class="p-title-badge blue">فضيلة الشيخ</span>
+              <span class="tag rahma">عليه رحمة الله</span>
+            </div>
+          </div>
+          <h3 class="pioneer-name">فضيلة الشيخ خليفه أحمد أبو الدهب البق</h3>
+          <p class="pioneer-role">واعظ مركز جهينة بالأزهر الشريف سابقاً <strong>(عليه رحمة الله)</strong>.</p>
+        </article>
+
+        <article class="pioneer-card rahma">
+          <div class="pioneer-top">
+            <span class="pioneer-num">3</span>
+            <div class="pioneer-titles">
+              <span class="p-title-badge blue">أستاذ دكتور</span>
+              <span class="tag rahma">عليه رحمة الله</span>
+            </div>
+          </div>
+          <h3 class="pioneer-name">الأستاذ الدكتور هاشم محمد هاشم محمود البق</h3>
+          <p class="pioneer-role">وكيل كلية الدراسات الإسلامية والعربية للبنات بسوهاج سابقاً <strong>(عليه رحمة الله)</strong>.</p>
+        </article>
+
+        <article class="pioneer-card rahma">
+          <div class="pioneer-top">
+            <span class="pioneer-num">4</span>
+            <div class="pioneer-titles">
+              <span class="p-title-badge blue">فضيلة الشيخ</span>
+              <span class="tag rahma">عليه رحمة الله</span>
+            </div>
+          </div>
+          <h3 class="pioneer-name">فضيلة الشيخ عبد اللطيف حسين أبو النجا</h3>
+          <p class="pioneer-role">منطقة وعظ سوهاج بالأزهر الشريف سابقاً <strong>(عليه رحمة الله)</strong>.</p>
+        </article>
+
+        <article class="pioneer-card rahma">
+          <div class="pioneer-top">
+            <span class="pioneer-num">5</span>
+            <div class="pioneer-titles">
+              <span class="p-title-badge blue">الأستاذ</span>
+              <span class="tag rahma">عليه رحمة الله</span>
+            </div>
+          </div>
+          <h3 class="pioneer-name">الأستاذ محمد عبد اللطيف حسين أبو النجا</h3>
+          <p class="pioneer-role">مدير مدرسة أبو بكر الصديق الابتدائية سابقاً — وأول مدير للمدرسة <strong>(عليه رحمة الله)</strong>.</p>
+        </article>
+
+        <article class="pioneer-card">
+          <div class="pioneer-top">
+            <span class="pioneer-num">6</span>
+            <div class="pioneer-titles">
+              <span class="p-title-badge">فضيلة الشيخ</span>
+            </div>
+          </div>
+          <h3 class="pioneer-name">فضيلة الشيخ سيد أحمد أبو النجا</h3>
+          <p class="pioneer-role">مفتش العلوم الشرعية والعربية بإدارة جهينة الأزهرية سابقاً.</p>
+        </article>
+
+        <article class="pioneer-card">
+          <div class="pioneer-top">
+            <span class="pioneer-num">7</span>
+            <div class="pioneer-titles">
+              <span class="p-title-badge">الأستاذ</span>
+            </div>
+          </div>
+          <h3 class="pioneer-name">الأستاذ محمد أحمد السيد أبو النجا</h3>
+          <p class="pioneer-role">مدير التعليم الثانوي بإدارة جهينة التعليمية سابقاً.</p>
+        </article>
+
+        <article class="pioneer-card">
+          <div class="pioneer-top">
+            <span class="pioneer-num">8</span>
+            <div class="pioneer-titles">
+              <span class="p-title-badge">فضيلة الشيخ</span>
+            </div>
+          </div>
+          <h3 class="pioneer-name">فضيلة الشيخ محمود عبد الرحيم السيد البق</h3>
+          <p class="pioneer-role">شيخ معهد فتيات نزلة علي الإعدادي الثانوي، وأول شيخ للمعهد.</p>
+        </article>
+
+        <article class="pioneer-card">
+          <div class="pioneer-top">
+            <span class="pioneer-num">9</span>
+            <div class="pioneer-titles">
+              <span class="p-title-badge">الأستاذ</span>
+            </div>
+          </div>
+          <h3 class="pioneer-name">الأستاذ أحمد عبد اللطيف حسين أبو النجا</h3>
+          <p class="pioneer-role">وكيل مدرسة عنيبس الإعدادية القديمة سابقاً.</p>
+        </article>
+
+        <article class="pioneer-card">
+          <div class="pioneer-top">
+            <span class="pioneer-num">10</span>
+            <div class="pioneer-titles">
+              <span class="p-title-badge">فضيلة الشيخ</span>
+            </div>
+          </div>
+          <h3 class="pioneer-name">فضيلة الشيخ ناصر السيد هاشم البق</h3>
+          <p class="pioneer-role">شيخ معهد عنيبس الابتدائي الأزهري.</p>
+        </article>
+      </div>
+
+      <div class="pioneers-footer-note">
+        نعتذر في حالة السهو عن أحد، ومن لديه إضافة فليتفضل بإرسالها.
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-title"><h2>صور العائلة</h2></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
   <section id="notes">
     <div class="container">
       <div class="section-title"><h2>ملاحظات</h2></div>
@@ -755,21 +1135,27 @@
 </main>
 
 <footer>
-  <div class="container">نبذة عن أبناء إبراهيم سليمان (آل البق وأبو النجا)</div>
+  <div class="container">ديوان عائلة أبناء إبراهيم سليمان البوقي (آل البق وأبو النجا) — الصفحة الرسمية لعائلات البق وأبو النجا</div>
 </footer>
 
 <button class="back-top" id="backTop" aria-label="العودة للأعلى">↑</button>
 
-<!-- ===== المساعد الذكي ===== -->
-<button class="chat-fab" id="chatFab" aria-label="المساعد الذكي" title="اسألني أي شيء عن العائلة">💬</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="عرض الصورة">
+  <button class="lightbox-close" id="lightboxClose" aria-label="إغلاق">✕</button>
+  <button class="lightbox-nav prev" id="lightboxPrev" aria-label="السابق">‹</button>
+  <img id="lightboxImg" src="" alt="صورة من العائلة" />
+  <button class="lightbox-nav next" id="lightboxNext" aria-label="التالي">›</button>
+</div>
 
-<div class="chat-panel" id="chatPanel" role="dialog" aria-label="المساعد الذكي">
+<button class="chat-fab" id="chatFab" aria-label="مساعد العائلة الذكي" title="مساعد العائلة الذكي">💬</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="مساعد العائلة الذكي">
   <div class="chat-head">
     <div class="chat-head-info">
       <span class="chat-avatar">🤖</span>
       <div>
         <div class="chat-title">مساعد العائلة</div>
-        <div class="chat-status">اكتب أي سؤال — بالعربي وبأي صيغة</div>
+        <div class="chat-status">متصل — بانتظار استفسارك</div>
       </div>
     </div>
     <button class="chat-close" id="chatClose" aria-label="إغلاق">✕</button>
@@ -778,13 +1164,27 @@
   <div class="chat-messages" id="chatMessages"></div>
 
   <form class="chat-input-row" id="chatForm">
-    <input type="text" id="chatInput" placeholder="اكتب اسم أو سؤال عن العائلة..." autocomplete="off" />
+    <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." autocomplete="off" />
     <button type="submit" class="chat-send">إرسال</button>
   </form>
 </div>
 
 <script>
-/* ============ التنقل والأزرار ============ */
+/* ============================================================
+   ====== إعدادات روابط صور العائلة (ضع روابط صورك هنا) ======
+   ============================================================ */
+window.GALLERY_URLS = [
+  "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1543807535-eceef0bc6599?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=900&q=80"
+];
+
+/* ============ التنقل والأزرار وعداد العائلة ============ */
 (function(){
   document.querySelectorAll('[data-scroll]').forEach(function(el){
     el.addEventListener('click', function(e){
@@ -823,10 +1223,177 @@
     onScroll();
     backTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
   }
+
+  /* عداد العائلة: من 0 إلى 1900 خلال ثانيتين */
+  var counterEl = document.getElementById('familyCounter');
+  if (counterEl) {
+    var targetNumber = 1900;
+    var duration = 2000;
+    var startTime = null;
+
+    function easeOutCubic(t){ return 1 - Math.pow(1 - t, 3); }
+
+    function step(now){
+      if (!startTime) startTime = now;
+      var elapsed = now - startTime;
+      var progress = Math.min(elapsed / duration, 1);
+      var eased = easeOutCubic(progress);
+      counterEl.textContent = Math.round(eased * targetNumber);
+      if (progress < 1) requestAnimationFrame(step);
+      else counterEl.textContent = targetNumber;
+    }
+
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      requestAnimationFrame(step);
+    } else {
+      document.addEventListener('DOMContentLoaded', function(){ requestAnimationFrame(step); });
+    }
+  }
 })();
 
 /* ============================================================
-   ====== محرك المساعد الذكي (Family Tree AI) ======
+   ====== معرض صور العائلة الاحترافي (يدعم الروابط والصور المحلية) ======
+   ============================================================ */
+(function(){
+  'use strict';
+
+  var grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+
+  var urls = Array.isArray(window.GALLERY_URLS) ? window.GALLERY_URLS : [];
+  var TOTAL_SLOTS = Math.max(8, urls.length);
+  var loadedImages = [];
+  var currentIndex = 0;
+
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxClose = document.getElementById('lightboxClose');
+  var lightboxPrev = document.getElementById('lightboxPrev');
+  var lightboxNext = document.getElementById('lightboxNext');
+
+  function makeFallbackSVG(idx){
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#131f38"/><stop offset="100%" stop-color="#162442"/>' +
+      '</linearGradient></defs>' +
+      '<rect width="800" height="600" fill="url(#g)"/>' +
+      '<circle cx="400" cy="240" r="72" fill="rgba(77,107,254,.22)" stroke="#4d6bfe" stroke-width="4"/>' +
+      '<text x="400" y="262" font-size="64" text-anchor="middle" fill="#fff" font-family="Cairo,sans-serif" font-weight="900">إ</text>' +
+      '<text x="400" y="370" font-size="30" text-anchor="middle" fill="#e8eefc" font-family="Cairo,sans-serif" font-weight="800">صور عائلة أبناء إبراهيم سليمان</text>' +
+      '<text x="400" y="420" font-size="22" text-anchor="middle" fill="#9db0ff" font-family="Cairo,sans-serif" font-weight="700">صورة رقم ' + (idx + 1) + '</text>' +
+      '</svg>';
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  }
+
+  function showLightbox(index){
+    if (!loadedImages.length) return;
+    currentIndex = (index + loadedImages.length) % loadedImages.length;
+    lightboxImg.src = loadedImages[currentIndex].src;
+    lightbox.classList.add('open');
+  }
+
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    lightboxImg.src = '';
+  }
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', function(e){
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', function(e){
+      e.stopPropagation(); showLightbox(currentIndex - 1);
+    });
+  }
+  if (lightboxNext) {
+    lightboxNext.addEventListener('click', function(e){
+      e.stopPropagation(); showLightbox(currentIndex + 1);
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') showLightbox(currentIndex - 1);
+    if (e.key === 'ArrowLeft') showLightbox(currentIndex + 1);
+  });
+
+  urls.forEach(function(url, idx){
+    if (!url) return;
+
+    var card = document.createElement('div');
+    card.className = 'gallery-item';
+    card.dataset.order = idx;
+
+    var img = document.createElement('img');
+    img.alt = 'صورة من العائلة';
+    img.loading = idx > 2 ? 'lazy' : 'eager';
+    img.decoding = 'async';
+    img.src = url;
+
+    var handledError = false;
+    img.addEventListener('error', function(){
+      if (handledError) return;
+      handledError = true;
+      // محاولة الصورة المحلية أولاً ثم SVG الاحتياطي
+      var localSrc = (idx + 1) + '.jpg';
+      if (img.src.indexOf(localSrc) === -1) {
+        img.src = localSrc;
+      } else {
+        img.src = makeFallbackSVG(idx);
+      }
+    });
+
+    img.addEventListener('load', function(){
+      if (!loadedImages.some(function(item){ return item.card === card; })) {
+        loadedImages.push({ src: img.src, card: card });
+        loadedImages.sort(function(a, b){
+          return Number(a.card.dataset.order) - Number(b.card.dataset.order);
+        });
+      }
+    });
+
+    card.appendChild(img);
+    card.addEventListener('click', function(){
+      var found = loadedImages.findIndex(function(item){ return item.card === card; });
+      if (found !== -1) showLightbox(found);
+      else showLightbox(0);
+    });
+
+    grid.appendChild(card);
+  });
+
+  if (!urls.length) {
+    for (var i = 0; i < TOTAL_SLOTS; i++) {
+      (function(idx){
+        var card = document.createElement('div');
+        card.className = 'gallery-item';
+        card.dataset.order = idx;
+        var img = document.createElement('img');
+        img.alt = 'صورة من العائلة';
+        img.src = (idx + 1) + '.jpg';
+        img.addEventListener('error', function(){
+          img.src = makeFallbackSVG(idx);
+        });
+        img.addEventListener('load', function(){
+          loadedImages.push({ src: img.src, card: card });
+        });
+        card.appendChild(img);
+        card.addEventListener('click', function(){
+          var found = loadedImages.findIndex(function(item){ return item.card === card; });
+          if (found !== -1) showLightbox(found);
+        });
+        grid.appendChild(card);
+      })(i);
+    }
+  }
+})();
+
+/* ============================================================
+   ====== محرك المساعد الذكي (بدون تحية تلقائية + ردود متطورة) ======
    ============================================================ */
 (function(){
 'use strict';
@@ -846,7 +1413,7 @@ function norm(s){
     .toLowerCase();
 }
 
-/* ---------- 2. مسافة التعديل (Levenshtein) ---------- */
+/* ---------- 2. مسافة التعديل ---------- */
 function editDist(a, b){
   if (a === b) return 0;
   var m = a.length, n = b.length;
@@ -1016,7 +1583,96 @@ var ROOT = {
   ]
 };
 
-/* ---------- 4. تسطيح الشجرة ---------- */
+/* ---------- 4. القيادات التعليمية ---------- */
+var EDU_PIONEERS = [
+  {
+    num: 1,
+    name: 'الدكتور علي عبد المقصود أبو النجا',
+    short: 'علي عبد المقصود أبو النجا',
+    titles: ['الدكتور', 'دكتور', 'عميد'],
+    role: 'رئيس قسم الدراسات القرآنية بكلية المعلمين بعرعر بالمملكة العربية السعودية، ورئيس مجلس إدارة وعميد معهد طلائع الإسلام الأزهري.',
+    deceased: false
+  },
+  {
+    num: 2,
+    name: 'فضيلة الشيخ خليفه أحمد أبو الدهب البق',
+    short: 'خليفه أحمد أبو الدهب البق',
+    titles: ['فضيلة الشيخ', 'الشيخ', 'واعظ'],
+    role: 'واعظ مركز جهينة بالأزهر الشريف سابقاً (عليه رحمة الله).',
+    deceased: true
+  },
+  {
+    num: 3,
+    name: 'الأستاذ الدكتور هاشم محمد هاشم محمود البق',
+    short: 'هاشم محمد هاشم محمود البق',
+    titles: ['الأستاذ الدكتور', 'الدكتور', 'وكيل كلية'],
+    role: 'وكيل كلية الدراسات الإسلامية والعربية للبنات بسوهاج سابقاً (عليه رحمة الله).',
+    deceased: true
+  },
+  {
+    num: 4,
+    name: 'فضيلة الشيخ عبد اللطيف حسين أبو النجا',
+    short: 'عبد اللطيف حسين أبو النجا',
+    titles: ['فضيلة الشيخ', 'الشيخ', 'واعظ'],
+    role: 'منطقة وعظ سوهاج بالأزهر الشريف سابقاً (عليه رحمة الله).',
+    deceased: true
+  },
+  {
+    num: 5,
+    name: 'الأستاذ محمد عبد اللطيف حسين أبو النجا',
+    short: 'محمد عبد اللطيف حسين أبو النجا',
+    titles: ['الأستاذ', 'مدير مدرسة'],
+    role: 'مدير مدرسة أبو بكر الصديق الابتدائية سابقاً — أول مدير للمدرسة (عليه رحمة الله).',
+    deceased: true
+  },
+  {
+    num: 6,
+    name: 'فضيلة الشيخ سيد أحمد أبو النجا',
+    short: 'سيد أحمد أبو النجا',
+    titles: ['فضيلة الشيخ', 'الشيخ', 'مفتش'],
+    role: 'مفتش العلوم الشرعية والعربية بإدارة جهينة الأزهرية سابقاً.',
+    deceased: false
+  },
+  {
+    num: 7,
+    name: 'الأستاذ محمد أحمد السيد أبو النجا',
+    short: 'محمد أحمد السيد أبو النجا',
+    titles: ['الأستاذ', 'مدير التعليم'],
+    role: 'مدير التعليم الثانوي بإدارة جهينة التعليمية سابقاً.',
+    deceased: false
+  },
+  {
+    num: 8,
+    name: 'فضيلة الشيخ محمود عبد الرحيم السيد البق',
+    short: 'محمود عبد الرحيم السيد البق',
+    titles: ['فضيلة الشيخ', 'الشيخ', 'شيخ معهد'],
+    role: 'شيخ معهد فتيات نزلة علي الإعدادي الثانوي وأول شيخ للمعهد.',
+    deceased: false
+  },
+  {
+    num: 9,
+    name: 'الأستاذ أحمد عبد اللطيف حسين أبو النجا',
+    short: 'أحمد عبد اللطيف حسين أبو النجا',
+    titles: ['الأستاذ', 'وكيل مدرسة'],
+    role: 'وكيل مدرسة عنيبس الإعدادية القديمة سابقاً.',
+    deceased: false
+  },
+  {
+    num: 10,
+    name: 'فضيلة الشيخ ناصر السيد هاشم البق',
+    short: 'ناصر السيد هاشم البق',
+    titles: ['فضيلة الشيخ', 'الشيخ', 'شيخ معهد'],
+    role: 'شيخ معهد عنيبس الابتدائي الأزهري.',
+    deceased: false
+  }
+];
+
+EDU_PIONEERS.forEach(function(p){
+  p._normName = norm(p.name + ' ' + p.short);
+  p._tokens = new Set(p._normName.split(' ').filter(Boolean));
+});
+
+/* ---------- 5. تسطيح الشجرة ---------- */
 var PEOPLE = [];
 function flatten(node, parent, path, gen, out){
   var p = {
@@ -1043,7 +1699,7 @@ function flatten(node, parent, path, gen, out){
 }
 flatten(ROOT, null, [], 0, PEOPLE);
 
-/* ---------- 5. معرفة الكيانات غير الشجرية ---------- */
+/* ---------- 6. الكيانات غير الشجرية ---------- */
 var ENTITIES = {
   'مزيكي': 'شيخ العرب علي المزيكي (المزاتي) — ويُعرف أيضًا بفرغلي أبو عبد العال الزنفلي. كان حليفًا لشيخ العرب همام الفرشوطي، وحضر إلى عنيبس بعد إبراهيم سليمان بحوالي ٣٠ سنة. ولما مُنح مساحات شاسعة من الأرض في رمادة والحرجة والملقة أخذ جزءًا منها إبراهيم سليمان.',
   'فرشوطي': 'شيخ العرب همام الفرشوطي — كان يقاوم نفوذ المماليك، وكان إبراهيم سليمان من حلفائه.',
@@ -1059,7 +1715,7 @@ var ENTITIES = {
   'الملقه': 'الملقة — من الأراضي التي مُنحها شيخ العرب علي المزيكي، وأخذ جزءًا منها إبراهيم سليمان.'
 };
 
-/* ---------- 6. البحث عن شخص ---------- */
+/* ---------- 7. البحث عن شخص ---------- */
 function findPersons(rawQuery){
   var q = norm(rawQuery);
   if (!q) return [];
@@ -1075,22 +1731,18 @@ function findPersons(rawQuery){
       var alias = p._normAliases[a];
       if (!alias) continue;
 
-      // مطابقة تامة بعبارة كاملة (مع حدود كلمات)
       if (qPadded.indexOf(' ' + alias + ' ') !== -1) {
         best = Math.max(best, 100 + alias.length);
         continue;
       }
-      // كل كلمات الاسم موجودة في السؤال
       var at = alias.split(' ');
       if (at.length >= 2 && at.every(function(t){ return qSet.has(t); })) {
         best = Math.max(best, 80 + alias.length);
         continue;
       }
-      // كلمة واحدة مطابقة
       var matched = 0;
       for (var k = 0; k < at.length; k++) if (qSet.has(at[k])) matched++;
       if (matched > 0) best = Math.max(best, 40 * matched);
-      // مطابقة تقريبية
       if (best < 40) {
         for (var m = 0; m < at.length; m++) {
           var nt = at[m];
@@ -1112,7 +1764,87 @@ function findPersons(rawQuery){
   return scored;
 }
 
-/* ---------- 7. البحث النصي في الملاحظات ---------- */
+/* ---------- 8. البحث عن قيادة تعليمية ---------- */
+function findPioneer(rawQuery){
+  var q = norm(rawQuery);
+  if (!q) return [];
+  var qt = q.split(' ').filter(function(t){ return t.length >= 2; });
+  var qSet = new Set(qt);
+
+  var scored = [];
+  EDU_PIONEERS.forEach(function(p){
+    var score = 0;
+    var pTokens = Array.from(p._tokens);
+    var matched = 0;
+    pTokens.forEach(function(t){
+      if (t.length >= 2 && qSet.has(t)) matched++;
+    });
+    if (matched) score += matched * 30;
+
+    var shortNorm = norm(p.short);
+    if (q.indexOf(shortNorm) !== -1) score += 120;
+
+    qt.forEach(function(qw){
+      if (qw.length < 3) return;
+      pTokens.forEach(function(pt){
+        if (pt.length < 3) return;
+        if (Math.abs(pt.length - qw.length) > 2) return;
+        var d = editDist(pt, qw);
+        if (d <= (pt.length >= 6 ? 2 : 1)) {
+          score += (25 - d * 5);
+        }
+      });
+    });
+
+    var roleNorm = norm(p.role);
+    var specialMap = [
+      'عرعر', 'طلائع الاسلام', 'جهينه', 'سوهاج', 'ابو بكر الصديق',
+      'نزله علي', 'عنيبس', 'واعظ', 'مفتش', 'وكيل كليه', 'مدير التعليم',
+      'شيخ معهد', 'الدراسات الاسلاميه', 'الدراسات القرانيه'
+    ];
+    specialMap.forEach(function(kw){
+      if (q.indexOf(kw) !== -1 && roleNorm.indexOf(kw) !== -1) score += 90;
+    });
+
+    if (/(متوفي|متوفين|رحمه الله|عليه رحمه الله|راحل|مغفور له)/.test(q) && p.deceased) {
+      score += 60;
+    }
+
+    if (score >= 45) scored.push({ pioneer: p, score: score });
+  });
+
+  scored.sort(function(a, b){ return b.score - a.score; });
+  return scored;
+}
+
+function pioneersListText(){
+  var out = '🏅 القيادات التعليمية بالعائلة (' + EDU_PIONEERS.length + '):\n\n';
+  EDU_PIONEERS.forEach(function(p){
+    out += p.num + '. ' + p.name + '\n';
+    out += '   📌 ' + p.role + '\n\n';
+  });
+  out += 'وتحت رعاية الصفحة الرسمية لعائلات البق وأبو النجا — مبادرة كتابة وتدوين القيادات التعليمية بالعائلة.';
+  return out.trim();
+}
+
+function pioneerCardText(p){
+  var out = '🏅 القيادة التعليمية رقم (' + p.num + '):\n\n';
+  out += '👤 ' + p.name + '\n';
+  out += '📌 المنصب: ' + p.role + '\n';
+  if (p.deceased) out += '🤲 الحالة: متوفى (عليه رحمة الله)\n';
+  return out.trim();
+}
+
+function pioneersDeceasedText(){
+  var list = EDU_PIONEERS.filter(function(p){ return p.deceased; });
+  var out = '🤲 القيادات التعليمية الراحلون (عليهم رحمة الله) (' + list.length + '):\n\n';
+  list.forEach(function(p){
+    out += '• ' + p.name + ' — ' + p.role + '\n';
+  });
+  return out.trim();
+}
+
+/* ---------- 9. البحث النصي ---------- */
 function searchNotes(query){
   var q = norm(query);
   var qt = q.split(' ').filter(function(t){ return t.length >= 3; });
@@ -1127,7 +1859,6 @@ function searchNotes(query){
   return hits.slice(0, 6);
 }
 
-/* ---------- 8. تسميات الحالة ---------- */
 function tagLabel(t){
   if (t === 'known') return 'ذريته معروفة';
   if (t === 'ended') return 'انقرضت ذريته';
@@ -1135,7 +1866,7 @@ function tagLabel(t){
   return '';
 }
 
-/* ---------- 9. بناة الإجابات ---------- */
+/* ---------- 10. بناة الإجابات ---------- */
 function personCard(p){
   var out = '👤 ' + p.name + '\n';
   if (p.note) out += '📝 ' + p.note + '\n';
@@ -1215,7 +1946,6 @@ function marryAnswer(p){
   var txt = norm(p.note || '');
   var extra = '';
   if (/تزوج/.test(txt)) extra = p.note;
-  // ابحث عند الوالد
   if (!extra && p.parent) {
     var ptxt = norm(p.parent.note || '');
     if (/تزوج/.test(ptxt)) extra = p.parent.note;
@@ -1263,10 +1993,12 @@ function statsAnswer(){
   var ended = PEOPLE.filter(function(p){ return p.tag === 'ended'; }).length;
   var none  = PEOPLE.filter(function(p){ return p.tag === 'none'; }).length;
   return '📊 إحصائيات العائلة:\n\n' +
-         '• إجمالي الأفراد المسجلين: ' + PEOPLE.length + '\n' +
+         '• إجمالي عدد أفراد العائلة: 1900 فرد\n' +
+         '• عدد الأفراد المسجلين بالتفصيل في الشجرة: ' + PEOPLE.length + '\n' +
          '• ذريتهم معروفة: ' + known + '\n' +
          '• انقرضت ذريتهم: ' + ended + '\n' +
-         '• لم ينجبوا / لم يتزوجوا: ' + none + '\n\n' +
+         '• لم ينجبوا / لم يتزوجوا: ' + none + '\n' +
+         '• القيادات التعليمية المكرمون: ' + EDU_PIONEERS.length + '\n\n' +
          '🧬 العائلة تنقسم إلى فرعين رئيسيين: شعيب (الأكبر) وعبد الكريم البق (الأصغر).';
 }
 
@@ -1319,12 +2051,24 @@ function disambiguationAnswer(hits){
   return out.trim();
 }
 
-/* ---------- 10. كشف النية (Intent Detection) ---------- */
+/* ---------- 11. كشف النية المتطور ---------- */
 function isGreeting(q){
-  return /^(سلام|السلام|مرحبا|مرحب|اهلا|هاي|هلا|صباح|مساء|ازيك|عامل ايه|اخبارك)/.test(q) && q.split(' ').length <= 6;
+  return /^(سلام|السلام|وعليكم|مرحبا|مرحب|اهلا|هاي|هلا|صباح|مساء|ازيك|عامل ايه|اخبارك|ازيك يا|حياك)/.test(q) && q.split(' ').length <= 7;
+}
+function isHowAreYou(q){
+  return /(عامل ايه|اخبارك|ازيك|كيف حالك|كيفك|شلونك)/.test(q) && q.split(' ').length <= 6;
 }
 function isThanks(q){
-  return /^(شكرا|شكرن|جزاك|تسلم|مشكور|متشكر|الف شكر)/.test(q);
+  return /^(شكرا|شكرن|جزاك|تسلم|مشكور|متشكر|الف شكر|ربنا يكرمك|الله ينور)/.test(q);
+}
+function isFarewell(q){
+  return /^(مع السلامه|تصبح علي خير|الي اللقاء|باي|وداعا)/.test(q) && q.split(' ').length <= 5;
+}
+function isCompliment(q){
+  return /(ممتاز|جميل|رائع|تحفه|عاش|برافو|تمام|حلو)/.test(q) && q.split(' ').length <= 5;
+}
+function isIdentity(q){
+  return /(مين انت|انت مين|اسمك ايه|مين عامل الموقع|مين صاحب الموقع|مين اللي عمل|عرف بنفسك)/.test(q);
 }
 function isNaming(q){
   return /(سبب|لماذا|ليه).*(تسمي|سمي|اسم|لقب)/.test(q)
@@ -1334,7 +2078,7 @@ function isOrigin(q){
   return /(اول من|جاء الي|جاء الى|حضر الي|حضر الى|قدم الي|من اين|عنيبس|عرابه)/.test(q);
 }
 function isStats(q){
-  return /(احصائ|تعداد)/.test(q)
+  return /(احصائ|تعداد|عداد|1900)/.test(q)
       || /(كم|عدد)\s+(فرد|شخص|ناس|افراد|عضو|اسر)/.test(q)
       || /(عدد افراد|عدد الناس|عدد الاسر)/.test(q);
 }
@@ -1347,41 +2091,83 @@ function isBranches(q){
 function isNotes(q){
   return /(ملاحظ|خلاصه|الوضع الحالي|حاليا|هجره|انقراض ال)/.test(q);
 }
+function isPioneersAsk(q){
+  return /(القيادات التعليميه|قيادات تعليميه|مبادره|المعلمين|المربين|الاعلام|اعلام العائله|شيوخ العائله|مشايخ العائله|دكاتره العائله|الدكاتره|التعليميه|تكريم|المؤسسات التعليميه|الازهر|معهد طلائع|نزله علي|ابو بكر الصديق|جهينه الازهريه|جهينه التعليميه|وعظ سوهاج|وعظ جهينه|عرعر|الدراسات القرانيه|كلية المعلمين)/.test(q);
+}
+function isGalleryAsk(q){
+  return /(صور|صوره|معرض|البوم|فوتو|photos?|gallery)/.test(q);
+}
+function isAuthorAsk(q){
+  return /(مين الكاتب|من اعد|مين عمل|مؤلف|من جمع|كاتب النبذه|الاعداد)/.test(q);
+}
 
-/* ---------- 11. المحرك الرئيسي ---------- */
+/* ---------- 12. المحرك الرئيسي ---------- */
 var contextPerson = null;
 
 function answer(raw){
   var raw2 = (raw || '').trim();
   var q = norm(raw2);
-  if (!q) return 'اكتب اسم شخص أو سؤالًا عن العائلة.';
+  if (!q) return '';
 
-  /* --- تحية وشكر --- */
-  if (isGreeting(q)) {
-    return 'وعليكم السلام ورحمة الله 🌿\nأنا مساعد شجرة عائلة «أبناء إبراهيم سليمان (آل البق وأبو النجا)».\nاسألني بأي صيغة — عن أي فرد، أو سبب التسمية، أو النسب، أو الإحصائيات، أو الملاحظات.';
+  if (isGreeting(q) && !/(عامل|اخبار|كيف)/.test(q)) {
+    return 'وعليكم السلام ورحمة الله وبركاته 🌿\nأهلًا وسهلًا بك، تحت أمرك في أي استفسار عن العائلة.';
   }
-  if (isThanks(q)) return 'العفو 🌿 في خدمتك دائمًا.';
+  if (isHowAreYou(q)) {
+    return 'الحمد لله بخير وفي أحسن حال 🌿 شكرًا لسؤالك.\nكيف أقدر أخدمك اليوم بخصوص عائلة أبناء إبراهيم سليمان؟';
+  }
+  if (isThanks(q)) return 'العفو 🌿 ربنا يبارك فيك، في خدمتك دائمًا.';
+  if (isFarewell(q)) return 'في أمان الله ورعايته 🌿 نورت في أي وقت.';
+  if (isCompliment(q)) return 'ربنا يكرمك 🌿 هذا من حسن ذوقك.';
+  if (isIdentity(q)) {
+    return 'أنا المساعد الذكي الخاص بديوان عائلة أبناء إبراهيم سليمان البوقي (آل البق وأبو النجا) 🌿\nأجيب عن أسئلة النسب، الشجرة، القيادات التعليمية، والملاحظات.';
+  }
+  if (isAuthorAsk(q)) {
+    return '📝 النبذة والملاحظات من إعداد الأستاذ الدكتور / علي عبد المقصود أبو النجا (رئيس قسم الدراسات القرآنية بكلية المعلمين بعرعر وعميد معهد طلائع الإسلام الأزهري).';
+  }
+  if (isGalleryAsk(q)) {
+    return '📸 قسم «صور العائلة» يعرض الآن 8 صور تذكارية للعائلة داخل الموقع، ويمكنك الضغط على أي صورة لتكبيرها والتنقل بينها بكل سهولة.';
+  }
+  if (/(من هم|قائمه|اذكر|اسماء|عدد|كم).*(القيادات التعليميه|قيادات تعليميه|المعلمين|الاعلام|شيوخ العائله)/.test(q)) {
+    return pioneersListText();
+  }
+  if (/(المتوفين|الراحلين|رحمه الله|عليه رحمه الله|المغفور لهم).*(تعليم|شيخ|دكتور|استاذ|قيادات)/.test(q)
+      || /(قيادات|شيوخ|مربين).*(متوفي|رحمه الله|راحل)/.test(q)) {
+    return pioneersDeceasedText();
+  }
 
-  /* --- نوايا عامة (بدون شخص) --- */
+  var pioneerHits = findPioneer(raw2);
+  var topPioneerHit = pioneerHits.length ? pioneerHits[0] : null;
+
+  if (topPioneerHit && topPioneerHit.score >= 55) {
+    return pioneerCardText(topPioneerHit.pioneer);
+  }
+
+  if (isPioneersAsk(q)) {
+    if (topPioneerHit) return pioneerCardText(topPioneerHit.pioneer);
+    if (/(رعايه|صفحه رسميه|مبادره|مؤسسات|تكريم|بصمه|حرصا)/.test(q)) {
+      return '🏅 حرصاً منا على ذكر وتكريم القيادات التعليمية بالعائلة، وتحت رعاية الصفحة الرسمية لعائلات البق وأبو النجا:\n\n' +
+             'تضم القائمة ' + EDU_PIONEERS.length + ' قيادات تعليمية بارزة (شيوخ أزهر، دكاترة جامعات، مديرو مدارس وإدارات تعليمية).\n' +
+             'اسأل عن أي اسم أو مؤسسة لتفصيلها.';
+    }
+    return pioneersListText();
+  }
+
   if (isNaming(q)) return namingAnswer();
   if (isStats(q)) return statsAnswer();
   if (isBranches(q)) return branchesAnswer();
   if (isNotes(q)) return notesAnswer();
 
-  /* --- البحث عن أشخاص --- */
   var hits = findPersons(raw2);
   var topHit = hits.length ? hits[0] : null;
   var topScore = topHit ? topHit.score : 0;
   var topPerson = topHit ? topHit.person : null;
 
-  /* --- كيانات غير شجرية (المزيكي، الفرشوطي، إلخ) --- */
   for (var key in ENTITIES) {
     if (q.indexOf(key) !== -1 && topScore < 100) {
       return '📚 ' + ENTITIES[key];
     }
   }
 
-  /* --- "أبو X" كسؤال عن والد X --- */
   if (topScore < 100) {
     var tokens = q.split(' ').filter(Boolean);
     for (var i = 0; i < tokens.length - 1; i++) {
@@ -1401,7 +2187,6 @@ function answer(raw){
     }
   }
 
-  /* --- مطابقة شخص تامة (100+) --- */
   if (topScore >= 100 && topPerson) {
     contextPerson = topPerson;
 
@@ -1415,7 +2200,6 @@ function answer(raw){
     return personCard(topPerson);
   }
 
-  /* --- "والد شعيب" — حتى لو تطابق جزئي --- */
   if (/(والد|والده|والدته|ابوه|ابيه|امه)\b/.test(q)) {
     if (topPerson) { contextPerson = topPerson; return parentAnswer(topPerson); }
     if (contextPerson) return parentAnswer(contextPerson);
@@ -1429,14 +2213,12 @@ function answer(raw){
     return childrenAnswer(topPerson);
   }
 
-  /* --- سياق (بعد الحديث عن شخص) --- */
   if (contextPerson && /(هو|هي|ابن|ابناء|اولاد|اخوه|والد|ابوه|ذريته)/.test(q) && !topPerson) {
     if (/(ابناء|اولاد|ذريه|نسل)/.test(q)) return childrenAnswer(contextPerson);
     if (/(اخوه|اخوات)/.test(q)) return siblingsAnswer(contextPerson);
     if (/(والد|ابوه|ابيه)/.test(q)) return parentAnswer(contextPerson);
   }
 
-  /* --- أسماء شخصية بمطابقة جزئية --- */
   if (topPerson && topScore >= 40) {
     contextPerson = topPerson;
     if (hits.length > 1 && topScore < 80) {
@@ -1445,7 +2227,6 @@ function answer(raw){
     return personCard(topPerson);
   }
 
-  /* --- بحث في الملاحظات --- */
   var noteHits = searchNotes(raw2);
   if (noteHits.length) {
     var out = '🔍 وجدت هذه المعلومات ذات الصلة:\n\n';
@@ -1458,35 +2239,63 @@ function answer(raw){
     return out.trim();
   }
 
-  /* --- قوائم بدون شخص --- */
   if (/(انقرض)/.test(q)) return endedAnswer();
   if (/(لم ينجب|لم يتزوج|ما انجب|مش متجوز|بدون ذريه)/.test(q)) return noneAnswer();
-  if (/(ذريته معروفه|ذريتهم معروفه|ذريتهم معروفه|معروفه ذريته)/.test(q)) return knownAnswer();
+  if (/(ذريته معروفه|ذريتهم معروفه|معروفه ذريته)/.test(q)) return knownAnswer();
   if (isListAll(q)) return listAllAnswer();
-
-  /* --- أول من جاء / عنيبس --- */
   if (isOrigin(q)) return originAnswer();
 
-  /* --- fallback --- */
-  return 'لم أجد إجابة واضحة لـ «' + raw2 + '» في بيانات العائلة. 🤔\n\n' +
-         'جرّب:\n' +
-         '• اسم شخص (شعيب، حسين، أبو النجا، السيد عبد الكريم...)\n' +
+  return 'لم أتمكن من تحديد استعلام دقيق حول: «' + raw2 + '» 🤔\n\n' +
+         'يمكنك تجربة:\n' +
+         '• اسم فرد من العائلة (مثل: شعيب، حسين، أبو النجا، السيد عبد الكريم)\n' +
          '• «أبناء حسين» — «إخوة شعيب» — «والد حسين»\n' +
-         '• «كم عدد أفراد العائلة؟»\n' +
-         '• «سبب التسمية» — «أول من جاء إلى عنيبس»\n' +
-         '• «من انقرضت ذريته؟» — «ملاحظات»';
+         '• «من هم القيادات التعليمية؟» — «الدكتور علي عبد المقصود»\n' +
+         '• «عدد أفراد العائلة» — «سبب التسمية» — «أول من جاء إلى عنيبس»';
 }
 
-/* ---------- 12. واجهة الشات ---------- */
+/* ---------- 13. واجهة الشات الاحترافية (بدون رد تلقائي عند الفتح) ---------- */
 var fab      = document.getElementById('chatFab');
 var panel    = document.getElementById('chatPanel');
 var closeBtn = document.getElementById('chatClose');
 var msgBox   = document.getElementById('chatMessages');
 var form     = document.getElementById('chatForm');
 var input    = document.getElementById('chatInput');
-var booted   = false;
+var emptyStateShown = false;
+var isResponding = false;
 
 function scrollDown(){ msgBox.scrollTop = msgBox.scrollHeight; }
+
+function showEmptyState(){
+  if (emptyStateShown) return;
+  emptyStateShown = true;
+
+  var box = document.createElement('div');
+  box.className = 'chat-empty-state';
+  box.id = 'chatEmptyState';
+  box.innerHTML =
+    '<div class="chat-empty-icon">🌿</div>' +
+    '<div class="chat-empty-title">ديوان عائلة أبناء إبراهيم سليمان</div>' +
+    '<div class="chat-empty-sub">اختر أحد الاقتراحات السريعة أو اكتب استفسارك في الأسفل للبدء.</div>' +
+    '<div class="chat-chips">' +
+      '<button type="button" class="chat-chip" data-q="من هم القيادات التعليمية؟">🏅 القيادات التعليمية</button>' +
+      '<button type="button" class="chat-chip" data-q="أبناء شعيب">🌿 أبناء شعيب</button>' +
+      '<button type="button" class="chat-chip" data-q="سبب التسمية">📛 سبب التسمية</button>' +
+      '<button type="button" class="chat-chip" data-q="عدد أفراد العائلة">📊 عدد العائلة</button>' +
+    '</div>';
+
+  msgBox.appendChild(box);
+
+  box.querySelectorAll('.chat-chip').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      ask(this.getAttribute('data-q'));
+    });
+  });
+}
+
+function removeEmptyState(){
+  var el = document.getElementById('chatEmptyState');
+  if (el && el.parentNode) el.parentNode.removeChild(el);
+}
 
 function addMsg(text, who){
   var div = document.createElement('div');
@@ -1498,35 +2307,56 @@ function addMsg(text, who){
 }
 
 function botReply(text){
-  var typing = document.createElement('div');
-  typing.className = 'msg bot typing';
-  typing.innerHTML = '<span></span><span></span><span></span>';
-  msgBox.appendChild(typing);
+  if (isResponding) return;
+  isResponding = true;
+
+  var thinking = document.createElement('div');
+  thinking.className = 'msg bot typing';
+  thinking.innerHTML = '<span>جاري التحليل</span><span class="dots"><span></span><span></span><span></span></span>';
+  msgBox.appendChild(thinking);
   scrollDown();
-  var delay = Math.min(1000, 350 + text.length * 1.4);
+
+  var thinkDelay = Math.min(1100, 650 + text.length * 2.5);
+
   setTimeout(function(){
-    if (typing.parentNode) typing.parentNode.removeChild(typing);
-    addMsg(text, 'bot');
-  }, delay);
+    if (thinking.parentNode) thinking.parentNode.removeChild(thinking);
+
+    var bubble = addMsg('', 'bot');
+    var i = 0;
+    var total = text.length;
+    var chunkSize = 2;
+
+    function typeStep(){
+      if (i >= total) {
+        isResponding = false;
+        return;
+      }
+      i = Math.min(total, i + chunkSize);
+      bubble.textContent = text.slice(0, i);
+      scrollDown();
+      var delay = 18;
+      if (text.charAt(i - 1) === '\n') delay = 55;
+      setTimeout(typeStep, delay);
+    }
+    typeStep();
+  }, thinkDelay);
 }
 
 function ask(text){
   var t = (text || '').trim();
-  if (!t) return;
+  if (!t || isResponding) return;
+  removeEmptyState();
   addMsg(t, 'user');
   input.value = '';
   var reply = answer(t);
-  botReply(reply);
+  if (reply) botReply(reply);
 }
 
 function openChat(){
   panel.classList.add('open');
   fab.classList.add('hidden');
-  if (!booted) {
-    booted = true;
-    addMsg('أهلًا بك 🌿\nأنا مساعد شجرة عائلة «أبناء إبراهيم سليمان (آل البق وأبو النجا)».\n\nاكتب أي سؤال — بالعربي وبأي صيغة:\n• اسم أي فرد في الشجرة\n• «أبناء حسين» — «إخوة شعيب» — «والد حسين»\n• «كم عدد أفراد العائلة؟»\n• «سبب التسمية» — «أول من جاء إلى عنيبس»\n• «من انقرضت ذريته؟» — «ملاحظات»', 'bot');
-  }
-  setTimeout(function(){ input.focus(); }, 220);
+  if (!emptyStateShown) showEmptyState();
+  setTimeout(function(){ input.focus(); }, 200);
 }
 
 function closeChat(){
