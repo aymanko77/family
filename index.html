@@ -198,16 +198,14 @@
     box-shadow:var(--shadow-md);
   }
   .intro-box p{
-    color:#eef2fb;
+    color:#e8eefc!important;
     font-family:"Cairo",system-ui,-apple-system,sans-serif;
-    font-size:clamp(1rem,1.8vw,1.12rem);
-    line-height:2.05;
-    font-weight:600;
-    margin-bottom:16px;
-    text-align:justify;
+    font-size:clamp(1rem,1.75vw,1.12rem);
+    line-height:2.15;font-weight:600;margin-bottom:16px;text-align:justify;
+    padding:0 2px 16px;border-bottom:1px solid rgba(157,176,255,.16);
   }
-  .intro-box p:last-child{margin-bottom:0}
-  .intro-box strong{color:#eef2fb;font-weight:800;}
+  .intro-box p:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+  .intro-box strong{color:inherit!important;font-weight:900;background:rgba(77,107,254,.12);padding:0 3px;border-radius:4px;}
 
   /* ===== Developer Card ===== */
   .dev-card{
@@ -809,6 +807,8 @@
   .news-action-btn.liked{color:var(--blue-3);background:rgba(77,107,254,.14);border-color:rgba(77,107,254,.35)}
   .news-action-btn.liked .heart{color:var(--red)}
   .news-comments{padding:8px 14px 12px;border-top:1px solid var(--border);background:rgba(0,0,0,.14)}
+  .comments-more{display:block;width:100%;margin:2px 0 10px;padding:8px 12px;border:1px solid rgba(77,107,254,.28);border-radius:9px;background:rgba(77,107,254,.10);color:var(--blue-3);font:800 .78rem Cairo,sans-serif;cursor:pointer;transition:.2s}
+  .comments-more:hover{background:rgba(77,107,254,.2);color:#fff}
   .news-comment{
     position:relative;padding:8px 12px 8px 12px;margin-bottom:8px;border-radius:10px;
     background:var(--card);border:1px solid rgba(255,255,255,.05);
@@ -866,20 +866,26 @@
   /* ===== Admin Bar ===== */
   .admin-bar{
     position:sticky;top:64px;z-index:99;
-    background:linear-gradient(135deg,rgba(251,191,36,.16),rgba(217,119,6,.08));
-    border-bottom:1px solid rgba(251,191,36,.35);
-    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    background:linear-gradient(135deg,rgba(10,18,32,.97),rgba(19,31,56,.96));
+    border-bottom:1px solid rgba(77,107,254,.38);
+    box-shadow:0 12px 28px rgba(0,0,0,.24);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
   }
   .admin-bar[hidden]{display:none}
   .admin-bar-content{
-    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-    justify-content:center;padding:9px 14px;
+    width:min(1120px,calc(100% - 24px));margin:auto;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    justify-content:center;padding:13px 16px;
+    background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(77,107,254,.07));
+    border-inline:1px solid rgba(77,107,254,.16);
   }
+  .admin-bar-content::before{content:"لوحة التحكم";font-size:.82rem;font-weight:900;color:#c7d2fe;margin-inline-end:8px;letter-spacing:.2px}
+  .admin-action{min-height:38px;padding:8px 15px;border-radius:11px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
   .admin-badge{
     display:inline-flex;align-items:center;gap:6px;
-    padding:4px 12px;border-radius:999px;
-    background:rgba(251,191,36,.22);border:1px solid rgba(251,191,36,.5);
-    color:var(--gold-3);font-size:.76rem;font-weight:800;
+    padding:7px 13px;border-radius:11px;
+    background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(217,119,6,.08));border:1px solid rgba(251,191,36,.35);
+    color:#fde68a;font-size:.78rem;font-weight:900;
   }
   .admin-action{
     font-size:.78rem;font-weight:800;padding:6px 12px;
@@ -938,6 +944,19 @@
   .modal-actions button.cancel:hover{color:#fff;border-color:rgba(255,255,255,.2)}
   .modal-actions button.primary{background:linear-gradient(135deg,var(--blue),#324cc7);color:#fff}
   .modal-actions button.primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(77,107,254,.35)}
+
+
+  .confirm-overlay{position:fixed;inset:0;z-index:600;background:rgba(4,8,17,.78);backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:.2s}
+  .confirm-overlay.open{opacity:1;pointer-events:auto}
+  .confirm-box{width:min(410px,100%);background:linear-gradient(160deg,#172744,#0f1a2e);border:1px solid rgba(77,107,254,.48);border-radius:20px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.55);text-align:center;transform:translateY(10px) scale(.98);transition:.2s}
+  .confirm-overlay.open .confirm-box{transform:translateY(0) scale(1)}
+  .confirm-icon{width:54px;height:54px;margin:0 auto 12px;border-radius:17px;display:grid;place-items:center;font-size:1.55rem;background:rgba(251,113,133,.13);border:1px solid rgba(251,113,133,.3)}
+  .confirm-box h3{color:#fff;font-size:1.08rem;font-weight:900;margin-bottom:7px}
+  .confirm-box p{color:#b9c5dc;font-size:.86rem;line-height:1.8}
+  .confirm-actions{display:flex;gap:9px;margin-top:20px}
+  .confirm-actions button{flex:1;border:0;border-radius:10px;padding:10px 14px;font:800 .84rem Cairo,sans-serif;cursor:pointer}
+  .confirm-cancel{background:#263653;color:#dbe5f8;border:1px solid rgba(255,255,255,.08)!important}
+  .confirm-ok{background:linear-gradient(135deg,#e34e70,#b92f55);color:#fff;box-shadow:0 6px 16px rgba(185,47,85,.25)}
 
   /* ===== Footer ===== */
   footer{
@@ -1042,9 +1061,14 @@
     text-align:center;padding:20px 10px;gap:10px;flex:1;
   }
   .chat-empty-icon{
-    width:50px;height:50px;border-radius:14px;
+    width:52px;height:52px;border-radius:14px;
     background:rgba(77,107,254,.16);border:1px solid rgba(77,107,254,.35);
     display:grid;place-items:center;font-size:1.4rem;
+    overflow:hidden;flex:0 0 auto;
+  }
+  .chat-empty-icon img{
+    width:100%;height:100%;object-fit:cover;object-position:center;
+    display:block;border-radius:13px;background:#0a1220;
   }
   .chat-empty-title{font-size:.92rem;font-weight:800;color:#fff}
   .chat-empty-sub{font-size:.78rem;color:var(--muted);line-height:1.75;max-width:260px}
@@ -1125,6 +1149,27 @@
   [data-edit-id].edit-active:hover{background:rgba(251,191,36,.1)}
   [data-edit-id].edit-active:focus{outline:2px solid var(--gold);background:rgba(251,191,36,.12)}
 
+  /* ===== Nav Toast: horizontal ribbon beneath the family brand ===== */
+  .nav-toast{
+    position:fixed;top:76px;left:50%;width:min(760px,calc(100vw - 28px));
+    transform:translateX(-50%) translateY(-12px);
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    padding:9px 18px;border-radius:0 0 16px 16px;
+    background:linear-gradient(110deg,rgba(19,31,56,.98),rgba(35,55,105,.97));
+    border:1px solid rgba(251,191,36,.42);border-top:0;
+    color:#fff;font-size:.82rem;font-weight:800;
+    box-shadow:0 12px 30px rgba(0,0,0,.28),0 3px 14px rgba(251,191,36,.12);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    opacity:0;pointer-events:none;transition:.28s ease;
+    z-index:250;text-align:center;line-height:1.65;
+  }
+  .nav-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .nav-toast .nt-icon{
+    display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;
+    border-radius:9px;background:rgba(251,191,36,.16);color:var(--gold-3);
+    border:1px solid rgba(251,191,36,.25);font-size:.95rem;
+  }
+
   /* ===== Responsive ===== */
   @media(max-width:900px){
     .nav-links{
@@ -1143,6 +1188,7 @@
     .brand-mark{width:38px;height:38px}
     .brand-title{font-size:.76rem}
     .brand-sub{font-size:.6rem}
+    .menu-btn{width:38px;height:38px;flex-basis:38px;border-radius:11px}
     .hero{padding:26px 0 20px}
     .home-cards{gap:10px;margin:16px auto 24px}
     .home-card{padding:16px 8px;border-radius:15px}
@@ -1159,7 +1205,8 @@
     .admin-bar{top:64px}
     .admin-bar-content{gap:6px;padding:7px 9px}
     .admin-badge{font-size:.7rem;padding:3px 9px}
-    .admin-action{font-size:.72rem;padding:5px 9px}
+    .admin-action{font-size:.72rem;padding:7px 10px}
+    .admin-bar-content::before{width:100%;text-align:center;margin:0 0 3px}
     .chat-fab{width:50px;height:50px;right:14px;bottom:14px;font-size:1.2rem;border-radius:13px}
     .chat-panel{right:8px;left:8px;bottom:8px;width:auto;height:min(78vh,580px);height:min(78dvh,580px);border-radius:14px}
     .msg{max-width:95%;font-size:.8rem;line-height:1.8}
@@ -1169,6 +1216,7 @@
     .dev-card{padding:26px 16px 20px;border-radius:20px}
     .dev-avatar-ring{width:126px;height:126px}
     .dev-name{font-size:1.2rem}
+    .nav-toast{top:70px;font-size:.74rem;padding:8px 12px;width:calc(100vw - 20px)}
   }
   @media(max-width:420px){
     .gallery-grid{grid-template-columns:1fr}
@@ -1461,6 +1509,8 @@
   </div>
 </div>
 
+<div class="confirm-overlay" id="confirmOverlay" aria-hidden="true"><div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="confirm-icon">⚠️</div><h3 id="confirmTitle">تأكيد العملية</h3><p id="confirmMessage">هل أنت متأكد من المتابعة؟</p><div class="confirm-actions"><button type="button" class="confirm-cancel" id="confirmCancel">إلغاء</button><button type="button" class="confirm-ok" id="confirmOk">نعم، متابعة</button></div></div></div>
+
 <button class="chat-fab" id="chatFab" aria-label="زين AI" title="زين AI">
   <img id="chatFabImg" src="https://raw.githubusercontent.com/aymanko77/family/main/ai.jpg" alt="زين AI" />
 </button>
@@ -1487,6 +1537,8 @@
   </form>
 </div>
 
+<div class="nav-toast" id="navToast" role="status" aria-live="polite"></div>
+
 <script>
 /* ============================================================
    ====== Storage Helpers ======
@@ -1497,6 +1549,18 @@ function _lsRemove(k){ try { localStorage.removeItem(k); } catch(e){} }
 function _ssGet(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
 function _ssSet(k, v){ try { sessionStorage.setItem(k, v); } catch(e){} }
 function _ssRemove(k){ try { sessionStorage.removeItem(k); } catch(e){} }
+function _askConfirm(message, title){
+  return new Promise(function(resolve){
+    var overlay=document.getElementById('confirmOverlay'), msg=document.getElementById('confirmMessage'), ttl=document.getElementById('confirmTitle');
+    if(!overlay){ resolve(window.confirm(message)); return; }
+    msg.textContent=message||'هل أنت متأكد من المتابعة؟'; ttl.textContent=title||'تأكيد العملية';
+    function finish(value){ overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); ok.removeEventListener('click',yes); cancel.removeEventListener('click',no); overlay.removeEventListener('click',outside); resolve(value); }
+    var ok=document.getElementById('confirmOk'), cancel=document.getElementById('confirmCancel');
+    function yes(){finish(true)} function no(){finish(false)} function outside(e){if(e.target===overlay)no()}
+    ok.addEventListener('click',yes); cancel.addEventListener('click',no); overlay.addEventListener('click',outside);
+    overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false');
+  });
+}
 
 function _userId(){
   var id = _lsGet('familyUserId', null);
@@ -1924,6 +1988,20 @@ window.__applyEditMode = function(on){
 };
 
 /* ============================================================
+   ====== Nav Toast (إشعار عند الانتقال لأي قسم غير الرئيسية) ======
+   ============================================================ */
+function showNavToast(){
+  var t = document.getElementById('navToast');
+  if (!t) return;
+  t.innerHTML = '<span class="nt-icon">🏠</span>للرجوع إلى الصفحة الرئيسية اضغط على شعار العائلة أو اسمها في الأعلى';
+  t.classList.add('show');
+  if (window.__navToastTimer) clearTimeout(window.__navToastTimer);
+  window.__navToastTimer = setTimeout(function(){
+    t.classList.remove('show');
+  }, 5000);
+}
+
+/* ============================================================
    ====== Router ======
    ============================================================ */
 function router(){
@@ -1947,7 +2025,11 @@ function router(){
   window.scrollTo(0, 0);
   if (hash === 'tree' && window.__ensureTreeRendered) window.__ensureTreeRendered();
 }
-window.addEventListener('hashchange', router);
+window.addEventListener('hashchange', function(){
+  router();
+  var h = (location.hash || '#home').slice(1) || 'home';
+  if (h !== 'home') setTimeout(showNavToast, 250);
+});
 
 document.querySelectorAll('[data-nav]').forEach(function(a){
   a.addEventListener('click', function(e){
@@ -2109,13 +2191,15 @@ window.GALLERY_URLS = [
         del.textContent = '✕';
         del.addEventListener('click', function(e){
           e.stopPropagation();
-          if (!confirm('حذف هذه الصورة نهائيًا؟')) return;
-          if (item.builtIn){
-            var d = getDeleted(); d.push(item.src); saveDeleted(d);
-          } else {
-            saveCustom(getCustom().filter(function(c){ return c.id !== item.id; }));
-          }
-          render();
+          _askConfirm('هل تريد حذف هذه الصورة من المعرض؟','حذف الصورة').then(function(yes){
+            if (!yes) return;
+            if (item.builtIn){
+              var d = getDeleted(); d.push(item.src); saveDeleted(d);
+            } else {
+              saveCustom(getCustom().filter(function(c){ return c.id !== item.id; }));
+            }
+            render();
+          });
         });
         card.appendChild(del);
       }
@@ -2226,9 +2310,10 @@ window.GALLERY_URLS = [
         db.className = 'news-post-del';
         db.type = 'button'; db.textContent = '✕';
         db.addEventListener('click', function(){
-          if (!confirm('حذف هذا المنشور نهائيًا؟')) return;
+          _askConfirm('هل تريد حذف هذا المنشور نهائيًا؟','حذف المنشور').then(function(yes){ if(!yes) return;
           savePosts(getPosts().filter(function(p){ return p.id !== post.id; }));
           render();
+          });
         });
         head.appendChild(db);
       }
@@ -2275,8 +2360,13 @@ window.GALLERY_URLS = [
       var cw = document.createElement('div');
       cw.className = 'news-comments';
 
-      (post.comments || []).forEach(function(c){
+      var allComments = post.comments || [];
+      var commentsExpanded = false;
+      var commentsList = document.createElement('div');
+      commentsList.className = 'news-comments-list';
+      allComments.forEach(function(c, commentIndex){
         var cEl = document.createElement('div');
+        if (commentIndex >= 2) cEl.style.display = 'none';
         cEl.className = 'news-comment';
         var canDelete = (c.authorId === myId) || admin;
         var delHtml = canDelete
@@ -2290,16 +2380,28 @@ window.GALLERY_URLS = [
         var del = cEl.querySelector('.news-comment-del');
         if (del){
           del.addEventListener('click', function(){
-            if (!confirm('حذف تعليقك؟')) return;
+            _askConfirm('هل تريد حذف هذا التعليق؟','حذف التعليق').then(function(yes){ if(!yes) return;
             var all = getPosts();
             var t = all.find(function(p){ return p.id === post.id; });
             if (!t) return;
             t.comments = (t.comments || []).filter(function(x){ return x.id !== c.id; });
             savePosts(all); render();
+            });
           });
         }
-        cw.appendChild(cEl);
+        commentsList.appendChild(cEl);
       });
+      if (allComments.length > 2){
+        var moreBtn=document.createElement('button'); moreBtn.type='button'; moreBtn.className='comments-more';
+        moreBtn.textContent='عرض باقي التعليقات (' + (allComments.length-2) + ')';
+        moreBtn.addEventListener('click',function(){
+          commentsExpanded=!commentsExpanded;
+          Array.prototype.forEach.call(commentsList.children,function(el,index){if(index>=2)el.style.display=commentsExpanded?'':'none';});
+          moreBtn.textContent=commentsExpanded?'إخفاء التعليقات الإضافية':'عرض باقي التعليقات ('+(allComments.length-2)+')';
+        });
+        cw.appendChild(moreBtn);
+      }
+      cw.appendChild(commentsList);
 
       var fm = document.createElement('form');
       fm.className = 'news-comment-form';
@@ -2370,13 +2472,14 @@ window.GALLERY_URLS = [
   if (addPostBtn) addPostBtn.addEventListener('click', function(){ openModal(postModal); });
   var resetTextsBtn = document.getElementById('adminResetTextsBtn');
   if (resetTextsBtn) resetTextsBtn.addEventListener('click', function(){
-    if (!confirm('إعادة جميع النصوص المعدلة إلى الأصل؟')) return;
+    _askConfirm('سيتم إرجاع النصوص التي عدلتها إلى محتوى النسخة الأصلية. هل تريد المتابعة؟','إعادة النصوص').then(function(yes){ if(!yes) return;
     try {
       Object.keys(localStorage).forEach(function(k){
         if (k.indexOf('familyEdit_') === 0) localStorage.removeItem(k);
       });
     } catch(e){}
     location.reload();
+    });
   });
   var logoutBtn = document.getElementById('adminLogoutBtn');
   if (logoutBtn) logoutBtn.addEventListener('click', function(){ window.__setAdmin(false); });
@@ -2928,7 +3031,7 @@ window.GALLERY_URLS = [
 })();
 
 /* ============================================================
-   ====== Chat AI ======
+   ====== Chat AI (زين) ======
    ============================================================ */
 (function(){
   var AI_AVATAR_FALLBACK = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
@@ -2939,6 +3042,8 @@ window.GALLERY_URLS = [
     '<text x="50" y="64" font-size="40" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900">ز</text>' +
     '</svg>'
   );
+
+  var AI_IMG_URL = 'https://raw.githubusercontent.com/aymanko77/family/main/ai.jpg';
 
   function setupAiImages(){
     ['chatFabImg', 'chatAvatarImg'].forEach(function(id){
@@ -2965,13 +3070,14 @@ window.GALLERY_URLS = [
   var awaitingPassword = false;
 
   function scrollChat(){
-    if (chatMessages) chatMessages.scrollTop = chatMessages.scrollHeight;
+    if (!chatMessages) return;
+    chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 
   function renderChatEmpty(){
     if (!chatMessages) return;
     chatMessages.innerHTML = '<div class="chat-empty-state">' +
-      '<div class="chat-empty-icon">🤖</div>' +
+      '<div class="chat-empty-icon"><img src="' + AI_IMG_URL + '" alt="زين AI" onerror="this.parentNode.textContent=\'🤖\';" /></div>' +
       '<div class="chat-empty-title">زين AI</div>' +
       '<div class="chat-empty-sub">مرحبًا بك! أنا مساعد الموقع الرسمي. اسألني عن القيادات التعليمية، الشجرة، الأخبار، الصور، أو المطور.</div>' +
       '<div class="chat-chips">' +
@@ -2992,6 +3098,8 @@ window.GALLERY_URLS = [
     var div = document.createElement('div');
     div.className = 'msg ' + role;
     div.innerHTML = html;
+    var empty = chatMessages.querySelector('.chat-empty-state');
+    if (empty) empty.remove();
     chatMessages.appendChild(div);
     scrollChat();
     return div;
@@ -3002,6 +3110,8 @@ window.GALLERY_URLS = [
     var div = document.createElement('div');
     div.className = 'msg bot typing';
     div.innerHTML = '<span class="dots"><span></span><span></span><span></span></span> جاري الكتابة...';
+    var empty = chatMessages.querySelector('.chat-empty-state');
+    if (empty) empty.remove();
     chatMessages.appendChild(div);
     scrollChat();
     return div;
@@ -3108,49 +3218,6 @@ window.GALLERY_URLS = [
     return results.slice(0, 5);
   }
 
-  var STOPWORDS = {
-    'من':1,'ما':1,'هو':1,'هي':1,'عن':1,'في':1,'على':1,'الي':1,'الى':1,'هل':1,
-    'كيف':1,'لماذا':1,'متي':1,'متى':1,'اين':1,'أين':1,'هذا':1,'هذه':1,'ذلك':1,
-    'التي':1,'الذي':1,'و':1,'او':1,'أو':1,'ثم':1,'مع':1,'كل':1,'بعض':1,'اي':1,
-    'أي':1,'ان':1,'أن':1,'إن':1,'كان':1,'يكون':1,'لي':1,'لك':1,'له':1,'لها':1,
-    'هم':1,'هن':1,'نحن':1,'انا':1,'أنا':1,'انت':1,'أنت':1,'ممكن':1,'عايز':1,
-    'اريد':1,'أريد':1,'فضلك':1,'لو':1,'سمحت':1,'معلومات':1,'سؤال':1,'اجابه':1,
-    'إجابة':1,'موقع':1,'الموقع':1,'الصفحه':1,'الصفحة':1
-  };
-
-  function sectionSnippet(selector, nav, label){
-    var el = document.querySelector(selector);
-    if (!el) return null;
-    var txt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
-    if (!txt) return null;
-    var norm = normalize(txt);
-    return { norm: norm, txt: txt, nav: nav, label: label };
-  }
-
-  function findSiteAnswer(qNorm){
-    var words = qNorm.split(' ').filter(function(w){ return w.length >= 3 && !STOPWORDS[w]; });
-    if (!words.length) return null;
-    var sections = [
-      sectionSnippet('#page-home .intro-box', 'home', 'الصفحة الرئيسية'),
-      sectionSnippet('#page-pioneers .pioneers-banner', 'pioneers', 'القيادات التعليمية'),
-      sectionSnippet('#page-notes .notes-box', 'notes', 'الملاحظات'),
-      sectionSnippet('#page-dev .dev-card', 'dev', 'صفحة المطور')
-    ].filter(Boolean);
-
-    for (var i = 0; i < sections.length; i++){
-      var sec = sections[i];
-      var found = words.some(function(w){ return sec.norm.indexOf(w) !== -1; });
-      if (found){
-        var snippet = sec.txt.slice(0, 240);
-        if (sec.txt.length > 240) snippet += '...';
-        return '<div>📄 ' + _escapeHtml(sec.label) + ':</div>' +
-          '<div style="margin-top:4px;color:#cbd5e1">' + _escapeHtml(snippet) + '</div>' +
-          '<div><a class="ai-link" data-nav="' + sec.nav + '">الانتقال للصفحة</a></div>';
-      }
-    }
-    return null;
-  }
-
   function buildNameResultsHtml(results){
     var html = '<div>🔍 النتائج:</div>';
     results.forEach(function(r){
@@ -3200,13 +3267,15 @@ window.GALLERY_URLS = [
     if (qNorm === 'ادمن' || qNorm === 'الادمن' || qNorm === 'وضع الادمن' || qNorm === 'تفعيل الادمن'){
       if (window.__isAdmin()) return '🔐 وضع الأدمن مفعل حاليًا.';
       awaitingPassword = true;
-      return '🔐 اكتب كلمة السر لتفعيل وضع الأدمن.';
+      if (chatInput){ chatInput.type='password'; chatInput.setAttribute('autocomplete','current-password'); chatInput.placeholder='كلمة مرور الأدمن...'; }
+      return '🔐 اكتب كلمة السر في الخانة بالأسفل. لن تظهر أثناء الكتابة.';
     }
     if (window.__isAdmin() && (qNorm === 'خروج' || qNorm === 'تسجيل خروج' || qNorm === 'الغاء الادمن' || qNorm === 'ايقاف الادمن')){
       window.__setAdmin(false);
       return '🚪 تم إيقاف وضع الأدمن.';
     }
 
+    /* ===== التحيات ===== */
     if (qNorm.indexOf('السلام عليكم') !== -1 || qNorm === 'سلام' || qNorm.indexOf('مرحبا') !== -1 ||
         qNorm.indexOf('اهلا') !== -1 || qNorm.indexOf('هاي') !== -1 || qNorm.indexOf('صباح الخير') !== -1 ||
         qNorm.indexOf('مساء الخير') !== -1){
@@ -3228,6 +3297,7 @@ window.GALLERY_URLS = [
       return 'مع السلامة! في رعاية الله.';
     }
 
+    /* ===== المطور ===== */
     if (
       qNorm.indexOf('مطور') !== -1 ||
       qNorm.indexOf('ayman') !== -1 ||
@@ -3246,24 +3316,83 @@ window.GALLERY_URLS = [
         '<div class="ai-result">واتساب: <a class="ai-link" href="' + DEV_WA + '" target="_blank" rel="noopener">تواصل واتساب</a></div>';
     }
 
+    /* ===== متى جاء إلى عنيبس / قبل علي المزيكي بـ 30 سنة ===== */
+    if (qNorm.indexOf('متي جاء') !== -1 || qNorm.indexOf('متى جاء') !== -1 ||
+        qNorm.indexOf('امتي جاء') !== -1 || qNorm.indexOf('امتى جاء') !== -1 ||
+        qNorm.indexOf('متي حضر') !== -1 || qNorm.indexOf('متى حضر') !== -1 ||
+        qNorm.indexOf('قبل علي المزيكي') !== -1 || qNorm.indexOf('قبل المزيكي') !== -1 ||
+        qNorm.indexOf('30 سنه') !== -1 || qNorm.indexOf('30 سنة') !== -1 ||
+        qNorm.indexOf('٣٠ سنه') !== -1 || qNorm.indexOf('٣٠ سنة') !== -1 ||
+        qNorm.indexOf('تلاتين سنه') !== -1 || qNorm.indexOf('ثلاثين سنه') !== -1){
+      return '<div>📅 من الصفحة الرئيسية:</div>' +
+        '<div style="margin-top:4px;color:#cbd5e1">حضر الحاج إبراهيم سليمان البوقي إلى قرية عنيبس <strong>قبل شيخ العرب علي المزيكي بحوالي ٣٠ سنة</strong>. ولما مُنح علي المزيكي مساحات شاسعة من الأرض في رمادة والحرجة والملقة، أخذ إبراهيم سليمان جزءاً منها.</div>' +
+        '<a class="ai-link" data-nav="home">اقرأ القصة كاملة</a>';
+    }
+
+    /* ===== من أين جاء / منطقة عرابة أبو دوس ===== */
+    if (qNorm.indexOf('من اين جاء') !== -1 || qNorm.indexOf('منين جاء') !== -1 ||
+        qNorm.indexOf('من اين اتي') !== -1 || qNorm.indexOf('جاء من اين') !== -1 ||
+        qNorm.indexOf('وين جاء') !== -1 ||
+        qNorm.indexOf('عرابه') !== -1 || qNorm.indexOf('ابو دوس') !== -1 ||
+        qNorm.indexOf('ابو ادوس') !== -1){
+      return '<div>🗺️ من الصفحة الرئيسية:</div>' +
+        '<div style="margin-top:4px;color:#cbd5e1">حضر الحاج إبراهيم سليمان البوقي إلى قرية عنيبس قادماً من منطقة <strong>عرابة أبو دوس</strong>، وكان من حلفاء شيخ العرب همام الفرشوطي الذي كان يقاوم نفوذ المماليك.</div>' +
+        '<a class="ai-link" data-nav="home">اقرأ القصة كاملة</a>';
+    }
+
+    /* ===== الكاتب / المؤلف ===== */
+    if (qNorm.indexOf('كاتب') !== -1 || qNorm.indexOf('مؤلف') !== -1 ||
+        qNorm.indexOf('مين كتب') !== -1 || qNorm.indexOf('من كتب') !== -1 ||
+        qNorm.indexOf('اعداد') !== -1){
+      return '<div>✍️ كاتب ومُعد محتوى الصفحة:</div>' +
+        '<div class="ai-result"><strong>الأستاذ الدكتور / علي عبد المقصود أبو النجا</strong></div>' +
+        '<a class="ai-link" data-nav="notes">صفحة الملاحظات</a>';
+    }
+
+    /* ===== سبب تسمية البوق / البوقي: حسب النص المنشور بالصفحة الرسمية ===== */
+    if ((qNorm.indexOf('سبب') !== -1 || qNorm.indexOf('ليه') !== -1 || qNorm.indexOf('لماذا') !== -1 ||
+         qNorm.indexOf('معني') !== -1 || qNorm.indexOf('تسمي') !== -1) &&
+        (qNorm.indexOf('البوق') !== -1 || qNorm.indexOf('البوقي') !== -1 || qNorm.indexOf('البق') !== -1 ||
+         qNorm.indexOf('ابراهيم') !== -1 || qNorm.indexOf('اسم العائله') !== -1 ||
+         qNorm.indexOf('سبب التسميه') !== -1 || qNorm.indexOf('سبب تسمية') !== -1)){
+      return '<div>📖 <strong>سبب التسمية كما ورد في الصفحة الرسمية:</strong></div>' +
+        '<div style="margin-top:7px">تذكر الصفحة الرسمية قولين:</div>' +
+        '<div class="ai-result"><strong>القول الأول:</strong> أن التسمية ترجع إلى آل البوق من السادة الأشراف، ويمتد النسب المذكور إلى الشريف علي الطويل بن أحمد بن حسن بن عبد السلام بن مشيش، ثم إلى الإمام الحسن بن علي بن أبي طالب.</div>' +
+        '<div class="ai-result"><strong>القول الثاني:</strong> أن إبراهيم سليمان البوقي كان من حملة الأعلام والبوق الذين كانوا يُستعملون في مقدمة الجيوش لحمل الراية.</div>' +
+        '<div style="margin-top:7px;color:var(--muted)">والصفحة الرسمية تنبه إلى وجود قولين، وتورد الروايتين للأمانة العلمية دون الجزم بواحدة منهما.</div>' +
+        '<a class="ai-link" data-nav="home">الرجوع إلى نص الصفحة الرسمية</a>';
+    }
+
+    /* ===== القيادات التعليمية: اعرض القائمة الفعلية ولا تبحث عنها كمطابقة أسماء ===== */
+    if (qNorm.indexOf('قياد') !== -1 || qNorm.indexOf('تعليمي') !== -1 ||
+        qNorm.indexOf('معلم') !== -1 || qNorm.indexOf('مؤسسات') !== -1 ||
+        qNorm.indexOf('شخصيات') !== -1 || qNorm.indexOf('اسماء القيادات') !== -1){
+      var leadersHtml = '<div>🏅 <strong>القيادات التعليمية المذكورة في الصفحة الرسمية:</strong></div>';
+      EDU_PIONEERS.forEach(function(person){
+        leadersHtml += '<div class="ai-result"><strong>' + _escapeHtml(person.name) + '</strong><br><span class="ai-role">' +
+          _escapeHtml(person.role) + '</span></div>';
+      });
+      leadersHtml += '<a class="ai-link" data-nav="pioneers">فتح صفحة القيادات التعليمية</a>';
+      return leadersHtml;
+    }
+
+    /* ===== البحث عن اسم (الأشخاص + القيادات + الأسماء الرئيسية) ===== */
     var nameResults = searchNames(qNorm, qCompact);
     if (nameResults.length){
       return buildNameResultsHtml(nameResults);
     }
 
-    if (qNorm.indexOf('القيادات') !== -1 || qNorm.indexOf('التعليميه') !== -1 ||
-        qNorm.indexOf('المعلمين') !== -1 || qNorm.indexOf('شيوخ') !== -1 ||
-        qNorm.indexOf('المؤسسات التعليميه') !== -1){
-      return '<div>🏅 صفحة القيادات التعليمية تكرم نخبة من أبناء العائلة الذين تركوا بصمة في المؤسسات التعليمية.</div>' +
-        '<a class="ai-link" data-nav="pioneers">عرض القيادات التعليمية</a>';
-    }
-    if (qNorm.indexOf('الشجره') !== -1 || qNorm.indexOf('شجره') !== -1 ||
-        qNorm.indexOf('النسب') !== -1 || qNorm.indexOf('الانساب') !== -1 ||
-        qNorm.indexOf('الذريه') !== -1){
+    /* ===== شجرة العائلة (مطابقة مرنة) ===== */
+    if (qNorm.indexOf('شجر') !== -1 || qNorm.indexOf('نسب') !== -1 ||
+        qNorm.indexOf('انساب') !== -1 || qNorm.indexOf('ذري') !== -1 ||
+        qNorm.indexOf('جذور') !== -1){
       return '<div>🌳 شجرة العائلة متاحة بنسختين: تفاعلية وثابتة، ويمكنك البحث فيها بالاسم.</div>' +
         '<a class="ai-link" data-nav="tree">اذهب إلى الشجرة</a>';
     }
-    if (qNorm.indexOf('الاخبار') !== -1 || qNorm.indexOf('المنشورات') !== -1){
+
+    /* ===== الأخبار (مطابقة مرنة) ===== */
+    if (qNorm.indexOf('اخبار') !== -1 || qNorm.indexOf('منشور') !== -1 ||
+        qNorm.indexOf('مستجد') !== -1){
       var posts = _lsGet('familyPosts_v1', []);
       if (posts.length){
         var p = posts[0];
@@ -3274,19 +3403,25 @@ window.GALLERY_URLS = [
       return '<div>📰 لا توجد منشورات بعد. ترقبوا أخبار العائلة قريبًا.</div>' +
         '<a class="ai-link" data-nav="news">صفحة الأخبار</a>';
     }
-    if (qNorm.indexOf('الصور') !== -1 || qNorm.indexOf('المعرض') !== -1 ||
+
+    /* ===== صور العائلة (مطابقة مرنة) ===== */
+    if (qNorm.indexOf('صور') !== -1 || qNorm.indexOf('معرض') !== -1 ||
         qNorm.indexOf('جاليري') !== -1){
       return '<div>📸 معرض صور العائلة متاح في صفحة الصور.</div>' +
         '<a class="ai-link" data-nav="gallery">عرض الصور</a>';
     }
-    if (qNorm.indexOf('الملاحظات') !== -1 || qNorm.indexOf('خلاصه') !== -1 ||
-        qNorm.indexOf('الاوضاع') !== -1){
+
+    /* ===== ملاحظات العائلة (مطابقة مرنة) ===== */
+    if (qNorm.indexOf('ملاحظ') !== -1 || qNorm.indexOf('خلاص') !== -1 ||
+        qNorm.indexOf('اوضاع') !== -1){
       var notesEl = document.querySelector('#page-notes .notes-box');
       var notesTxt = notesEl ? notesEl.innerText.replace(/\s+/g, ' ').trim() : '';
       return '<div>📋 ملاحظات:</div>' +
         '<div style="margin-top:4px;color:#cbd5e1">' + _escapeHtml(notesTxt.slice(0, 280)) + '</div>' +
         '<a class="ai-link" data-nav="notes">صفحة الملاحظات</a>';
     }
+
+    /* ===== الصفحة الرئيسية (من جاء أولاً / عنيبس / إبراهيم سليمان / البوق) ===== */
     if (qNorm.indexOf('اول من جاء') !== -1 || qNorm.indexOf('عنيبس') !== -1 ||
         qNorm.indexOf('ابراهيم سليمان') !== -1 || qNorm.indexOf('البوق') !== -1){
       var introEl = document.querySelector('#page-home .intro-box');
@@ -3295,21 +3430,15 @@ window.GALLERY_URLS = [
         '<div style="margin-top:4px;color:#cbd5e1">' + _escapeHtml(introTxt.slice(0, 300)) + '...</div>' +
         '<a class="ai-link" data-nav="home">الصفحة الرئيسية</a>';
     }
+
+    /* ===== الموقع الرسمي ===== */
     if (qNorm.indexOf('الرابط') !== -1 || qNorm.indexOf('الموقع الرسمي') !== -1){
       return '<div>🔗 الموقع الرسمي للديوان:</div>' +
         '<a class="ai-link" data-nav="home">الصفحة الرئيسية</a>';
     }
 
-    var siteAns = findSiteAnswer(qNorm);
-    if (siteAns) return siteAns;
-
-    return '<div>عذراً، لم أجد إجابة دقيقة لهذا السؤال في الموقع حالياً. يمكنك تصفح الصفحات التالية:</div>' +
-      '<div class="ai-result"><a class="ai-link" data-nav="home">الرئيسية</a></div>' +
-      '<div class="ai-result"><a class="ai-link" data-nav="tree">شجرة العائلة</a></div>' +
-      '<div class="ai-result"><a class="ai-link" data-nav="pioneers">القيادات التعليمية</a></div>' +
-      '<div class="ai-result"><a class="ai-link" data-nav="gallery">الصور</a></div>' +
-      '<div class="ai-result"><a class="ai-link" data-nav="news">الأخبار</a></div>' +
-      '<div class="ai-result"><a class="ai-link" data-nav="dev">المطور</a></div>';
+    /* ===== الرد الافتراضي (عند عدم معرفة الإجابة) ===== */
+    return 'عذراً، ليس لدي هذه المعلومة.';
   }
 
   function closeChat(){
@@ -3321,18 +3450,18 @@ window.GALLERY_URLS = [
     var txt = (text || '').trim();
     if (!txt) return;
 
-    var empty = chatMessages.querySelector('.chat-empty-state');
-    if (empty) empty.remove();
-
-    var display = (awaitingPassword && window.__checkSecret(txt)) ? '••••' : txt;
+    /* لا نحذف الـ empty state — نُضيف الرسائل قبله */
+    var display = awaitingPassword ? '••••••••' : txt;
     addMsg('user', _escapeHtml(display));
     chatInput.value = '';
     var typing = showTyping();
 
     setTimeout(function(){
       if (typing) typing.remove();
+      var wasPassword = awaitingPassword;
       var reply = answerQuery(txt);
       addMsg('bot', reply);
+      if (wasPassword && chatInput){ chatInput.type='text'; chatInput.removeAttribute('autocomplete'); chatInput.placeholder='اكتب سؤالك هنا...'; }
     }, 520);
   }
 
@@ -3340,6 +3469,9 @@ window.GALLERY_URLS = [
     chatFab.addEventListener('click', function(){
       if (chatPanel) chatPanel.classList.add('open');
       chatFab.classList.add('hidden');
+      /* إخفاء الإشعار عند فتح الشات لتجنب التداخل */
+      var t = document.getElementById('navToast');
+      if (t) t.classList.remove('show');
       if (chatMessages && !chatMessages.children.length) renderChatEmpty();
       scrollChat();
     });
@@ -3347,6 +3479,7 @@ window.GALLERY_URLS = [
   if (chatClose) chatClose.addEventListener('click', closeChat);
   if (chatNew) chatNew.addEventListener('click', function(){
     awaitingPassword = false;
+    if(chatInput){chatInput.type='text';chatInput.placeholder='اكتب سؤالك هنا...';chatInput.removeAttribute('autocomplete');}
     renderChatEmpty();
     chatInput.value = '';
   });
