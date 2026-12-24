@@ -1001,7 +1001,7 @@
   .chat-fab.hidden{opacity:0;pointer-events:none;transform:scale(.75)}
 
   .chat-panel{
-    position:fixed;bottom:20px;right:20px;z-index:96;
+    position:fixed;bottom:20px;right:20px;z-index:120;
     width:min(410px,calc(100vw - 24px));
     height:min(610px,calc(100vh - 90px));
     height:min(610px,calc(100dvh - 90px));
@@ -1203,10 +1203,9 @@
     .gallery-grid{grid-template-columns:1fr 1fr}
     .notes-box{padding:16px 14px}
     .admin-bar{top:64px}
-    .admin-bar-content{gap:6px;padding:7px 9px}
-    .admin-badge{font-size:.7rem;padding:3px 9px}
-    .admin-action{font-size:.72rem;padding:7px 10px}
-    .admin-bar-content::before{width:100%;text-align:center;margin:0 0 3px}
+    .admin-bar-content{gap:6px;padding:8px}
+    .admin-bar-content::before{display:none}
+    .admin-action,.admin-badge{font-size:.72rem;padding:5px 9px;min-height:32px}
     .chat-fab{width:50px;height:50px;right:14px;bottom:14px;font-size:1.2rem;border-radius:13px}
     .chat-panel{right:8px;left:8px;bottom:8px;width:auto;height:min(78vh,580px);height:min(78dvh,580px);border-radius:14px}
     .msg{max-width:95%;font-size:.8rem;line-height:1.8}
@@ -2121,7 +2120,7 @@ function compressImageFile(file, cb){
   reader.onload = function(e){
     var img = new Image();
     img.onload = function(){
-      var maxW = 1200;
+      var maxW = 900;
       var scale = Math.min(1, maxW / img.width);
       var w = Math.round(img.width * scale);
       var h = Math.round(img.height * scale);
@@ -2129,7 +2128,7 @@ function compressImageFile(file, cb){
       canvas.width = w; canvas.height = h;
       var ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, w, h);
-      try { cb(canvas.toDataURL('image/jpeg', 0.8)); }
+      try { cb(canvas.toDataURL('image/jpeg', 0.65)); }
       catch(err){ cb(e.target.result); }
     };
     img.onerror = function(){ cb(null); };
@@ -2621,16 +2620,6 @@ window.GALLERY_URLS = [
   if (photoSave) photoSave.addEventListener('click', function(){
     var url = (photoUrlInput.value || '').trim();
     var file = photoFileInput.files && photoFileInput.files[0];
-    if (url){
-      if (window.__addCustomPhoto(url)){
-        photoUrlInput.value = '';
-        photoFileInput.value = '';
-        closeModal(photoModal);
-      } else {
-        alert('تعذر حفظ الصورة (مساحة التخزين ممتلئة).');
-      }
-      return;
-    }
     if (file){
       compressImageFile(file, function(dataUrl){
         if (!dataUrl){ alert('تعذر قراءة الصورة.'); return; }
@@ -2642,6 +2631,16 @@ window.GALLERY_URLS = [
           alert('تعذر حفظ الصورة (مساحة التخزين ممتلئة).');
         }
       });
+      return;
+    }
+    if (url){
+      if (window.__addCustomPhoto(url)){
+        photoUrlInput.value = '';
+        photoFileInput.value = '';
+        closeModal(photoModal);
+      } else {
+        alert('تعذر حفظ الصورة (مساحة التخزين ممتلئة).');
+      }
       return;
     }
     alert('أدخل رابط صورة أو اختر ملفًا.');
