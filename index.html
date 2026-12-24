@@ -2168,9 +2168,40 @@ window.GALLERY_URLS = [
   var currentIndex = 0;
 
   function getDeleted(){ return _lsGet('familyDeletedPhotos_v1', []); }
-  function saveDeleted(a){ return _lsSet('familyDeletedPhotos_v1', a); }
+  function saveDeleted(a){
+    var saved = _lsSet('familyDeletedPhotos_v1', a);
+    if (window.__db) window.__db.collection('site').doc('galleryDeleted').set({items:a||[]}).catch(function(e){console.error(e);});
+    return saved;
+  }
   function getCustom(){ return _lsGet('familyCustomPhotos_v1', []); }
-  function saveCustom(a){ return _lsSet('familyCustomPhotos_v1', a); }
+  function saveCustom(a){
+    var saved = _lsSet('familyCustomPhotos_v1', a);
+    if (window.__db) {
+      var col = window.__db.collection('familyPhotos');
+      col.get().then(function(snapshot){
+        var batch = window.__db.batch(); var keep = {};
+        (a||[]).forEach(function(c){ if(!c||!c.id) return; keep[c.id]=true; batch.set(col.doc(String(c.id)), c); });
+        snapshot.forEach(function(doc){ if(!keep[doc.id]) batch.delete(doc.ref); });
+        return batch.commit();
+      }).catch(function(e){ console.error('Firestore photos save error', e); });
+    }
+    return saved;
+  }
+  if (window.__db) {
+    window.__db.collection('familyPhotos').onSnapshot(function(snapshot){
+      if (snapshot.empty && getCustom().length) { saveCustom(getCustom()); return; }
+      var cloud = [];
+      snapshot.forEach(function(doc){ var c = doc.data()||{}; if(!c.id) c.id = doc.id; cloud.push(c); });
+      cloud.sort(function(a,b){ return (b.addedAt||0)-(a.addedAt||0); });
+      _lsSet('familyCustomPhotos_v1', cloud);
+      render();
+    }, function(e){ console.error('Firestore photos sync error', e); });
+    window.__db.collection('site').doc('galleryDeleted').onSnapshot(function(doc){
+      if (!doc.exists) { if (getDeleted().length) saveDeleted(getDeleted()); return; }
+      _lsSet('familyDeletedPhotos_v1', (doc.data()||{}).items || []);
+      render();
+    }, function(e){ console.error(e); });
+  }
 
   function fallbackSVG(idx){
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
