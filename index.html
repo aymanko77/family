@@ -7,7 +7,7 @@
 <meta name="description" content="ديوان عائلة أبناء إبراهيم سليمان البوقي (آل البق وأبو النجا) — النسب، شجرة العائلة التفاعلية، القيادات التعليمية، وصور العائلة" />
 <meta name="theme-color" content="#0a1220" />
 <link rel="icon" type="image/jpeg" href="https://manko1pan.github.io/favicon.jpg">
-  <link rel="apple-touch-icon" href="https://manko1pan.github.io/favicon.jpg">
+<link rel="apple-touch-icon" href="https://manko1pan.github.io/favicon.jpg">
 <link rel="canonical" href="https://manko1pan.github.io/albq-w-abu-alnaja/">
 <meta property="og:title" content="ديوان عائلة أبناء إبراهيم سليمان البوقي — آل البق وأبو النجا">
 <meta property="og:description" content="ديوان عائلة أبناء إبراهيم سليمان البوقي (آل البق وأبو النجا) — النسب، شجرة العائلة التفاعلية، القيادات التعليمية، وصور العائلة">
@@ -54,19 +54,46 @@
     -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
     border-bottom:1px solid var(--border);
   }
-  .nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.92rem;flex-shrink:0}
+  .nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;padding:6px 0;}
+
+  /* ===== Brand (شكل جديد احترافي بنفس الصورة والألوان والكلام) ===== */
+  .brand{
+    display:flex;align-items:center;gap:12px;flex-shrink:0;
+    padding:6px 14px 6px 10px;border-radius:16px;
+    background:linear-gradient(135deg,rgba(19,31,56,.88),rgba(15,26,46,.62));
+    border:1px solid rgba(77,107,254,.28);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.28);
+    transition:.25s;position:relative;overflow:hidden;
+  }
+  .brand::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 14% 50%,rgba(251,191,36,.15),transparent 55%);
+  }
+  .brand:hover{
+    border-color:rgba(251,191,36,.48);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.38),0 0 0 1px rgba(251,191,36,.14);
+  }
   .brand-mark{
-    width:40px;height:40px;border-radius:12px;
+    width:46px;height:46px;border-radius:50%;flex-shrink:0;position:relative;z-index:1;
     background-image:url('https://raw.githubusercontent.com/aymanko77/family/main/sk.jpg');
     background-size:cover;background-position:center;
     background-color:var(--blue);
-    box-shadow:0 4px 16px rgba(77,107,254,.4),inset 0 1px 0 rgba(255,255,255,.2);
-    flex-shrink:0;
+    border:2px solid rgba(251,191,36,.88);
+    box-shadow:0 0 0 3px rgba(251,191,36,.13),0 0 20px rgba(251,191,36,.32),inset 0 1px 0 rgba(255,255,255,.25);
   }
-  .brand-text{display:flex;flex-direction:column;line-height:1.2}
-  .brand-title{font-size:.86rem;font-weight:900;color:#fff}
-  .brand-sub{font-size:.66rem;color:var(--muted);font-weight:600}
+  .brand-text{display:flex;flex-direction:column;line-height:1.35;position:relative;z-index:1}
+  .brand-title{
+    font-size:.9rem;font-weight:900;color:#fff;letter-spacing:-.2px;
+    text-shadow:0 1px 0 rgba(0,0,0,.3);white-space:nowrap;
+  }
+  .brand-sub{
+    font-size:.7rem;color:var(--gold);font-weight:800;letter-spacing:.1px;
+    display:flex;align-items:center;gap:6px;white-space:nowrap;
+  }
+  .brand-sub::before{
+    content:"";display:inline-block;width:14px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--gold),rgba(251,191,36,0));
+  }
 
   .nav-links{display:flex;align-items:center;gap:2px;font-size:.86rem;flex-wrap:wrap}
   .nav-link{
@@ -89,7 +116,7 @@
   .page-header p{color:var(--muted);font-size:.9rem;font-weight:600;max-width:600px;margin-inline:auto}
 
   /* ===== Hero ===== */
-  .hero{padding:38px 0 30px;text-align:center;position:relative;overflow:hidden}
+  .hero{padding:34px 0 26px;text-align:center;position:relative;overflow:hidden}
   .hero::before{
     content:"";position:absolute;inset:0;
     background:radial-gradient(ellipse at 50% 0%,rgba(77,107,254,.16),transparent 60%);
@@ -116,26 +143,27 @@
     color:var(--blue-3);font-weight:700;margin-bottom:22px;
     max-width:700px;margin-inline:auto;
   }
-  .counter-card{
-    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
-    min-width:230px;padding:18px 34px;border-radius:20px;
-    background:linear-gradient(180deg,var(--bg-elev),var(--bg-2));
-    border:1px solid rgba(251,191,36,.35);
-    box-shadow:var(--shadow-md),inset 0 1px 0 rgba(255,255,255,.06);
-    position:relative;overflow:hidden;margin-bottom:24px;
+
+  /* ===== Home Cards ===== */
+  .home-cards{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;max-width:980px;margin:22px auto 30px;position:relative;
   }
-  .counter-card::before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.18),transparent 70%);
-    pointer-events:none;
+  .home-card{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:6px;padding:22px 12px;border-radius:18px;
+    background:linear-gradient(180deg,var(--card),#132038);
+    border:1px solid rgba(77,107,254,.28);
+    box-shadow:var(--shadow-sm);transition:.25s;cursor:pointer;
   }
-  .counter-label{font-size:.8rem;font-weight:700;color:var(--blue-3);margin-bottom:2px;position:relative}
-  .counter-number{
-    font-size:clamp(1.7rem,4.4vw,2.3rem);font-weight:900;line-height:1.1;
-    color:var(--gold-3);letter-spacing:-1px;
-    text-shadow:0 0 26px rgba(251,191,36,.3);position:relative;
+  .home-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(77,107,254,.65);
+    box-shadow:0 14px 32px rgba(0,0,0,.45);
   }
-  .counter-sub{font-size:.74rem;font-weight:700;color:var(--muted);margin-top:4px;position:relative}
+  .home-card-icon{font-size:2rem;line-height:1}
+  .home-card-title{font-size:1rem;font-weight:900;color:#fff}
+  .home-card-sub{font-size:.78rem;color:var(--muted);font-weight:600}
 
   .hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
   .hero-btn{
@@ -161,7 +189,7 @@
   }
   .section-title.gold h2::after{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 
-  /* ===== Intro Box — خط عادي، لون واحد، واضح ===== */
+  /* ===== Intro Box ===== */
   .intro-box{
     max-width:940px;margin:0 auto;
     background:linear-gradient(180deg,var(--bg-elev),var(--bg-2));
@@ -179,35 +207,32 @@
     text-align:justify;
   }
   .intro-box p:last-child{margin-bottom:0}
-  .intro-box strong{
-    color:#eef2fb;
-    font-weight:800;
-  }
+  .intro-box strong{color:#eef2fb;font-weight:800;}
 
   /* ===== Developer Card ===== */
   .dev-card{
     max-width:540px;margin:0 auto;
     background:linear-gradient(180deg,var(--bg-elev),var(--bg-2));
     border:1px solid rgba(77,107,254,.32);
-    border-radius:26px;padding:36px 26px 26px;
+    border-radius:26px;padding:34px 24px 24px;
     text-align:center;box-shadow:var(--shadow-lg);
     position:relative;overflow:hidden;
   }
   .dev-card::before{
     content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at 50% 0%,rgba(77,107,254,.22),transparent 65%);
+    background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.12),transparent 65%);
     pointer-events:none;
   }
   .dev-avatar-ring{
     width:152px;height:152px;border-radius:50%;margin:0 auto 18px;
     padding:4px;position:relative;
-    background:linear-gradient(135deg,var(--blue),#9db0ff,var(--gold));
-    box-shadow:0 0 44px rgba(77,107,254,.5),0 0 0 8px rgba(77,107,254,.10);
+    background:linear-gradient(135deg,var(--gold),#fde68a,var(--gold-2));
+    box-shadow:0 0 44px rgba(251,191,36,.45),0 0 0 8px rgba(251,191,36,.10);
     animation:devGlow 3.2s ease-in-out infinite;
   }
   @keyframes devGlow{
-    0%,100%{box-shadow:0 0 40px rgba(77,107,254,.45),0 0 0 8px rgba(77,107,254,.10)}
-    50%{box-shadow:0 0 60px rgba(251,191,36,.45),0 0 0 10px rgba(251,191,36,.10)}
+    0%,100%{box-shadow:0 0 40px rgba(251,191,36,.40),0 0 0 8px rgba(251,191,36,.10)}
+    50%{box-shadow:0 0 60px rgba(251,191,36,.65),0 0 0 10px rgba(251,191,36,.16)}
   }
   .dev-avatar{
     width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
@@ -243,9 +268,23 @@
     box-shadow:0 6px 16px rgba(0,0,0,.35);
   }
   .dev-social-icon svg{width:23px;height:23px;display:block}
-  .dev-social.fb .dev-social-icon{background:linear-gradient(135deg,#1877f2,#0b5ed7)}
-  .dev-social.tt .dev-social-icon{background:linear-gradient(135deg,#25f4ee,#000 55%,#fe2c55)}
-  .dev-social.wa .dev-social-icon{background:linear-gradient(135deg,#25d366,#128c7e)}
+  .dev-social.website{
+    background:linear-gradient(135deg,rgba(52,211,153,.20),rgba(16,185,129,.06));
+    border-color:rgba(52,211,153,.34);
+    padding:15px 16px;min-height:86px;
+  }
+  .dev-social.website .dev-social-icon{
+    width:56px;height:56px;border-radius:16px;
+    background:linear-gradient(135deg,#34d399,#047857);
+    box-shadow:0 8px 22px rgba(16,185,129,.35);
+  }
+  .dev-social.website .dev-social-icon svg{width:30px;height:30px}
+  .dev-social.website .dev-social-label{
+    font-size:.78rem;color:var(--muted);font-weight:700;
+  }
+  .dev-social.website .dev-social-user{
+    font-size:1rem;color:#fff;font-weight:900;direction:ltr;text-align:right;
+  }
   .dev-social-text{display:flex;flex-direction:column;line-height:1.35;flex:1;min-width:0}
   .dev-social-label{font-size:.86rem;font-weight:900;color:#fff}
   .dev-social-user{
@@ -259,6 +298,21 @@
     margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.1);
     font-size:.78rem;color:var(--muted);font-weight:600;position:relative;
   }
+  .dev-mini-socials{
+    display:flex;justify-content:center;gap:10px;
+    margin-top:14px;position:relative;flex-wrap:wrap;
+  }
+  .dev-mini-social{
+    width:38px;height:38px;border-radius:11px;
+    display:grid;place-items:center;
+    background:var(--card);border:1px solid var(--border);
+    color:var(--muted);transition:.2s;
+  }
+  .dev-mini-social:hover{
+    transform:translateY(-2px);color:#fff;
+    border-color:rgba(255,255,255,.25);
+  }
+  .dev-mini-social svg{width:20px;height:20px}
 
   /* ===== Tree View Toggle ===== */
   .tree-view-toggle{
@@ -918,9 +972,12 @@
     background:linear-gradient(135deg,var(--blue),#324cc7);color:#fff;border:none;cursor:pointer;
     display:grid;place-items:center;font-size:1.35rem;line-height:1;
     box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 20px rgba(77,107,254,.4);
-    transition:.25s;overflow:hidden;
+    transition:.25s;overflow:hidden;padding:0;
   }
-  .chat-fab img{width:100%;height:100%;object-fit:cover;border-radius:15px;display:block;}
+  .chat-fab img{
+    width:100%;height:100%;object-fit:cover;object-position:center;
+    border-radius:15px;display:block;background:#0a1220;
+  }
   .chat-fab:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 26px rgba(77,107,254,.6)}
   .chat-fab.hidden{opacity:0;pointer-events:none;transform:scale(.75)}
 
@@ -942,6 +999,7 @@
     display:flex;align-items:center;justify-content:space-between;gap:10px;
     padding:12px 14px;border-bottom:1px solid var(--border);
     background:var(--card);flex:0 0 auto;
+    min-height:61px;
   }
   .chat-head-info{display:flex;align-items:center;gap:10px;min-width:0}
   .chat-avatar{
@@ -949,8 +1007,11 @@
     overflow:hidden;display:block;
     background:linear-gradient(135deg,var(--blue),#243b9e);
   }
-  .chat-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
-  .chat-title{font-size:.9rem;font-weight:800;color:#fff;line-height:1.4}
+  .chat-avatar img{
+    width:100%;height:100%;object-fit:cover;object-position:center;
+    display:block;background:#0a1220;
+  }
+  .chat-title{font-size:.9rem;font-weight:800;color:#fff;line-height:1.4;white-space:nowrap}
   .chat-status{font-size:.68rem;color:var(--muted);font-weight:600;line-height:1.4}
   .chat-head-actions{display:flex;gap:6px;flex:0 0 auto}
   .chat-new{
@@ -1009,11 +1070,27 @@
     background:linear-gradient(135deg,var(--blue),#324cc7);
     color:#fff;border-top-left-radius:4px;
   }
+  .msg a{text-decoration:none !important}
   .msg.bot a.ai-link{
-    display:inline-block;color:var(--blue-3);text-decoration:underline;
+    display:inline-block;color:var(--blue-3);
+    text-decoration:none !important;
     font-weight:800;margin-top:4px;cursor:pointer;
+    padding:3px 10px;border-radius:999px;
+    background:rgba(77,107,254,.14);
+    border:1px solid rgba(77,107,254,.35);
+    transition:.2s;
   }
-  .msg.bot a.ai-link:hover{color:#fff}
+  .msg.bot a.ai-link:hover{
+    background:rgba(77,107,254,.28);color:#fff;
+    border-color:rgba(77,107,254,.6);
+  }
+  .msg.bot .ai-result{
+    margin-top:6px;padding:6px 9px;border-radius:9px;
+    background:rgba(77,107,254,.10);
+    border:1px solid rgba(77,107,254,.22);
+    line-height:1.8;
+  }
+  .msg.bot .ai-role{color:var(--muted);font-size:.78rem;font-weight:600}
   .msg.typing{display:flex;gap:6px;align-items:center;padding:10px 14px;color:var(--muted);font-size:.76rem;font-weight:600}
   .msg.typing .dots{display:inline-flex;gap:5px;align-items:center}
   .msg.typing .dots span{width:6px;height:6px;border-radius:50%;background:var(--blue-2);opacity:.4;animation:blink 1.2s infinite}
@@ -1026,7 +1103,7 @@
     border-top:1px solid var(--border);background:var(--bg);flex:0 0 auto;
   }
   .chat-input-row input{
-    flex:1;min-width:0;font-size:.84rem;padding:9px 13px;
+    flex:1;min-width:0;font-size:16px;padding:9px 13px;
     border-radius:10px;background:var(--card);border:1px solid var(--border);
     color:var(--text);outline:none;transition:.2s;
   }
@@ -1062,9 +1139,16 @@
   }
   @media(max-width:640px){
     .container{width:calc(100% - 20px)}
+    .brand{padding:5px 10px 5px 8px;gap:9px;border-radius:14px}
+    .brand-mark{width:38px;height:38px}
     .brand-title{font-size:.76rem}
     .brand-sub{font-size:.6rem}
-    .hero{padding:30px 0 24px}
+    .hero{padding:26px 0 20px}
+    .home-cards{gap:10px;margin:16px auto 24px}
+    .home-card{padding:16px 8px;border-radius:15px}
+    .home-card-icon{font-size:1.65rem}
+    .home-card-title{font-size:.88rem}
+    .home-card-sub{font-size:.68rem}
     .intro-box{padding:22px 18px}
     .intro-box p{font-size:1.04rem;line-height:2}
     .pioneers-banner{padding:18px 14px}
@@ -1132,16 +1216,28 @@
         <span class="hero-badge" data-edit-id="hero-badge">الصفحة الرسمية لعائلات البق وأبو النجا</span>
         <h1><span data-edit-id="hero-title">ديوان عائلة أبناء إبراهيم سليمان البوقي</span></h1>
         <p class="hero-subtitle" data-edit-id="hero-subtitle">سجل النسب، شجرة الذرية التفاعلية، وتكريم القيادات التعليمية — قرية عنيبس</p>
-        <div class="counter-card" aria-label="عدد أفراد العائلة">
-          <span class="counter-label" data-edit-id="counter-label">عدد أفراد العائلة</span>
-          <span class="counter-number" id="familyCounter" data-edit-id="counter-number">قريباً</span>
-          <span class="counter-sub" data-edit-id="counter-sub">ترقبوا الإعلان</span>
-        </div>
-        <div class="hero-actions">
-          <a href="#tree" class="hero-btn" data-nav="tree">🌳 الشجرة</a>
-          <a href="#pioneers" class="hero-btn" data-nav="pioneers">🏅 القيادات التعليمية</a>
-          <a href="#gallery" class="hero-btn" data-nav="gallery">📸 صور العائلة</a>
-          <a href="#news" class="hero-btn" data-nav="news">📰 الأخبار</a>
+
+        <div class="home-cards">
+          <a href="#pioneers" class="home-card" data-nav="pioneers">
+            <span class="home-card-icon">🏅</span>
+            <span class="home-card-title">القيادات التعليمية</span>
+            <span class="home-card-sub">تكريم من تركوا بصمة</span>
+          </a>
+          <a href="#tree" class="home-card" data-nav="tree">
+            <span class="home-card-icon">🌳</span>
+            <span class="home-card-title">شجرة العائلة</span>
+            <span class="home-card-sub">استعرض الأنساب والذرية</span>
+          </a>
+          <a href="#news" class="home-card" data-nav="news">
+            <span class="home-card-icon">📰</span>
+            <span class="home-card-title">الأخبار</span>
+            <span class="home-card-sub">آخر المستجدات</span>
+          </a>
+          <a href="#gallery" class="home-card" data-nav="gallery">
+            <span class="home-card-icon">📸</span>
+            <span class="home-card-title">صور العائلة</span>
+            <span class="home-card-sub">لحظات وذكريات</span>
+          </a>
         </div>
       </div>
     </div>
@@ -1165,11 +1261,11 @@
     </div>
     <div class="container" style="padding:0 8px">
       <div class="tree-view-toggle">
-        <button type="button" class="tv-btn active" data-view="interactive">🌳 شجرة تفاعلية</button>
-        <button type="button" class="tv-btn" data-view="static">📋 شجرة ثابتة</button>
+        <button type="button" class="tv-btn" data-view="interactive">🌳 شجرة تفاعلية</button>
+        <button type="button" class="tv-btn active" data-view="static">📋 شجرة ثابتة</button>
       </div>
 
-      <div id="treeInteractiveView">
+      <div id="treeInteractiveView" style="display:none">
         <div class="tree-toolbar">
           <div class="tree-search-wrap">
             <span class="tree-search-icon">🔍</span>
@@ -1187,11 +1283,11 @@
             <button type="button" class="tz-btn" id="zoomInBtn" title="تكبير">+</button>
             <button type="button" class="tz-btn" id="zoomOutBtn" title="تصغير">−</button>
           </div>
-          <div class="tree-hint">🖱️ اسحب للتنقل • عجلة للتكبير</div>
+          <div class="tree-hint">🖱️ اسحب للتنقل • عجلة أو إصبعين للتكبير</div>
         </div>
       </div>
 
-      <div class="static-tree" id="staticTree" style="display:none"></div>
+      <div class="static-tree" id="staticTree"></div>
     </div>
   </section>
 
@@ -1265,7 +1361,7 @@
     <div class="page-header">
       <div class="container">
         <h1 data-edit-id="dev-title">👨‍💻 المطور</h1>
-        <p data-edit-id="dev-sub">مطوّر ومصمّم هذا الموقع</p>
+        <p data-edit-id="dev-sub">مطور ومصمم هذا الموقع</p>
       </div>
     </div>
     <div class="container">
@@ -1277,45 +1373,37 @@
         </div>
         <h2 class="dev-name">Ayman Nasser</h2>
         <div class="dev-handle">manko1pan</div>
-        <div class="dev-role">مطوّر الموقع</div>
+        <div class="dev-role">مطور الموقع</div>
 
         <div class="dev-socials">
-          <a class="dev-social fb" href="https://www.facebook.com/manko1pan" target="_blank" rel="noopener noreferrer">
+          <a class="dev-social website" href="https://manko1pan.github.io/ayman-an-nasser/" target="_blank" rel="noopener noreferrer">
             <span class="dev-social-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04A14.07 14.07 0 0 1 13.91 8h-3.82A14.07 14.07 0 0 1 12 4.04zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 5.07 16zm2.95-8H5.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.02 8zM12 19.96A14.07 14.07 0 0 1 10.09 16h3.82A14.07 14.07 0 0 1 12 19.96zM14.34 14H9.66a14.75 14.75 0 0 1 0-4h4.68a14.75 14.75 0 0 1 0 4zm.26 5.56A15.65 15.65 0 0 0 15.98 16h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4z"/>
+              </svg>
             </span>
             <span class="dev-social-text">
-              <span class="dev-social-label">فيسبوك</span>
-              <span class="dev-social-user">manko1pan</span>
-            </span>
-            <span class="dev-social-arrow">‹</span>
-          </a>
-
-          <a class="dev-social tt" href="https://www.tiktok.com/@m4nko.3mk" target="_blank" rel="noopener noreferrer">
-            <span class="dev-social-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.6c.27 0 .53.05.77.13V9.77a5.7 5.7 0 0 0-.77-.05A5.68 5.68 0 1 0 15.54 15.4V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48z"/></svg>
-            </span>
-            <span class="dev-social-text">
-              <span class="dev-social-label">تيك توك</span>
-              <span class="dev-social-user">m4nko.3mk</span>
-            </span>
-            <span class="dev-social-arrow">‹</span>
-          </a>
-
-          <a class="dev-social wa" href="https://wa.me/201115313384" target="_blank" rel="noopener noreferrer">
-            <span class="dev-social-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2A9.9 9.9 0 0 0 2.1 11.9c0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38a9.9 9.9 0 0 0 4.74 1.2h.01a9.9 9.9 0 0 0 9.9-9.9A9.9 9.9 0 0 0 12.04 2zm5.8 14.06c-.24.68-1.42 1.32-1.96 1.37-.5.05-.99.24-3.36-.7-2.84-1.12-4.64-4.02-4.78-4.2-.14-.19-1.14-1.52-1.14-2.9 0-1.38.72-2.06.98-2.34.26-.28.56-.35.75-.35.19 0 .38.002.55.01.17.008.42-.07.65.5.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.28.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.85.91-1.14.19-.29.38-.24.65-.14.27.09 1.7.8 1.99.95.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>
-            </span>
-            <span class="dev-social-text">
-              <span class="dev-social-label">واتساب</span>
+              <span class="dev-social-label">الموقع الشخصي</span>
               <span class="dev-social-user">manko1pan</span>
             </span>
             <span class="dev-social-arrow">‹</span>
           </a>
         </div>
 
+        <div class="dev-mini-socials">
+          <a class="dev-mini-social" href="https://www.facebook.com/manko1pan" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>
+          </a>
+          <a class="dev-mini-social" href="https://www.tiktok.com/@m4nko.3mk" target="_blank" rel="noopener noreferrer" aria-label="تيك توك">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.6c.27 0 .53.05.77.13V9.77a5.7 5.7 0 0 0-.77-.05A5.68 5.68 0 1 0 15.54 15.4V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48z"/></svg>
+          </a>
+          <a class="dev-mini-social" href="https://wa.me/201115313384" target="_blank" rel="noopener noreferrer" aria-label="واتساب">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2A9.9 9.9 0 0 0 2.1 11.9c0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38a9.9 9.9 0 0 0 4.74 1.2h.01a9.9 9.9 0 0 0 9.9-9.9A9.9 9.9 0 0 0 12.04 2zm5.8 14.06c-.24.68-1.42 1.32-1.96 1.37-.5.05-.99.24-3.36-.7-2.84-1.12-4.64-4.02-4.78-4.2-.14-.19-1.14-1.52-1.14-2.9 0-1.38.72-2.06.98-2.34.26-.28.56-.35.75-.35.19 0 .38.002.55.01.17.008.42-.07.65.5.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.28.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.85.91-1.14.19-.29.38-.24.65-.14.27.09 1.7.8 1.99.95.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>
+          </a>
+        </div>
+
         <div class="dev-note" data-edit-id="dev-note">
-          تم تطوير وتصميم هذا الموقع بواسطة <strong>manko1pan</strong> — يمكنك التواصل عبر أيٍّ من الروابط أعلاه.
+          تم تطوير وتصميم هذا الموقع بواسطة <strong>manko1pan</strong> — يمكنك زيارة الموقع الشخصي عبر الرابط أعلاه.
         </div>
       </div>
     </div>
@@ -1374,13 +1462,13 @@
 </div>
 
 <button class="chat-fab" id="chatFab" aria-label="زين AI" title="زين AI">
-  <img src="https://raw.githubusercontent.com/aymanko77/family/main/ai.jpg" alt="زين AI" onerror="this.style.display='none';this.parentNode.textContent='💬';" />
+  <img id="chatFabImg" src="https://raw.githubusercontent.com/aymanko77/family/main/ai.jpg" alt="زين AI" />
 </button>
 <div class="chat-panel" id="chatPanel" role="dialog" aria-label="زين AI">
   <div class="chat-head">
     <div class="chat-head-info">
       <span class="chat-avatar">
-        <img src="https://raw.githubusercontent.com/aymanko77/family/main/ai.jpg" alt="زين AI" onerror="this.style.display='none';this.parentNode.textContent='🤖';" />
+        <img id="chatAvatarImg" src="https://raw.githubusercontent.com/aymanko77/family/main/ai.jpg" alt="زين AI" />
       </span>
       <div>
         <div class="chat-title">زين AI</div>
@@ -1711,8 +1799,9 @@ const DEV_PHOTO  = 'https://raw.githubusercontent.com/aymanko77/family/main/mank
 const DEV_FB     = 'https://www.facebook.com/manko1pan';
 const DEV_TT     = 'https://www.tiktok.com/@m4nko.3mk';
 const DEV_WA     = 'https://wa.me/201115313384';
+const DEV_SITE   = 'https://manko1pan.github.io/ayman-an-nasser/';
 const AUTHOR_TXT = 'من إعداد الأستاذ الدكتور / علي عبد المقصود أبو النجا';
-const DEFAULT_PASSWORD = '475369';
+const DEFAULT_PASSWORD = '4753';
 
 /* ============================================================
    ====== Norm & Fuzzy ======
@@ -1771,7 +1860,6 @@ const nodeMap = {};
   }
 })(FAMILY_TREE, null);
 
-/* نسخة مطبّعة من القيادات التعليمية للبحث */
 const PIONEERS_NORM = EDU_PIONEERS.map(function(p, idx){
   var nn = normalize(p.name);
   return {
@@ -1798,7 +1886,6 @@ window.__setAdmin = function(on){
 };
 
 function getStoredPassword(){
-  try { var v = localStorage.getItem('familyAdminPassword'); if (v) return v; } catch(e){}
   return DEFAULT_PASSWORD;
 }
 function setStoredPassword(pw){
@@ -1870,17 +1957,31 @@ document.querySelectorAll('[data-nav]').forEach(function(a){
   });
 });
 
-/* زر المطور في الفوتر */
 (function(){
   var f = document.getElementById('footDevBtn');
   if (f) f.addEventListener('click', function(){ location.hash = '#dev'; });
 })();
 
-/* زر القائمة للموبايل */
+/* قائمة الموبايل: تفتح وتقفل عند الضغط في أي مكان بالموقع */
 (function(){
   var mb = document.getElementById('menuBtn');
   var nl = document.getElementById('navLinks');
-  if (mb && nl) mb.addEventListener('click', function(){ nl.classList.toggle('open'); });
+  if (mb && nl) {
+    mb.addEventListener('click', function(e){
+      e.stopPropagation();
+      nl.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e){
+      if (!nl.classList.contains('open')) return;
+      if (e.target.closest('#navLinks') || e.target.closest('#menuBtn')) return;
+      nl.classList.remove('open');
+    });
+    document.addEventListener('touchstart', function(e){
+      if (!nl.classList.contains('open')) return;
+      if (e.target.closest('#navLinks') || e.target.closest('#menuBtn')) return;
+      nl.classList.remove('open');
+    }, { passive: true });
+  }
 })();
 
 /* ============================================================
@@ -1904,6 +2005,33 @@ document.querySelectorAll('[data-nav]').forEach(function(a){
     '</article>';
   }).join('');
 })();
+
+/* ============================================================
+   ====== Image Compression Helper ======
+   ============================================================ */
+function compressImageFile(file, cb){
+  if (!file) return cb(null);
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var img = new Image();
+    img.onload = function(){
+      var maxW = 1200;
+      var scale = Math.min(1, maxW / img.width);
+      var w = Math.round(img.width * scale);
+      var h = Math.round(img.height * scale);
+      var canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      try { cb(canvas.toDataURL('image/jpeg', 0.8)); }
+      catch(err){ cb(e.target.result); }
+    };
+    img.onerror = function(){ cb(null); };
+    img.src = e.target.result;
+  };
+  reader.onerror = function(){ cb(null); };
+  reader.readAsDataURL(file);
+}
 
 /* ============================================================
    ====== Gallery ======
@@ -2087,7 +2215,6 @@ window.GALLERY_URLS = [
 
       var head = document.createElement('div');
       head.className = 'news-post-head';
-      /* الصورة sk.jpg بدل الحرف الأول */
       head.innerHTML =
         '<div class="news-post-avatar"><img src="https://raw.githubusercontent.com/aymanko77/family/main/sk.jpg" alt="إدارة الصفحة" onerror="this.style.display=\'none\';this.parentNode.textContent=\'' + _escapeHtml((post.author || 'إدارة الصفحة').charAt(0)) + '\';" /></div>' +
         '<div class="news-post-meta">' +
@@ -2182,18 +2309,20 @@ window.GALLERY_URLS = [
         var inp = fm.querySelector('input');
         var txt = (inp.value || '').trim();
         if (!txt) return;
+        var author = getCommenterName();
         var all = getPosts();
         var t = all.find(function(p){ return p.id === post.id; });
         if (!t) return;
-        if (!t.comments) t.comments = [];
+        t.comments = t.comments || [];
         t.comments.push({
-          id: 'cm_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
-          author: getCommenterName(),
-          authorId: myId,
+          id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
+          author: author,
+          authorId: _userId(),
           text: txt,
           timestamp: Date.now()
         });
-        savePosts(all); render();
+        savePosts(all);
+        render();
       });
       cw.appendChild(fm);
       card.appendChild(cw);
@@ -2202,1192 +2331,1089 @@ window.GALLERY_URLS = [
   }
 
   window.__renderNews = render;
+  window.__openPostModal = function(){
+    var m = document.getElementById('postModal');
+    if (m) m.classList.add('open');
+  };
   window.__addPost = function(text, image){
     var posts = getPosts();
     posts.unshift({
       id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
       author: 'إدارة الصفحة',
-      text: text || '', image: image || null,
-      timestamp: Date.now(), likes: 0, comments: []
+      text: text || '',
+      image: image || '',
+      timestamp: Date.now(),
+      likes: 0,
+      comments: []
     });
-    var ok = savePosts(posts);
+    if (!savePosts(posts)) return false;
     render();
-    return ok;
+    return true;
   };
   render();
 })();
 
 /* ============================================================
-   ====== Image resize helper ======
-   ============================================================ */
-function resizeImage(file, maxW, q, cb){
-  var r = new FileReader();
-  r.onload = function(e){
-    var img = new Image();
-    img.onload = function(){
-      var w = img.width, h = img.height;
-      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
-      var c = document.createElement('canvas');
-      c.width = w; c.height = h;
-      c.getContext('2d').drawImage(img, 0, 0, w, h);
-      cb(c.toDataURL('image/jpeg', q));
-    };
-    img.onerror = function(){ cb(null); };
-    img.src = e.target.result;
-  };
-  r.onerror = function(){ cb(null); };
-  r.readAsDataURL(file);
-}
-
-/* ============================================================
-   ====== Photo/Post modals ======
+   ====== Admin Bar & Modals ======
    ============================================================ */
 (function(){
-  var pm = document.getElementById('photoModal');
-  var pu = document.getElementById('photoUrlInput');
-  var pf = document.getElementById('photoFileInput');
-  var pc = document.getElementById('photoModalCancel');
-  var ps = document.getElementById('photoModalSave');
+  var adminBar = document.getElementById('adminBar');
+  var photoModal = document.getElementById('photoModal');
+  var postModal = document.getElementById('postModal');
 
-  function openPM(){ pm.classList.add('open'); pu.value=''; pf.value=''; pu.focus(); }
-  function closePM(){ pm.classList.remove('open'); }
-  window.__openPhotoModal = openPM;
+  function openModal(m){ if (m) m.classList.add('open'); }
+  function closeModal(m){ if (m) m.classList.remove('open'); }
 
-  if (pc) pc.addEventListener('click', closePM);
-  if (pm) pm.addEventListener('click', function(e){ if (e.target === pm) closePM(); });
+  var addPhotoBtn = document.getElementById('adminAddPhotoBtn');
+  if (addPhotoBtn) addPhotoBtn.addEventListener('click', function(){ openModal(photoModal); });
+  var addPostBtn = document.getElementById('adminAddPostBtn');
+  if (addPostBtn) addPostBtn.addEventListener('click', function(){ openModal(postModal); });
+  var resetTextsBtn = document.getElementById('adminResetTextsBtn');
+  if (resetTextsBtn) resetTextsBtn.addEventListener('click', function(){
+    if (!confirm('إعادة جميع النصوص المعدلة إلى الأصل؟')) return;
+    try {
+      Object.keys(localStorage).forEach(function(k){
+        if (k.indexOf('familyEdit_') === 0) localStorage.removeItem(k);
+      });
+    } catch(e){}
+    location.reload();
+  });
+  var logoutBtn = document.getElementById('adminLogoutBtn');
+  if (logoutBtn) logoutBtn.addEventListener('click', function(){ window.__setAdmin(false); });
 
-  if (ps) ps.addEventListener('click', function(){
-    var url = pu.value.trim();
-    var file = pf.files && pf.files[0];
+  var photoCancel = document.getElementById('photoModalCancel');
+  var photoSave = document.getElementById('photoModalSave');
+  var photoUrlInput = document.getElementById('photoUrlInput');
+  var photoFileInput = document.getElementById('photoFileInput');
+
+  if (photoCancel) photoCancel.addEventListener('click', function(){ closeModal(photoModal); });
+  if (photoModal) photoModal.addEventListener('click', function(e){ if (e.target === photoModal) closeModal(photoModal); });
+  if (photoSave) photoSave.addEventListener('click', function(){
+    var url = (photoUrlInput.value || '').trim();
+    var file = photoFileInput.files && photoFileInput.files[0];
     if (url){
-      if (window.__addCustomPhoto(url)) { closePM(); return; }
-      alert('تعذر حفظ الصورة'); return;
+      if (window.__addCustomPhoto(url)){
+        photoUrlInput.value = '';
+        photoFileInput.value = '';
+        closeModal(photoModal);
+      } else {
+        alert('تعذر حفظ الصورة (مساحة التخزين ممتلئة).');
+      }
+      return;
     }
     if (file){
-      if (!/^image\//.test(file.type)) { alert('ملف غير صالح'); return; }
-      ps.disabled = true; ps.textContent = 'جارٍ المعالجة...';
-      resizeImage(file, 900, 0.72, function(d){
-        ps.disabled = false; ps.textContent = 'إضافة';
-        if (!d) { alert('فشل'); return; }
-        if (window.__addCustomPhoto(d)) closePM();
-        else alert('مساحة التخزين ممتلئة');
+      compressImageFile(file, function(dataUrl){
+        if (!dataUrl){ alert('تعذر قراءة الصورة.'); return; }
+        if (window.__addCustomPhoto(dataUrl)){
+          photoUrlInput.value = '';
+          photoFileInput.value = '';
+          closeModal(photoModal);
+        } else {
+          alert('تعذر حفظ الصورة (مساحة التخزين ممتلئة).');
+        }
       });
       return;
     }
-    alert('أدخل رابط أو اختر ملفًا');
+    alert('أدخل رابط صورة أو اختر ملفًا.');
   });
 
-  var pom = document.getElementById('postModal');
-  var pot = document.getElementById('postTextInput');
-  var poi = document.getElementById('postImageInput');
-  var poc = document.getElementById('postModalCancel');
-  var pos = document.getElementById('postModalSave');
+  var postCancel = document.getElementById('postModalCancel');
+  var postSave = document.getElementById('postModalSave');
+  var postTextInput = document.getElementById('postTextInput');
+  var postImageInput = document.getElementById('postImageInput');
 
-  function openPostM(){ pom.classList.add('open'); pot.value=''; poi.value=''; pot.focus(); }
-  function closePostM(){ pom.classList.remove('open'); }
-  window.__openPostModal = openPostM;
+  if (postCancel) postCancel.addEventListener('click', function(){ closeModal(postModal); });
+  if (postModal) postModal.addEventListener('click', function(e){ if (e.target === postModal) closeModal(postModal); });
+  if (postSave) postSave.addEventListener('click', function(){
+    var text = (postTextInput.value || '').trim();
+    var file = postImageInput.files && postImageInput.files[0];
+    if (!text && !file){ alert('اكتب نص المنشور أو اختر صورة.'); return; }
 
-  if (poc) poc.addEventListener('click', closePostM);
-  if (pom) pom.addEventListener('click', function(e){ if (e.target === pom) closePostM(); });
+    function finish(imageData){
+      if (window.__addPost(text, imageData || '')){
+        postTextInput.value = '';
+        postImageInput.value = '';
+        closeModal(postModal);
+      } else {
+        alert('تعذر حفظ المنشور (مساحة التخزين ممتلئة).');
+      }
+    }
 
-  if (pos) pos.addEventListener('click', function(){
-    var t = pot.value.trim();
-    var f = poi.files && poi.files[0];
-    if (!t && !f) { alert('اكتب نص أو أضف صورة'); return; }
-    function go(img){ if (!window.__addPost(t, img)) { alert('تعذر الحفظ'); return; } closePostM(); }
-    if (f){
-      if (!/^image\//.test(f.type)) { alert('ملف غير صالح'); return; }
-      pos.disabled = true; pos.textContent = 'جارٍ المعالجة...';
-      resizeImage(f, 1000, 0.72, function(d){
-        pos.disabled = false; pos.textContent = 'نشر';
-        go(d);
+    if (file){
+      compressImageFile(file, function(dataUrl){
+        if (!dataUrl){ alert('تعذر قراءة الصورة.'); return; }
+        finish(dataUrl);
       });
-    } else go(null);
+    } else {
+      finish('');
+    }
   });
 })();
 
 /* ============================================================
-   ====== Admin buttons ======
+   ====== Tree Rendering ======
    ============================================================ */
 (function(){
-  var ap = document.getElementById('adminAddPhotoBtn');
-  var at = document.getElementById('adminAddPostBtn');
-  var lo = document.getElementById('adminLogoutBtn');
-  var rt = document.getElementById('adminResetTextsBtn');
+  var NODE_W = 156, NODE_H = 78, H_GAP = 22, V_GAP = 96;
+  var leafCounter = 0;
+  var treeState = { x: 0, y: 0, k: 1 };
+  var moved = false;
+  var dragging = false, startX = 0, startY = 0, startTx = 0, startTy = 0;
+  var treeRendered = false;
+  var interactivePositioned = false;
 
-  if (ap) ap.addEventListener('click', function(){ window.__openPhotoModal && window.__openPhotoModal(); });
-  if (at) at.addEventListener('click', function(){ window.__openPostModal && window.__openPostModal(); });
-  if (lo) lo.addEventListener('click', function(){
-    if (!confirm('الخروج من وضع الأدمن؟')) return;
-    window.__setAdmin(false);
-  });
-  if (rt) rt.addEventListener('click', function(){
-    if (!confirm('إعادة تعيين جميع النصوص المعدلة؟')) return;
-    Object.keys(localStorage).forEach(function(k){
-      if (k.indexOf('familyEdit_') === 0) _lsRemove(k);
+  function layoutNode(node, depth){
+    node._depth = depth;
+    if (!node.children || !node.children.length){
+      node._x = leafCounter * (NODE_W + H_GAP);
+      leafCounter++;
+    } else {
+      node.children.forEach(function(c){ layoutNode(c, depth + 1); });
+      var first = node.children[0]._x;
+      var last = node.children[node.children.length - 1]._x;
+      node._x = (first + last) / 2;
+    }
+    node._y = depth * (NODE_H + V_GAP);
+  }
+
+  function applyTransform(){
+    var group = document.getElementById('treeGroup');
+    if (group) group.setAttribute('transform', 'translate(' + treeState.x + ',' + treeState.y + ') scale(' + treeState.k + ')');
+  }
+
+  function fitTree(){
+    var viewport = document.getElementById('treeViewport');
+    if (!viewport) return;
+    var rect = viewport.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    PEOPLE.forEach(function(n){
+      minX = Math.min(minX, n._x);
+      maxX = Math.max(maxX, n._x + NODE_W);
+      minY = Math.min(minY, n._y);
+      maxY = Math.max(maxY, n._y + NODE_H);
     });
-    location.reload();
-  });
-
-  if (window.__isAdmin()){
-    var bar = document.getElementById('adminBar');
-    if (bar) bar.hidden = false;
-    setTimeout(function(){ if (window.__applyEditMode) window.__applyEditMode(true); }, 0);
+    var pad = 30;
+    var w = maxX - minX, h = maxY - minY;
+    var k = Math.min((rect.width - pad * 2) / w, (rect.height - pad * 2) / h, 1.4);
+    k = Math.max(0.12, k);
+    treeState.k = k;
+    treeState.x = (rect.width - w * k) / 2 - minX * k;
+    treeState.y = (rect.height - h * k) / 2 - minY * k;
+    applyTransform();
   }
-})();
 
-/* ============================================================
-   ====== Static Tree Rendering ======
-   ============================================================ */
-(function(){
-  function buildDescItem(person){
-    var tag = person.tag ? '<span class="tag ' + person.tag + '">' + tagLabel(person.tag) + '</span>' : '';
-    var note = person.note ? '<span class="desc-note">' + _escapeHtml(person.note) + '</span>' : '';
-    var sub = '';
-    if (person.children && person.children.length){
-      sub = '<ul>' + person.children.map(buildDescItem).join('') + '</ul>';
+  function centerNode(node, scale){
+    var viewport = document.getElementById('treeViewport');
+    if (!viewport || !node) return;
+    var rect = viewport.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    var k = scale || Math.max(treeState.k, 1);
+    treeState.k = k;
+    treeState.x = rect.width / 2 - (node._x + NODE_W / 2) * k;
+    treeState.y = rect.height / 2 - (node._y + NODE_H / 2) * k;
+    applyTransform();
+  }
+
+  function highlightNode(node){
+    if (!node) return;
+    var g = document.querySelector('[data-node-id="' + node._id + '"] .tn-inner');
+    if (!g) return;
+    g.classList.remove('highlight');
+    void g.offsetWidth;
+    g.classList.add('highlight');
+    setTimeout(function(){ g.classList.remove('highlight'); }, 2200);
+  }
+
+  function openNodeModal(node){
+    var modal = document.getElementById('tnModal');
+    var content = document.getElementById('tnModalContent');
+    if (!modal || !content) return;
+    var pathHtml = node._path.map(_escapeHtml).join(' ← ');
+    var childrenHtml = '';
+    if (node.children && node.children.length){
+      childrenHtml = '<div class="tn-modal-row"><span class="tn-modal-lbl">الأبناء</span><span class="tn-modal-val"><div class="tn-modal-children">' +
+        node.children.map(function(c){ return '<span class="tn-chip" data-child-id="' + c._id + '">' + _escapeHtml(c.name) + '</span>'; }).join('') +
+        '</div></span></div>';
     }
-    return '<li><span class="desc-name">' + _escapeHtml(person.name) + '</span>' + note + tag + sub + '</li>';
+    content.innerHTML = '<h3>' + _escapeHtml(node.name) + '</h3>' +
+      '<div class="tn-modal-path">' + pathHtml + '</div>' +
+      (node.note ? '<div class="tn-modal-row"><span class="tn-modal-lbl">ملاحظة</span><span class="tn-modal-val">' + _escapeHtml(node.note) + '</span></div>' : '') +
+      (node.tag ? '<div class="tn-modal-row"><span class="tn-modal-lbl">الحالة</span><span class="tn-modal-val">' + tagLabel(node.tag) + '</span></div>' : '') +
+      childrenHtml +
+      '<button type="button" class="tn-modal-close" id="tnModalCloseBtn">إغلاق</button>';
+    modal.classList.add('open');
+    var closeBtn = document.getElementById('tnModalCloseBtn');
+    if (closeBtn) closeBtn.addEventListener('click', function(){ modal.classList.remove('open'); });
+    content.querySelectorAll('.tn-chip').forEach(function(chip){
+      chip.addEventListener('click', function(){
+        var child = nodeMap[chip.getAttribute('data-child-id')];
+        if (child){
+          centerNode(child, Math.max(1, treeState.k));
+          highlightNode(child);
+          openNodeModal(child);
+        }
+      });
+    });
   }
 
-  function buildPersonCard(person){
-    var body = '';
-    if (person.children && person.children.length){
-      body = '<div class="person-body"><ul class="desc-list">' +
-        person.children.map(buildDescItem).join('') +
-      '</ul></div>';
-    }
-    return '<div class="person-card">' +
-      '<div class="person-name">' + _escapeHtml(person.name) + '</div>' +
-      (person.note ? '<div class="person-note">' + _escapeHtml(person.note) + '</div>' : '') +
-      body +
-    '</div>';
-  }
+  function renderInteractiveTree(){
+    var group = document.getElementById('treeGroup');
+    if (!group) return;
+    group.innerHTML = '';
+    leafCounter = 0;
+    layoutNode(FAMILY_TREE, 0);
 
-  function buildMainBranch(branch){
-    return '<div class="main-branch">' +
-      '<div class="branch-header">' +
-        '<span class="branch-name">' + _escapeHtml(branch.name) + '</span>' +
-        (branch.note ? '<span class="branch-role">' + _escapeHtml(branch.note) + '</span>' : '') +
-      '</div>' +
-      '<div class="cards-grid">' +
-        (branch.children || []).map(buildPersonCard).join('') +
-      '</div>' +
-    '</div>';
+    PEOPLE.forEach(function(node){
+      if (node._parent){
+        var x1 = node._parent._x + NODE_W / 2, y1 = node._parent._y + NODE_H;
+        var x2 = node._x + NODE_W / 2, y2 = node._y;
+        var midY = (y1 + y2) / 2;
+        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M' + x1 + ',' + y1 + ' C' + x1 + ',' + midY + ' ' + x2 + ',' + midY + ' ' + x2 + ',' + y2);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', 'rgba(77,107,254,.38)');
+        path.setAttribute('stroke-width', '2');
+        group.appendChild(path);
+      }
+    });
+
+    PEOPLE.forEach(function(node){
+      var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('transform', 'translate(' + node._x + ',' + node._y + ')');
+      g.setAttribute('data-node-id', node._id);
+      var fo = document.createElementNS('http://www.w3.org/2000/svg', 'foreignObject');
+      fo.setAttribute('width', NODE_W);
+      fo.setAttribute('height', NODE_H);
+      var div = document.createElementNS('http://www.w3.org/1999/xhtml', 'div');
+      div.setAttribute('class', 'tn-inner' + (node === FAMILY_TREE ? ' root' : ''));
+      div.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+
+      var name = document.createElement('div');
+      name.className = 'tn-name';
+      name.textContent = node.name;
+      div.appendChild(name);
+
+      if (node.note){
+        var note = document.createElement('div');
+        note.className = 'tn-note';
+        note.textContent = node.note;
+        div.appendChild(note);
+      }
+      if (node.tag){
+        var tag = document.createElement('span');
+        tag.className = 'tn-tag ' + node.tag;
+        tag.textContent = tagLabel(node.tag);
+        div.appendChild(tag);
+      }
+
+      fo.appendChild(div);
+      g.appendChild(fo);
+      g.addEventListener('click', function(e){
+        e.stopPropagation();
+        if (moved) return;
+        openNodeModal(node);
+      });
+      group.appendChild(g);
+    });
+
+    applyTransform();
+    setTimeout(function(){ centerNode(FAMILY_TREE, 0.9); }, 60);
   }
 
   function renderStaticTree(){
     var container = document.getElementById('staticTree');
     if (!container) return;
-    if (container.dataset.rendered === '1') return;
-    var root = FAMILY_TREE;
-    container.innerHTML =
-      '<div class="ftree-root">' +
-        '<div class="root-avatar">إ</div>' +
-        '<div class="root-name">' + _escapeHtml(root.name) + '</div>' +
-        '<div class="root-sub">' + _escapeHtml(root.note || '') + '</div>' +
-      '</div>' +
-      '<div class="root-connector"></div>' +
-      '<div class="main-branches">' +
-        (root.children || []).map(buildMainBranch).join('') +
-      '</div>';
-    container.dataset.rendered = '1';
+
+    function descList(node){
+      if (!node.children || !node.children.length) return '';
+      var html = '<ul>';
+      node.children.forEach(function(c){
+        html += '<li><span class="desc-name">' + _escapeHtml(c.name) + '</span>';
+        if (c.note) html += ' <span class="desc-note">' + _escapeHtml(c.note) + '</span>';
+        if (c.tag) html += ' <span class="tag ' + c.tag + '">' + tagLabel(c.tag) + '</span>';
+        html += descList(c) + '</li>';
+      });
+      html += '</ul>';
+      return html;
+    }
+
+    var branchesHtml = '';
+    (FAMILY_TREE.children || []).forEach(function(branch){
+      var cardsHtml = '';
+      (branch.children || []).forEach(function(child){
+        cardsHtml += '<article class="person-card">' +
+          '<span class="person-name">' + _escapeHtml(child.name) + '</span>' +
+          (child.note ? '<span class="person-note">' + _escapeHtml(child.note) + '</span>' : '') +
+          '<div class="person-body"><div class="desc-list">' + descList(child) + '</div></div>' +
+          '</article>';
+      });
+      branchesHtml += '<div class="main-branch">' +
+        '<div class="branch-header"><span class="branch-name">' + _escapeHtml(branch.name) + '</span>' +
+        (branch.note ? '<span class="branch-role">' + _escapeHtml(branch.note) + '</span>' : '') +
+        '</div><div class="cards-grid">' + cardsHtml + '</div></div>';
+    });
+
+    container.innerHTML = '<div class="ftree-root">' +
+      '<div class="root-avatar">إ</div>' +
+      '<div class="root-name">' + _escapeHtml(FAMILY_TREE.name) + '</div>' +
+      '<div class="root-sub">' + _escapeHtml(FAMILY_TREE.note || '') + '</div>' +
+      '</div><div class="root-connector"></div><div class="main-branches">' + branchesHtml + '</div>';
   }
-  window.__renderStaticTree = renderStaticTree;
+
+  window.__ensureTreeRendered = function(){
+    if (treeRendered) return;
+    renderInteractiveTree();
+    renderStaticTree();
+    treeRendered = true;
+  };
+
+  window.__focusTreePerson = function(name){
+    var nq = normalize(name).replace(/\s+/g, '');
+    if (!nq) return;
+    var node = PEOPLE.find(function(n){ return n._nameCompact === nq; }) ||
+               PEOPLE.find(function(n){ return n._nameCompact.indexOf(nq) !== -1; }) ||
+               PEOPLE.find(function(n){ return nq.indexOf(n._nameCompact) !== -1 && n._nameCompact.length >= 3; });
+    if (!node) return;
+    var interactiveBtn = document.querySelector('.tv-btn[data-view="interactive"]');
+    if (interactiveBtn) interactiveBtn.click();
+    window.__ensureTreeRendered();
+    setTimeout(function(){
+      centerNode(node, 1.25);
+      highlightNode(node);
+    }, 180);
+  };
 
   document.querySelectorAll('.tv-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var view = this.getAttribute('data-view');
-      document.querySelectorAll('.tv-btn').forEach(function(b){
-        b.classList.toggle('active', b === btn);
-      });
-      var interactiveView = document.getElementById('treeInteractiveView');
-      var staticView = document.getElementById('staticTree');
-      if (view === 'static'){
-        interactiveView.style.display = 'none';
-        staticView.style.display = 'block';
-        renderStaticTree();
-      } else {
-        interactiveView.style.display = 'block';
-        staticView.style.display = 'none';
+      var view = btn.getAttribute('data-view');
+      document.querySelectorAll('.tv-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+      var inter = document.getElementById('treeInteractiveView');
+      var stat = document.getElementById('staticTree');
+      if (view === 'interactive'){
+        if (inter) inter.style.display = '';
+        if (stat) stat.style.display = 'none';
+        window.__ensureTreeRendered();
         setTimeout(function(){
-          if (window.__recenterTree) window.__recenterTree();
-        }, 60);
+          if (!interactivePositioned){
+            centerNode(FAMILY_TREE, 0.95);
+            interactivePositioned = true;
+          } else {
+            applyTransform();
+          }
+        }, 70);
+      } else {
+        if (inter) inter.style.display = 'none';
+        if (stat) stat.style.display = '';
+        window.__ensureTreeRendered();
       }
     });
   });
-})();
-
-/* ============================================================
-   ====== Interactive Tree ======
-   ============================================================ */
-(function(){
-  var svg = document.getElementById('treeSvg');
-  var group = document.getElementById('treeGroup');
-  var viewport = document.getElementById('treeViewport');
-  var searchInput = document.getElementById('treeSearchInput');
-  var searchResults = document.getElementById('treeSearchResults');
-  if (!svg || !group || !viewport) return;
-
-  var NODE_W = 130, NODE_H = 78;
-  var H_SPACING = 155, V_SPACING = 130;
-  var tx = 0, ty = 0, scale = 1;
-  var MIN_SCALE = 0.15, MAX_SCALE = 3;
-  var hasRendered = false;
-
-  function computeLayout(){
-    var leafCounter = 0;
-    function layout(node, depth){
-      node._depth = depth;
-      node._y = depth * V_SPACING;
-      if (!node.children || !node.children.length){
-        node._x = leafCounter * H_SPACING;
-        leafCounter++;
-      } else {
-        for (var i = 0; i < node.children.length; i++) layout(node.children[i], depth + 1);
-        var first = node.children[0];
-        var last = node.children[node.children.length - 1];
-        node._x = (first._x + last._x) / 2;
-      }
-    }
-    layout(FAMILY_TREE, 0);
-  }
-
-  function updateTransform(){
-    group.setAttribute('transform', 'translate(' + tx + ',' + ty + ') scale(' + scale + ')');
-  }
-
-  function centerOnNode(node, targetScale, animated){
-    var rect = viewport.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return;
-    var newScale = targetScale || scale;
-    var newTx = rect.width / 2 - (node._x + NODE_W / 2) * newScale;
-    var newTy = rect.height / 2 - (node._y + NODE_H / 2) * newScale;
-    if (animated){
-      animateTransform(tx, ty, scale, newTx, newTy, newScale);
-    } else {
-      tx = newTx; ty = newTy; scale = newScale;
-      updateTransform();
-    }
-  }
-
-  function animateTransform(x0, y0, s0, x1, y1, s1){
-    var start = performance.now();
-    var dur = 420;
-    function tick(now){
-      var t = Math.min(1, (now - start) / dur);
-      var e = 1 - Math.pow(1 - t, 3);
-      tx = x0 + (x1 - x0) * e;
-      ty = y0 + (y1 - y0) * e;
-      scale = s0 + (s1 - s0) * e;
-      updateTransform();
-      if (t < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  function highlightNode(node){
-    var el = group.querySelector('[data-node-id="' + node._id + '"] .tn-inner');
-    if (el){
-      el.classList.remove('highlight');
-      void el.offsetWidth;
-      el.classList.add('highlight');
-      setTimeout(function(){ el.classList.remove('highlight'); }, 2200);
-    }
-  }
-
-  function renderTree(){
-    if (hasRendered) return;
-    var rect = viewport.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0){
-      setTimeout(renderTree, 60);
-      return;
-    }
-    hasRendered = true;
-    computeLayout();
-    group.innerHTML = '';
-
-    function renderEdges(node){
-      if (!node.children) return;
-      for (var i = 0; i < node.children.length; i++){
-        var child = node.children[i];
-        var x1 = node._x + NODE_W / 2;
-        var y1 = node._y + NODE_H;
-        var x2 = child._x + NODE_W / 2;
-        var y2 = child._y;
-        var midY = (y1 + y2) / 2;
-        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' L ' + x1 + ' ' + midY + ' L ' + x2 + ' ' + midY + ' L ' + x2 + ' ' + y2);
-        path.setAttribute('fill', 'none');
-        path.setAttribute('stroke', 'rgba(77,107,254,.42)');
-        path.setAttribute('stroke-width', '1.8');
-        path.setAttribute('stroke-linecap', 'round');
-        group.appendChild(path);
-        renderEdges(child);
-      }
-    }
-    renderEdges(FAMILY_TREE);
-
-    function renderNode(node, isRoot){
-      var fo = document.createElementNS('http://www.w3.org/2000/svg', 'foreignObject');
-      fo.setAttribute('x', node._x);
-      fo.setAttribute('y', node._y);
-      fo.setAttribute('width', NODE_W);
-      fo.setAttribute('height', NODE_H);
-      fo.setAttribute('data-node-id', node._id);
-      var tagHtml = '';
-      if (node.tag){
-        tagHtml = '<span class="tn-tag ' + node.tag + '">' + tagLabel(node.tag) + '</span>';
-      }
-      var noteHtml = node.note ? '<div class="tn-note">' + _escapeHtml(node.note) + '</div>' : '';
-      fo.innerHTML =
-        '<div xmlns="http://www.w3.org/1999/xhtml" class="tn-inner' + (isRoot ? ' root' : '') + '">' +
-          '<div class="tn-name">' + _escapeHtml(node.name) + '</div>' +
-          noteHtml + tagHtml +
-        '</div>';
-      group.appendChild(fo);
-      var inner = fo.querySelector('.tn-inner');
-      if (inner) inner.addEventListener('click', function(e){ e.stopPropagation(); openNodeModal(node); });
-      if (node.children) for (var i = 0; i < node.children.length; i++) renderNode(node.children[i], false);
-    }
-    renderNode(FAMILY_TREE, true);
-    centerOnNode(FAMILY_TREE, 0.7, false);
-  }
-
-  viewport.addEventListener('mousedown', function(e){
-    if (e.button !== 0) return;
-    if (e.target.closest('.tz-btn') || e.target.closest('.tn-inner')) return;
-    var sx = e.clientX, sy = e.clientY;
-    var stx = tx, sty = ty;
-    viewport.classList.add('grabbing');
-    function onMove(ev){
-      tx = stx + (ev.clientX - sx);
-      ty = sty + (ev.clientY - sy);
-      updateTransform();
-    }
-    function onUp(){
-      viewport.classList.remove('grabbing');
-      document.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseup', onUp);
-    }
-    document.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseup', onUp);
-  });
-
-  viewport.addEventListener('wheel', function(e){
-    e.preventDefault();
-    var rect = viewport.getBoundingClientRect();
-    var mx = e.clientX - rect.left;
-    var my = e.clientY - rect.top;
-    var oldS = scale;
-    var factor = e.deltaY < 0 ? 1.15 : 0.87;
-    scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale * factor));
-    tx = mx - (mx - tx) * (scale / oldS);
-    ty = my - (my - ty) * (scale / oldS);
-    updateTransform();
-  }, { passive: false });
-
-  var touchMode = null;
-  var touchStart = null;
-
-  viewport.addEventListener('touchstart', function(e){
-    if (e.touches.length === 1){
-      if (e.target.closest('.tn-inner')) return;
-      touchMode = 'pan';
-      touchStart = {
-        x: e.touches[0].clientX,
-        y: e.touches[0].clientY,
-        tx: tx,
-        ty: ty
-      };
-    } else if (e.touches.length === 2){
-      touchMode = 'pinch';
-      var rect = viewport.getBoundingClientRect();
-      var midX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
-      var midY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
-      var dx = e.touches[1].clientX - e.touches[0].clientX;
-      var dy = e.touches[1].clientY - e.touches[0].clientY;
-      touchStart = {
-        dist: Math.hypot(dx, dy),
-        scale: scale,
-        tx: tx,
-        ty: ty,
-        midX: midX,
-        midY: midY
-      };
-    }
-  }, { passive: true });
-
-  viewport.addEventListener('touchmove', function(e){
-    if (touchMode === 'pan' && e.touches.length === 1 && touchStart){
-      e.preventDefault();
-      tx = touchStart.tx + (e.touches[0].clientX - touchStart.x);
-      ty = touchStart.ty + (e.touches[0].clientY - touchStart.y);
-      updateTransform();
-    } else if (touchMode === 'pinch' && e.touches.length === 2 && touchStart){
-      e.preventDefault();
-      var rect = viewport.getBoundingClientRect();
-      var midX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
-      var midY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
-      var dx = e.touches[1].clientX - e.touches[0].clientX;
-      var dy = e.touches[1].clientY - e.touches[0].clientY;
-      var d = Math.hypot(dx, dy);
-      var f = d / touchStart.dist;
-      var newScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, touchStart.scale * f));
-      var contentX = (touchStart.midX - touchStart.tx) / touchStart.scale;
-      var contentY = (touchStart.midY - touchStart.ty) / touchStart.scale;
-      scale = newScale;
-      tx = midX - contentX * newScale;
-      ty = midY - contentY * newScale;
-      updateTransform();
-    }
-  }, { passive: false });
-
-  viewport.addEventListener('touchend', function(){
-    touchMode = null;
-    touchStart = null;
-  }, { passive: true });
-
-  var zi = document.getElementById('zoomInBtn');
-  var zo = document.getElementById('zoomOutBtn');
-  function zoomAt(factor){
-    var rect = viewport.getBoundingClientRect();
-    var cx = rect.width / 2;
-    var cy = rect.height * 0.15;
-    var oldS = scale;
-    scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale * factor));
-    tx = cx - (cx - tx) * (scale / oldS);
-    ty = cy - (cy - ty) * (scale / oldS);
-    updateTransform();
-  }
-  if (zi) zi.addEventListener('click', function(){ zoomAt(1.25); });
-  if (zo) zo.addEventListener('click', function(){ zoomAt(0.8); });
 
   var fitBtn = document.getElementById('treeFitBtn');
+  if (fitBtn) fitBtn.addEventListener('click', function(){ window.__ensureTreeRendered(); fitTree(); });
   var rootBtn = document.getElementById('treeRootBtn');
-  if (fitBtn) fitBtn.addEventListener('click', function(){
+  if (rootBtn) rootBtn.addEventListener('click', function(){ window.__ensureTreeRendered(); centerNode(FAMILY_TREE, 0.95); });
+  var zoomInBtn = document.getElementById('zoomInBtn');
+  if (zoomInBtn) zoomInBtn.addEventListener('click', function(){
+    var viewport = document.getElementById('treeViewport');
     var rect = viewport.getBoundingClientRect();
-    var totalW = 0, maxY = 0;
-    PEOPLE.forEach(function(p){
-      if (p._x + NODE_W > totalW) totalW = p._x + NODE_W;
-      if (p._y + NODE_H > maxY) maxY = p._y + NODE_H;
-    });
-    if (totalW === 0 || maxY === 0) return;
-    var s = Math.min(rect.width / totalW, rect.height / maxY) * 0.95;
-    scale = Math.max(MIN_SCALE, s);
-    tx = (rect.width - totalW * scale) / 2;
-    ty = (rect.height - maxY * scale) / 2;
-    updateTransform();
+    var mx = rect.width / 2, my = rect.height / 2;
+    var oldK = treeState.k;
+    var newK = Math.min(2.5, oldK * 1.18);
+    var scale = newK / oldK;
+    treeState.x = mx - (mx - treeState.x) * scale;
+    treeState.y = my - (my - treeState.y) * scale;
+    treeState.k = newK;
+    applyTransform();
   });
-  if (rootBtn) rootBtn.addEventListener('click', function(){
-    centerOnNode(FAMILY_TREE, 0.7, true);
-  });
-
-  var tnModal = document.getElementById('tnModal');
-  var tnModalContent = document.getElementById('tnModalContent');
-  function openNodeModal(node){
-    var rows = '';
-    if (node.note) rows += '<div class="tn-modal-row"><div class="tn-modal-lbl">ملاحظة</div><div class="tn-modal-val">' + _escapeHtml(node.note) + '</div></div>';
-    if (node.tag) rows += '<div class="tn-modal-row"><div class="tn-modal-lbl">الحالة</div><div class="tn-modal-val">' + tagLabel(node.tag) + '</div></div>';
-    if (node._parent) rows += '<div class="tn-modal-row"><div class="tn-modal-lbl">الوالد</div><div class="tn-modal-val">' + _escapeHtml(node._parent.name) + '</div></div>';
-    if (node._parent && node._parent._parent) rows += '<div class="tn-modal-row"><div class="tn-modal-lbl">الجد</div><div class="tn-modal-val">' + _escapeHtml(node._parent._parent.name) + '</div></div>';
-    if (node._parent && node._parent.children){
-      var sibs = node._parent.children.filter(function(c){ return c !== node; });
-      if (sibs.length) rows += '<div class="tn-modal-row"><div class="tn-modal-lbl">الإخوة</div><div class="tn-modal-val">' + sibs.map(function(s){ return _escapeHtml(s.name); }).join('، ') + '</div></div>';
-    }
-    if (node.children && node.children.length){
-      var ch = node.children.map(function(c){
-        return '<span class="tn-chip" data-nid="' + c._id + '">' + _escapeHtml(c.name) + '</span>';
-      }).join('');
-      rows += '<div class="tn-modal-row"><div class="tn-modal-lbl">الأبناء</div><div class="tn-modal-val"><div class="tn-modal-children">' + ch + '</div></div></div>';
-    }
-    tnModalContent.innerHTML =
-      '<h3>' + _escapeHtml(node.name) + '</h3>' +
-      '<div class="tn-modal-path">' + node._path.map(_escapeHtml).join(' ← ') + '</div>' +
-      rows +
-      '<button class="tn-modal-close" id="tnModalCloseBtn">إغلاق</button>';
-    tnModal.classList.add('open');
-    tnModalContent.querySelector('#tnModalCloseBtn').addEventListener('click', function(){ tnModal.classList.remove('open'); });
-    tnModalContent.querySelectorAll('.tn-chip').forEach(function(ch){
-      ch.addEventListener('click', function(){
-        var nid = ch.getAttribute('data-nid');
-        var nn = nodeMap[nid];
-        if (nn){ tnModal.classList.remove('open'); centerOnNode(nn, Math.max(scale, 0.8), true); highlightNode(nn); }
-      });
-    });
-  }
-  if (tnModal) tnModal.addEventListener('click', function(e){ if (e.target === tnModal) tnModal.classList.remove('open'); });
-
-  var searchTimeout;
-  if (searchInput){
-    searchInput.addEventListener('input', function(){
-      clearTimeout(searchTimeout);
-      searchTimeout = setTimeout(performSearch, 180);
-    });
-    searchInput.addEventListener('focus', function(){
-      if (searchInput.value.trim()) performSearch();
-    });
-  }
-  document.addEventListener('click', function(e){
-    if (searchResults && !searchResults.contains(e.target) && e.target !== searchInput){
-      searchResults.classList.remove('show');
-    }
+  var zoomOutBtn = document.getElementById('zoomOutBtn');
+  if (zoomOutBtn) zoomOutBtn.addEventListener('click', function(){
+    var viewport = document.getElementById('treeViewport');
+    var rect = viewport.getBoundingClientRect();
+    var mx = rect.width / 2, my = rect.height / 2;
+    var oldK = treeState.k;
+    var newK = Math.max(0.12, oldK / 1.18);
+    var scale = newK / oldK;
+    treeState.x = mx - (mx - treeState.x) * scale;
+    treeState.y = my - (my - treeState.y) * scale;
+    treeState.k = newK;
+    applyTransform();
   });
 
-  function performSearch(){
-    var q = normalize(searchInput.value);
-    if (!q){ searchResults.classList.remove('show'); return; }
+  /* ===== Pan + Pinch Zoom (احترافي) ===== */
+  var viewport = document.getElementById('treeViewport');
+  if (viewport){
+    var activePointers = new Map();
+    var isPinching = false;
+    var pinchStartDist = 1;
+    var pinchStartK = 1;
+    var pinchWorld = { x: 0, y: 0 };
 
-    /* ===== بحث المطور: يحوّل مباشرة لبطاقة المطور ===== */
-    if (q.indexOf('manko') !== -1 || q === 'المطور' || q === 'مطور' ||
-        q.indexOf('المطور') !== -1 || q.indexOf('مطور الموقع') !== -1){
-      searchResults.innerHTML =
-        '<div class="tsr-item" data-dev="1">' +
-          '<div class="tsr-name">👨‍💻 المطور — ' + DEV_NAME + '</div>' +
-          '<div class="tsr-path">اضغط لعرض بطاقة المطور</div>' +
-        '</div>';
-      searchResults.classList.add('show');
-      var devItem = searchResults.querySelector('[data-dev="1"]');
-      if (devItem) devItem.addEventListener('click', function(){
-        searchResults.classList.remove('show');
-        searchInput.value = '';
-        location.hash = '#dev';
-      });
-      return;
+    function vpPoint(clientX, clientY){
+      var rect = viewport.getBoundingClientRect();
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+    function twoPoints(){
+      var arr = Array.from(activePointers.values());
+      return [vpPoint(arr[0].x, arr[0].y), vpPoint(arr[1].x, arr[1].y)];
     }
 
-    var matches = [];
-    PEOPLE.forEach(function(p){
-      if (p._nameNorm.indexOf(q) !== -1 || (p._noteNorm && p._noteNorm.indexOf(q) !== -1)){
-        var score = 0;
-        if (p._nameNorm.indexOf(q) === 0) score += 100;
-        else if (p._nameNorm.indexOf(q) !== -1) score += 50;
-        if (p._noteNorm && p._noteNorm.indexOf(q) !== -1) score += 20;
-        score += (10 - p._depth) * 5;
-        matches.push({ node: p, score: score });
+    viewport.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { viewport.setPointerCapture(e.pointerId); } catch(err){}
+
+      if (activePointers.size === 2){
+        isPinching = true;
+        dragging = false;
+        moved = true;
+        var pts = twoPoints();
+        pinchStartDist = Math.max(1, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+        pinchStartK = treeState.k;
+        var cx = (pts[0].x + pts[1].x) / 2;
+        var cy = (pts[0].y + pts[1].y) / 2;
+        pinchWorld.x = (cx - treeState.x) / treeState.k;
+        pinchWorld.y = (cy - treeState.y) / treeState.k;
+        viewport.classList.add('grabbing');
+      } else if (activePointers.size === 1){
+        dragging = true;
+        moved = false;
+        startX = e.clientX; startY = e.clientY;
+        startTx = treeState.x; startTy = treeState.y;
       }
     });
-    matches.sort(function(a, b){ return b.score - a.score; });
-    if (!matches.length){
-      searchResults.innerHTML = '<div class="tsr-empty">لا توجد نتائج مطابقة</div>';
-      searchResults.classList.add('show');
-      return;
-    }
-    searchResults.innerHTML = matches.slice(0, 20).map(function(m){
-      return '<div class="tsr-item" data-nid="' + m.node._id + '">' +
-        '<div class="tsr-name">' + _escapeHtml(m.node.name) + '</div>' +
-        '<div class="tsr-path">' + m.node._path.map(_escapeHtml).join(' ← ') + '</div>' +
-      '</div>';
-    }).join('');
-    searchResults.classList.add('show');
-    searchResults.querySelectorAll('.tsr-item').forEach(function(item){
-      item.addEventListener('click', function(){
-        var nid = item.getAttribute('data-nid');
-        var node = nodeMap[nid];
-        if (node){
-          centerOnNode(node, Math.max(scale, 0.85), true);
-          highlightNode(node);
-          searchResults.classList.remove('show');
-          searchInput.value = '';
-        }
-      });
+
+    viewport.addEventListener('pointermove', function(e){
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (isPinching && activePointers.size >= 2){
+        var pts = twoPoints();
+        var dist = Math.max(1, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+        var ratio = dist / pinchStartDist;
+        var newK = Math.max(0.12, Math.min(2.5, pinchStartK * ratio));
+        var cx = (pts[0].x + pts[1].x) / 2;
+        var cy = (pts[0].y + pts[1].y) / 2;
+        treeState.k = newK;
+        treeState.x = cx - pinchWorld.x * newK;
+        treeState.y = cy - pinchWorld.y * newK;
+        applyTransform();
+        return;
+      }
+
+      if (dragging && activePointers.size === 1){
+        var dx = e.clientX - startX, dy = e.clientY - startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+        treeState.x = startTx + dx;
+        treeState.y = startTy + dy;
+        applyTransform();
+      }
     });
-  }
 
-  window.__ensureTreeRendered = renderTree;
-  window.__recenterTree = function(){ centerOnNode(FAMILY_TREE, 0.7, true); };
-  window.__gotoTreeNode = function(id){
-    var node = nodeMap[id];
-    if (!node) return;
-    location.hash = '#tree';
-    var tries = 0;
-    function attempt(){
-      tries++;
-      if (!hasRendered) {
-        if (window.__ensureTreeRendered) window.__ensureTreeRendered();
-        if (tries < 25) { setTimeout(attempt, 130); return; }
-      }
-      centerOnNode(node, Math.max(scale, 0.85), true);
-      highlightNode(node);
-    }
-    setTimeout(attempt, 200);
-  };
-})();
-
-/* ============================================================
-   ====== صورة المطور: بديل احتياطي عند فشل التحميل ======
-   ============================================================ */
-(function(){
-  var img = document.getElementById('devAvatar');
-  if (!img) return;
-  img.addEventListener('error', function(){
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">' +
-      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0%" stop-color="#4d6bfe"/><stop offset="100%" stop-color="#243b9e"/>' +
-      '</linearGradient></defs>' +
-      '<circle cx="150" cy="150" r="150" fill="url(#g)"/>' +
-      '<circle cx="150" cy="120" r="48" fill="rgba(255,255,255,.9)"/>' +
-      '<path d="M60 265c0-50 40-85 90-85s90 35 90 85z" fill="rgba(255,255,255,.9)"/>' +
-      '</svg>';
-    img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-  });
-})();
-
-/* ============================================================
-   ====== CHAT — زين AI (محسّن بالكامل) ======
-   ============================================================ */
-(function(){
-  var fab = document.getElementById('chatFab');
-  var panel = document.getElementById('chatPanel');
-  var closeBtn = document.getElementById('chatClose');
-  var newBtn = document.getElementById('chatNew');
-  var messagesEl = document.getElementById('chatMessages');
-  var form = document.getElementById('chatForm');
-  var input = document.getElementById('chatInput');
-  if (!fab || !panel || !messagesEl || !form) return;
-
-  var started = false;
-  var chatState = 'idle'; /* idle | await_admin_pw | await_old_pw | await_new_pw */
-
-  /* ---------- Helpers ---------- */
-  function hasAny(q, arr){
-    for (var i = 0; i < arr.length; i++){
-      if (q.indexOf(arr[i]) !== -1) return true;
-    }
-    return false;
-  }
-  function exactIn(q, arr){
-    for (var i = 0; i < arr.length; i++){
-      if (q === arr[i]) return true;
-    }
-    return false;
-  }
-
-  /* ---------- معالجة حالات كلمة السر ---------- */
-  function handleChatState(text){
-    if (chatState === 'await_admin_pw'){
-      chatState = 'idle';
-      if (text.trim() === getStoredPassword()){
-        window.__setAdmin(true);
-        return { text: '🔐 تم تفعيل وضع الأدمن بنجاح.\nيمكنك الآن تعديل النصوص وإضافة الصور والمنشورات.' };
-      }
-      return { text: '❌ كلمة السر غلط.\nحاول مرة أخرى بكتابة "ادمن".' };
-    }
-    if (chatState === 'await_old_pw'){
-      if (text.trim() === getStoredPassword()){
-        chatState = 'await_new_pw';
-        return { text: '✅ كلمة السر القديمة صحيحة.\nاكتب كلمة السر الجديدة الآن.' };
-      }
-      chatState = 'idle';
-      return { text: '❌ كلمة السر القديمة غلط.\nتم الإلغاء.' };
-    }
-    if (chatState === 'await_new_pw'){
-      var np = text.trim();
-      if (np.length < 3){
-        return { text: '⚠️ كلمة السر قصيرة جدًا.\nاكتب كلمة سر جديدة (3 أحرف على الأقل).' };
-      }
-      setStoredPassword(np);
-      chatState = 'idle';
-      return { text: '✅ تم تغيير كلمة السر بنجاح.' };
-    }
-    return null;
-  }
-
-  /* ---------- كشف سؤال المطور ---------- */
-  function isDevQuery(q){
-    var direct = [
-      'المطور','مطور','manko','manko1pan','ayman nasser','ayman',
-      'صاحب الموقع','صاحب الصفحه','صاحب البيدج',
-      'منشي الموقع','منشي الصفحه','منشئ الموقع','منشئ الصفحه',
-      'مؤسس الموقع','موسس الموقع','موالف الموقع',
-      'مبرمج الموقع','مبرمج الصفحه',
-      'مصمم الموقع','مصمم الصفحه',
-      'مطور الموقع','مطور الصفحه'
-    ];
-    if (hasAny(q, direct)) return true;
-
-    var verbs = [
-      'من عمل','مين عمل','من انشا','مين انشا','من اسس','مين اسس',
-      'من صمم','مين صمم','من برمج','مين برمج','من طور','مين طور',
-      'من سو','مين سو','من عامل','مين عامل','من كتب الموقع','مين كتب الموقع'
-    ];
-    var targets = ['الموقع','الصفحه','الديوان','السايت','البيدج','الشجره'];
-    if (hasAny(q, verbs) && hasAny(q, targets)) return true;
-
-    return false;
-  }
-
-  /* ---------- كشف سؤال المؤلف ---------- */
-  function isAuthorQuery(q){
-    var words = [
-      'من كتب','مين كتب','من كاتب','مين كاتب','كاتب الكلام','كاتب النص',
-      'من مولف','مين مولف','مولف','المولف',
-      'من اعد','مين اعد','اعداد','الاعداد',
-      'من جمع','مين جمع','جامع الكلام','جامع النص',
-      'مصدر الكلام','مصدر النص','من صاحب الكلام','صاحب النص',
-      'اللي كتب','الذي كتب','اللى كتب','مين اللي كتب','مين الى كتب',
-      'من صاحب المعلومات','مين صاحب المعلومات'
-    ];
-    return hasAny(q, words);
-  }
-
-  /* ---------- البحث الشامل: الشجرة + القيادات التعليمية ---------- */
-  function scoreAgainst(query, qCompact, qWords, nameNorm, nameCompact, noteNorm){
-    var score = 0;
-    var matched = false;
-    if (query.length >= 2 && nameNorm.indexOf(query) !== -1){ score += 110; matched = true; }
-    if (nameNorm.length >= 2 && query.indexOf(nameNorm) !== -1){ score += 110; matched = true; }
-    if (qCompact.length >= 2 && nameCompact.indexOf(qCompact) !== -1){ score += 100; matched = true; }
-    if (nameCompact.length >= 2 && qCompact.indexOf(nameCompact) !== -1){ score += 100; matched = true; }
-
-    var hits = 0;
-    for (var w = 0; w < qWords.length; w++){
-      var qw = qWords[w];
-      if (qw.length < 2) continue;
-      if (nameNorm.indexOf(qw) !== -1){ score += 32; hits++; matched = true; }
-      else if (noteNorm && noteNorm.indexOf(qw) !== -1){ score += 12; matched = true; }
-    }
-    if (hits >= 2) score += 25;
-
-    if (qCompact.length >= 3 && qCompact.length <= 16 && nameCompact.length >= 3 && nameCompact.length <= 24){
-      var dist = editDist(qCompact, nameCompact);
-      var sim = 1 - dist / Math.max(qCompact.length, nameCompact.length);
-      if (sim >= 0.68){ score += Math.round(sim * 65); matched = true; }
-    }
-    return matched ? score : 0;
-  }
-
-  function searchAll(query){
-    var q = normalize(query);
-    if (!q || q.length < 2) return [];
-    var qCompact = q.replace(/\s+/g, '');
-    var qWords = q.split(' ').filter(function(w){ return w.length >= 2; });
-    var results = [];
-
-    /* الشجرة */
-    for (var i = 0; i < PEOPLE.length; i++){
-      var p = PEOPLE[i];
-      var s = scoreAgainst(q, qCompact, qWords, p._nameNorm, p._nameCompact, p._noteNorm);
-      if (s > 0) results.push({ type: 'person', node: p, score: s + (12 - p._depth) * 3 });
-    }
-
-    /* القيادات التعليمية */
-    for (var j = 0; j < PIONEERS_NORM.length; j++){
-      var pr = PIONEERS_NORM[j];
-      var s2 = scoreAgainst(q, qCompact, qWords, pr.nameNorm, pr.nameCompact, pr.roleNorm);
-      if (s2 > 0) results.push({ type: 'pioneer', data: pr, score: s2 });
-    }
-
-    results.sort(function(a, b){ return b.score - a.score; });
-    return results;
-  }
-
-  function personDetailsText(person){
-    var lines = ['👤 ' + person.name];
-    if (person.note) lines.push('📝 ' + person.note);
-    if (person.tag) lines.push('📌 ' + tagLabel(person.tag));
-    lines.push('🧬 ' + person._path.join(' ← '));
-    if (person.children && person.children.length){
-      lines.push('👨‍👩‍👧 الأبناء: ' + person.children.map(function(c){ return c.name; }).join('، '));
-    }
-    if (person._parent){
-      lines.push('⬆️ الوالد: ' + person._parent.name);
-    }
-    return lines.join('\n');
-  }
-
-  function pioneerDetailsText(p){
-    var lines = ['🏅 ' + p.name];
-    if (p.role) lines.push('📝 ' + p.role);
-    if (p.deceased) lines.push('🤲 عليه رحمة الله');
-    return lines.join('\n');
-  }
-
-  /* ---------- صياغة الرد ---------- */
-  function getReply(raw){
-    var q = normalize(raw);
-
-    if (!q){
-      return { text: 'اكتب سؤالك من فضلك 🙂' };
-    }
-
-    /* 0) تفعيل الأدمن */
-    if (exactIn(q, ['ادمن','الادمن','admin'])){
-      if (window.__isAdmin()){
-        return { text: '✅ وضع الأدمن مفعّل بالفعل.' };
-      }
-      chatState = 'await_admin_pw';
-      return { text: '🔐 لإعادة تفعيل وضع الأدمن، اكتب كلمة السر الآن.' };
-    }
-
-    /* 0.1) تغيير كلمة المرور */
-    if (hasAny(q, ['تغير كلمه المرور','تغيير كلمه المرور','تغير كلمه السر','تغيير كلمه السر','غير كلمه المرور','غير كلمه السر','تغيير كلمة المرور','تغير كلمة المرور'])){
-      chatState = 'await_old_pw';
-      return { text: '🔑 اكتب كلمة السر القديمة أولاً.' };
-    }
-
-    /* 1) سؤال عن المطور */
-    if (isDevQuery(q)){
-      return {
-        text: 'مطوّر الموقع هو: ' + DEV_NAME + ' 👨‍💻',
-        links: [{ label: '👤 عرض بطاقة المطور', action: 'dev' }]
-      };
-    }
-
-    /* 2) سؤال عن كاتب الكلام */
-    if (isAuthorQuery(q)){
-      return { text: AUTHOR_TXT };
-    }
-
-    /* 3) التحية */
-    if (hasAny(q, ['سلام','مرحبا','اهلا','هاي','هلا','ازيك','صباح','مساء','عامل ايه','ازيكم'])){
-      return { text: 'أهلًا وسهلًا بك 🌹\nأنا زين AI، مساعدك في ديوان العائلة. اسألني عن الشجرة، القيادات التعليمية، أو عن مطوّر الموقع.' };
-    }
-
-    /* 4) الشكر */
-    if (hasAny(q, ['شكرا','تسلم','مشكور','جزاك الله','ربنا يكرمك'])){
-      return { text: 'العفو 🌹 دائمًا في خدمتك.' };
-    }
-
-    /* 5) البحث عن أشخاص (شجرة + قيادات) */
-    var results = searchAll(q);
-    var isGeneralQuestion = hasAny(q, ['عدد','كم فرد','تعداد','القيادات التعليميه','الاخبار','الملاحظات','الموقع','الصفحه','شجره العائله','النسب']);
-
-    if (results.length && !isGeneralQuestion){
-      var top = results[0];
-      var second = results.length > 1 ? results[1].score : 0;
-
-      /* تطابق واضح جدًا */
-      if (results.length === 1 || top.score > second * 1.35){
-        if (top.type === 'person'){
-          return {
-            text: personDetailsText(top.node),
-            links: [{ label: '🌳 عرض في الشجرة', action: 'node', nid: top.node._id }]
-          };
-        }
-        return {
-          text: pioneerDetailsText(top.data.raw),
-          links: [{ label: '🏅 عرض في القيادات', action: 'pioneers' }]
-        };
-      }
-
-      /* أكثر من تطابق قوي */
-      var lines = [];
-      var links = [];
-      if (top.type === 'person'){
-        lines.push('👤 ' + top.node.name + ' (أقرب تطابق)');
-        if (top.node.note) lines.push('📝 ' + top.node.note);
-        lines.push('🧬 ' + top.node._path.join(' ← '));
-        links.push({ label: '🌳 عرض ' + top.node.name, action: 'node', nid: top.node._id });
-      } else {
-        lines.push('🏅 ' + top.data.raw.name + ' (أقرب تطابق)');
-        lines.push('📝 ' + top.data.raw.role);
-        links.push({ label: '🏅 عرض في القيادات', action: 'pioneers' });
-      }
-      lines.push('');
-      lines.push('هناك نتائج أخرى مشابهة:');
-      var others = results.slice(1, 5);
-      for (var i = 0; i < others.length; i++){
-        var o = others[i];
-        if (o.type === 'person'){
-          lines.push('• ' + o.node.name + ' — ' + o.node._path.join(' ← '));
-          links.push({ label: '🌳 ' + o.node.name, action: 'node', nid: o.node._id });
+    function endPointer(e){
+      activePointers.delete(e.pointerId);
+      try { viewport.releasePointerCapture(e.pointerId); } catch(err){}
+      if (isPinching && activePointers.size < 2){
+        isPinching = false;
+        if (activePointers.size === 1){
+          var p = Array.from(activePointers.values())[0];
+          dragging = true;
+          moved = true;
+          startX = p.x; startY = p.y;
+          startTx = treeState.x; startTy = treeState.y;
         } else {
-          lines.push('• ' + o.data.raw.name + ' (قيادة تعليمية)');
+          dragging = false;
+          viewport.classList.remove('grabbing');
         }
+      } else if (activePointers.size === 0){
+        dragging = false;
+        isPinching = false;
+        viewport.classList.remove('grabbing');
       }
-      return { text: lines.join('\n'), links: links };
     }
+    viewport.addEventListener('pointerup', endPointer);
+    viewport.addEventListener('pointercancel', endPointer);
 
-    /* 6) عدد أفراد العائلة */
-    if (hasAny(q, ['عدد','كم فرد','كم عدد','تعداد','كام واحد','كام فرد']) &&
-        hasAny(q, ['افراد','العائله','العايله','الديوان','الشجره','النسل'])){
-      return {
-        text: '👥 عدد الأفراد المدوَّنين حاليًا في شجرة العائلة: ' + PEOPLE.length + ' فردًا.\n(الأعداد قابلة للزيادة مع تدوين بقية الفروع.)',
-        links: [{ label: '🌳 فتح الشجرة', action: 'tree' }]
-      };
-    }
-
-    /* 7) أصل العائلة — أول من جاء إلى عنيبس */
-    if (hasAny(q, ['اول من جاء','عنيبس','ابراهيم سليمان','البوقي','الشريف علي الطويل','عبد السلام بن مشيش','همام الفرشوطي','علي المزيكي','عرابه ابو دوس','رماده','الحرجه','الملقه'])){
-      return {
-        text: '📜 أول من جاء إلى قرية عنيبس هو الحاج إبراهيم سليمان البوقي، ويرجع نسبه إلى آل البوق من السادة الأشراف، ويمتد نسبهم إلى الشريف علي الطويل بن أحمد بن حسن بن عبد السلام بن مشيش، وسيدي عبد السلام بن مشيش هو شيخ سيدي أبي الحسن الشاذلي رأس الطريقة الشاذلية، ويمتد نسبه إلى الإمام الحسن بن علي بن أبي طالب.\n\nحضر إبراهيم سليمان إلى عنيبس من منطقة عرابة أبو دوس، وكان من حلفاء شيخ العرب همام الفرشوطي، وعُرف بشيخ العرب علي المزيكي (أو المزاتي)، كما عُرف بفرغلي أبو عبد العال الزنفلي، وكان حضوره إلى عنيبس أسبق من علي المزيكي بحوالي ٣٠ سنة.',
-        links: [{ label: '🏠 الصفحة الرئيسية', action: 'home' }]
-      };
-    }
-
-    /* 8) الشجرة والنسب */
-    if (hasAny(q, ['الشجره','شجره','النسب','نسب','سلسله','الاجداد','الجد الاكبر'])){
-      return {
-        text: '🌳 شجرة العائلة تبدأ من الحاج إبراهيم سليمان البوقي (أول من جاء إلى قرية عنيبس)، وتتفرع إلى فرعين:\n• شعيب (الابن الأكبر)\n• عبد الكريم «البق» (الابن الأصغر)\nيمكنك التنقل داخل الشجرة التفاعلية والتكبير والبحث عن أي اسم.',
-        links: [{ label: '🌳 فتح الشجرة التفاعلية', action: 'tree' }]
-      };
-    }
-
-    /* 9) القيادات التعليمية */
-    if (hasAny(q, ['القيادات','قيادات','تعليم','تعليميه','المعلمين','رواد','الرواد','شيوخ','المشايخ','الدكاتره'])){
-      var names = EDU_PIONEERS.slice(0, 5).map(function(p){ return '• ' + p.name; }).join('\n');
-      return {
-        text: '🏅 القيادات التعليمية بالعائلة (' + EDU_PIONEERS.length + ' شخصية):\n' + names + '\n… وبقية الأسماء في صفحة القيادات.',
-        links: [{ label: '🏅 عرض كل القيادات', action: 'pioneers' }]
-      };
-    }
-
-    /* 10) الصور */
-    if (hasAny(q, ['صور','صوره','معرض','جاليري','البوم'])){
-      return {
-        text: '📸 يمكنك مشاهدة صور العائلة في صفحة المعرض.',
-        links: [{ label: '📸 فتح المعرض', action: 'gallery' }]
-      };
-    }
-
-    /* 11) الأخبار */
-    if (hasAny(q, ['اخبار','خبر','منشور','منشورات','جديد','مستجدات'])){
-      return {
-        text: '📰 تابع آخر أخبار ومنشورات العائلة في صفحة الأخبار.',
-        links: [{ label: '📰 فتح الأخبار', action: 'news' }]
-      };
-    }
-
-    /* 12) الملاحظات */
-    if (hasAny(q, ['ملاحظات','ملاحظه','خلاصه','اوضاع','الاوضاع'])){
-      return {
-        text: '📋 خلاصة الأوضاع الحالية للعائلة:\n• انقراض أكثر من أربعة أرباع من جذور العائلة.\n• هجرة أكثر من ثلاثة أرباع إلى الإسكندرية والقاهرة وكفر الشيخ.\n• حوالي ثلث العائلة موجود حاليًا في ناحية عنيبس.\n\n' + AUTHOR_TXT,
-        links: [{ label: '📋 فتح الملاحظات', action: 'notes' }]
-      };
-    }
-
-    /* 13) عن العائلة */
-    if (hasAny(q, ['العائله','العايله','الديوان','من انتم','عن العائله','تعريف','نسب العائله'])){
-      return {
-        text: '🏠 ديوان عائلة أبناء إبراهيم سليمان البوقي (آل البق وأبو النجا).\nأول من جاء إلى قرية عنيبس الحاج إبراهيم سليمان البوقي، ويرجع نسبه إلى آل البوق من السادة الأشراف.',
-        links: [{ label: '🏠 الصفحة الرئيسية', action: 'home' }]
-      };
-    }
-
-    /* 14) سؤال عن الموقع/التصميم */
-    if (hasAny(q, ['الموقع','الصفحه','الصفح','تصميم'])){
-      return {
-        text: 'هذا الموقع هو الصفحة الرسمية لعائلة أبناء إبراهيم سليمان البوقي (آل البق وأبو النجا).\nمطوّر الموقع: ' + DEV_NAME,
-        links: [{ label: '👤 بطاقة المطور', action: 'dev' }]
-      };
-    }
-
-    /* 15) افتراضي — مساعدة شاملة */
-    return {
-      text: 'لم أفهم سؤالك تمامًا 🤔\nجرّب أن تسأل عن:\n• الشجرة والنسب\n• القيادات التعليمية\n• عدد أفراد العائلة\n• أول من جاء إلى عنيبس\n• من المطور؟\n• مين كاتب الكلام؟\n• اسم أي فرد من العائلة',
-      links: [
-        { label: '🌳 الشجرة', action: 'tree' },
-        { label: '👨‍💻 المطور', action: 'dev' }
-      ]
-    };
+    viewport.addEventListener('wheel', function(e){
+      e.preventDefault();
+      var rect = viewport.getBoundingClientRect();
+      var mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      var oldK = treeState.k;
+      var factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      var newK = Math.max(0.12, Math.min(2.5, oldK * factor));
+      var scale = newK / oldK;
+      treeState.x = mx - (mx - treeState.x) * scale;
+      treeState.y = my - (my - treeState.y) * scale;
+      treeState.k = newK;
+      applyTransform();
+    }, { passive: false });
   }
 
-  /* ---------- عرض الرسائل ---------- */
-  function addMsg(role, text, links){
-    var el = document.createElement('div');
-    el.className = 'msg ' + role;
+  var searchInput = document.getElementById('treeSearchInput');
+  var searchResults = document.getElementById('treeSearchResults');
+  if (searchInput && searchResults){
+    searchInput.addEventListener('input', function(){
+      var q = normalize(searchInput.value);
+      var compact = q.replace(/\s+/g, '');
+      if (!compact){ searchResults.classList.remove('show'); searchResults.innerHTML = ''; return; }
 
-    if (role === 'bot' && links && links.length){
-      var html = _escapeHtml(text).replace(/\n/g, '<br>');
-      html += '<br>';
-      html += links.map(function(l){
-        var extra = (l.nid ? ' data-nid="' + _escapeHtml(l.nid) + '"' : '');
-        return '<a class="ai-link" data-action="' + _escapeHtml(l.action) + '"' + extra + '>' + _escapeHtml(l.label) + '</a>';
-      }).join('<br>');
-      el.innerHTML = html;
+      var res = [];
+      PEOPLE.forEach(function(n){
+        var score = 0;
+        if (n._nameCompact === compact) score = 100;
+        else if (n._nameCompact.indexOf(compact) !== -1) score = 80;
+        else if (compact.indexOf(n._nameCompact) !== -1 && n._nameCompact.length >= 3) score = 70;
+        else {
+          var d = editDist(compact, n._nameCompact);
+          if (d <= 2) score = 50 - d * 5;
+          else {
+            var words = q.split(' ').filter(function(w){ return w.length >= 3; });
+            for (var i = 0; i < words.length; i++){
+              if (n._nameNorm.indexOf(words[i]) !== -1) score = Math.max(score, 40);
+            }
+          }
+        }
+        if (score > 0) res.push({ node: n, score: score });
+      });
+      res.sort(function(a, b){ return b.score - a.score; });
+      res = res.slice(0, 10);
 
-      el.querySelectorAll('.ai-link').forEach(function(a){
-        a.addEventListener('click', function(){
-          var act = a.getAttribute('data-action');
-          var nid = a.getAttribute('data-nid');
-          if (act === 'node' && nid){
-            closeChat();
-            if (window.__gotoTreeNode) window.__gotoTreeNode(nid);
-          } else {
-            closeChat();
-            location.hash = '#' + act;
+      if (!res.length){
+        searchResults.innerHTML = '<div class="tsr-empty">لا توجد نتائج مطابقة</div>';
+        searchResults.classList.add('show');
+        return;
+      }
+      searchResults.innerHTML = res.map(function(r){
+        return '<div class="tsr-item" data-node-id="' + r.node._id + '">' +
+          '<span class="tsr-name">' + _escapeHtml(r.node.name) + '</span>' +
+          '<span class="tsr-path">' + r.node._path.map(_escapeHtml).join(' ← ') + '</span>' +
+        '</div>';
+      }).join('');
+      searchResults.classList.add('show');
+
+      searchResults.querySelectorAll('.tsr-item').forEach(function(item){
+        item.addEventListener('click', function(){
+          var node = nodeMap[item.getAttribute('data-node-id')];
+          if (node){
+            centerNode(node, Math.max(1, treeState.k));
+            highlightNode(node);
+            searchResults.classList.remove('show');
           }
         });
       });
-    } else {
-      el.textContent = text;
+    });
+
+    document.addEventListener('click', function(e){
+      if (!e.target.closest('.tree-search-wrap')) searchResults.classList.remove('show');
+    });
+  }
+
+  var tnModal = document.getElementById('tnModal');
+  if (tnModal){
+    tnModal.addEventListener('click', function(e){
+      if (e.target === tnModal) tnModal.classList.remove('open');
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){
+      var tn = document.getElementById('tnModal');
+      if (tn) tn.classList.remove('open');
+      var pm = document.getElementById('photoModal');
+      if (pm) pm.classList.remove('open');
+      var pom = document.getElementById('postModal');
+      if (pom) pom.classList.remove('open');
     }
+  });
+})();
 
-    messagesEl.appendChild(el);
-    requestAnimationFrame(function(){
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-    });
-    return el;
-  }
+/* ============================================================
+   ====== Chat AI ======
+   ============================================================ */
+(function(){
+  var AI_AVATAR_FALLBACK = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4d6bfe"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs>' +
+    '<rect width="100" height="100" rx="22" fill="#0a1220"/>' +
+    '<circle cx="50" cy="50" r="38" fill="url(#g)" opacity=".92"/>' +
+    '<text x="50" y="64" font-size="40" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900">ز</text>' +
+    '</svg>'
+  );
 
-  function addTyping(){
-    var el = document.createElement('div');
-    el.className = 'msg bot typing';
-    el.innerHTML = 'زين AI يكتب <span class="dots"><span></span><span></span><span></span></span>';
-    messagesEl.appendChild(el);
-    requestAnimationFrame(function(){
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-    });
-    return el;
-  }
-
-  /* ---------- كتابة بطيئة واقعية كلمة كلمة ---------- */
-  function typeMessage(text, links){
-    var el = document.createElement('div');
-    el.className = 'msg bot';
-    messagesEl.appendChild(el);
-
-    var words = text.split(/(\s+)/);
-    var i = 0;
-    var acc = '';
-
-    function finish(){
-      if (links && links.length){
-        var html = _escapeHtml(text).replace(/\n/g, '<br>') + '<br>' +
-          links.map(function(l){
-            var extra = (l.nid ? ' data-nid="' + _escapeHtml(l.nid) + '"' : '');
-            return '<a class="ai-link" data-action="' + _escapeHtml(l.action) + '"' + extra + '>' + _escapeHtml(l.label) + '</a>';
-          }).join('<br>');
-        el.innerHTML = html;
-        el.querySelectorAll('.ai-link').forEach(function(a){
-          a.addEventListener('click', function(){
-            var act = a.getAttribute('data-action');
-            var nid = a.getAttribute('data-nid');
-            if (act === 'node' && nid){
-              closeChat();
-              if (window.__gotoTreeNode) window.__gotoTreeNode(nid);
-            } else {
-              closeChat();
-              location.hash = '#' + act;
-            }
-          });
-        });
-      } else {
-        el.textContent = text;
+  function setupAiImages(){
+    ['chatFabImg', 'chatAvatarImg'].forEach(function(id){
+      var img = document.getElementById(id);
+      if (!img) return;
+      img.addEventListener('error', function(){
+        img.onerror = null;
+        img.src = AI_AVATAR_FALLBACK;
+      });
+      if (img.complete && img.naturalWidth === 0) {
+        img.src = AI_AVATAR_FALLBACK;
       }
-      requestAnimationFrame(function(){ messagesEl.scrollTop = messagesEl.scrollHeight; });
-    }
+    });
+  }
+  setupAiImages();
 
-    function step(){
-      if (i >= words.length){ finish(); return; }
-      var w = words[i++];
-      acc += w;
-      el.textContent = acc;
-      requestAnimationFrame(function(){ messagesEl.scrollTop = messagesEl.scrollHeight; });
-      /* سرعة بطيئة واقعية */
-      var delay = w.trim() === '' ? 22 : (55 + Math.random() * 45);
-      setTimeout(step, delay);
-    }
+  var chatFab = document.getElementById('chatFab');
+  var chatPanel = document.getElementById('chatPanel');
+  var chatClose = document.getElementById('chatClose');
+  var chatNew = document.getElementById('chatNew');
+  var chatMessages = document.getElementById('chatMessages');
+  var chatForm = document.getElementById('chatForm');
+  var chatInput = document.getElementById('chatInput');
+  var awaitingPassword = false;
 
-    step();
+  function scrollChat(){
+    if (chatMessages) chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 
-  function showEmptyState(){
-    messagesEl.innerHTML =
-      '<div class="chat-empty-state">' +
-        '<div class="chat-empty-icon">🤖</div>' +
-        '<div class="chat-empty-title">مرحبًا بك في زين AI</div>' +
-        '<div class="chat-empty-sub">اسألني عن العائلة، الشجرة، القيادات التعليمية، أو عن مطوّر الموقع.</div>' +
-        '<div class="chat-chips">' +
-          '<button type="button" class="chat-chip" data-q="من المطور؟">👨‍💻 من المطور؟</button>' +
-          '<button type="button" class="chat-chip" data-q="مين كاتب الكلام؟">✍️ مين كاتب الكلام؟</button>' +
-          '<button type="button" class="chat-chip" data-q="عدد أفراد العائلة">👥 عدد الأفراد</button>' +
-          '<button type="button" class="chat-chip" data-q="القيادات التعليمية">🏅 القيادات</button>' +
-          '<button type="button" class="chat-chip" data-q="أول من جاء إلى عنيبس">📜 أول من جاء</button>' +
-        '</div>' +
-      '</div>';
-
-    messagesEl.querySelectorAll('.chat-chip').forEach(function(chip){
+  function renderChatEmpty(){
+    if (!chatMessages) return;
+    chatMessages.innerHTML = '<div class="chat-empty-state">' +
+      '<div class="chat-empty-icon">🤖</div>' +
+      '<div class="chat-empty-title">زين AI</div>' +
+      '<div class="chat-empty-sub">مرحبًا بك! أنا مساعد الموقع الرسمي. اسألني عن القيادات التعليمية، الشجرة، الأخبار، الصور، أو المطور.</div>' +
+      '<div class="chat-chips">' +
+        '<button type="button" class="chat-chip" data-q="من هو المطور؟">من هو المطور؟</button>' +
+        '<button type="button" class="chat-chip" data-q="القيادات التعليمية">القيادات التعليمية</button>' +
+        '<button type="button" class="chat-chip" data-q="شجرة العائلة">شجرة العائلة</button>' +
+        '<button type="button" class="chat-chip" data-q="ملاحظات العائلة">ملاحظات العائلة</button>' +
+      '</div></div>';
+    chatMessages.querySelectorAll('.chat-chip').forEach(function(chip){
       chip.addEventListener('click', function(){
         sendMessage(chip.getAttribute('data-q'));
       });
     });
   }
 
-  /* ---------- إرسال ---------- */
+  function addMsg(role, html){
+    if (!chatMessages) return null;
+    var div = document.createElement('div');
+    div.className = 'msg ' + role;
+    div.innerHTML = html;
+    chatMessages.appendChild(div);
+    scrollChat();
+    return div;
+  }
+
+  function showTyping(){
+    if (!chatMessages) return null;
+    var div = document.createElement('div');
+    div.className = 'msg bot typing';
+    div.innerHTML = '<span class="dots"><span></span><span></span><span></span></span> جاري الكتابة...';
+    chatMessages.appendChild(div);
+    scrollChat();
+    return div;
+  }
+
+  var NAME_INDEX = [];
+  function buildNameIndex(){
+    NAME_INDEX = [];
+    EDU_PIONEERS.forEach(function(p, idx){
+      var nn = normalize(p.name);
+      NAME_INDEX.push({
+        name: p.name,
+        nameNorm: nn,
+        nameCompact: nn.replace(/\s+/g, ''),
+        type: 'pioneer',
+        idx: idx,
+        role: p.role,
+        nav: 'pioneers'
+      });
+    });
+    PEOPLE.forEach(function(node){
+      NAME_INDEX.push({
+        name: node.name,
+        nameNorm: node._nameNorm,
+        nameCompact: node._nameCompact,
+        type: 'tree',
+        node: node,
+        nav: 'tree'
+      });
+    });
+    [
+      'إبراهيم سليمان البوقي', 'شعيب', 'عبد الكريم', 'همام الفرشوطي',
+      'علي المزيكي', 'فرغلي أبو عبد العال الزنفلي', 'عبد السلام بن مشيش',
+      'الحسن بن علي', 'أبو الحسن الشاذلي', 'علي الطويل'
+    ].forEach(function(nm){
+      var nn = normalize(nm);
+      NAME_INDEX.push({
+        name: nm,
+        nameNorm: nn,
+        nameCompact: nn.replace(/\s+/g, ''),
+        type: 'main',
+        nav: 'home',
+        noteLabel: 'مذكور في الصفحة الرئيسية'
+      });
+    });
+    ['Ayman Nasser', 'manko1pan', 'أيمن ناصر'].forEach(function(nm){
+      var nn = normalize(nm);
+      NAME_INDEX.push({
+        name: nm,
+        nameNorm: nn,
+        nameCompact: nn.replace(/\s+/g, ''),
+        type: 'dev',
+        nav: 'dev',
+        noteLabel: 'مطور الموقع'
+      });
+    });
+    var author = 'علي عبد المقصود أبو النجا';
+    var an = normalize(author);
+    NAME_INDEX.push({
+      name: author,
+      nameNorm: an,
+      nameCompact: an.replace(/\s+/g, ''),
+      type: 'main',
+      nav: 'notes',
+      noteLabel: 'مذكور في صفحة الملاحظات'
+    });
+  }
+  buildNameIndex();
+
+  function scoreName(qNorm, qCompact, targetNorm, targetCompact){
+    if (qCompact === targetCompact) return 100;
+    if (targetCompact.indexOf(qCompact) !== -1 && qCompact.length >= 2) return 85;
+    if (qCompact.indexOf(targetCompact) !== -1 && targetCompact.length >= 3) return 78;
+    var d = editDist(qCompact, targetCompact);
+    if (d <= 2 && Math.abs(qCompact.length - targetCompact.length) <= 2) return 60 - d * 8;
+    var qWords = qNorm.split(' ').filter(function(w){ return w.length >= 3; });
+    var tWords = targetNorm.split(' ').filter(function(w){ return w.length >= 2; });
+    var matches = 0;
+    qWords.forEach(function(qw){
+      if (tWords.some(function(tw){ return tw === qw || tw.indexOf(qw) !== -1 || qw.indexOf(tw) !== -1; })) matches++;
+    });
+    if (matches > 0) return 40 + matches * 10;
+    if (qCompact.length >= 4 && targetCompact.indexOf(qCompact.slice(0, 4)) !== -1) return 30;
+    return 0;
+  }
+
+  function searchNames(qNorm, qCompact){
+    var results = [];
+    var seen = {};
+    var allowDev = qNorm.indexOf('مطور') !== -1 || qCompact.indexOf('ayman') !== -1 ||
+                   qCompact.indexOf('manko') !== -1 || qCompact.indexOf('ايمن') !== -1;
+    NAME_INDEX.forEach(function(item){
+      if (item.type === 'dev' && !allowDev) return;
+      var score = scoreName(qNorm, qCompact, item.nameNorm, item.nameCompact);
+      if (score > 0){
+        var key = item.type + '|' + item.nameCompact;
+        if (!seen[key] || seen[key].score < score){
+          seen[key] = { item: item, score: score };
+        }
+      }
+    });
+    Object.keys(seen).forEach(function(k){ results.push(seen[k]); });
+    results.sort(function(a, b){ return b.score - a.score; });
+    return results.slice(0, 5);
+  }
+
+  var STOPWORDS = {
+    'من':1,'ما':1,'هو':1,'هي':1,'عن':1,'في':1,'على':1,'الي':1,'الى':1,'هل':1,
+    'كيف':1,'لماذا':1,'متي':1,'متى':1,'اين':1,'أين':1,'هذا':1,'هذه':1,'ذلك':1,
+    'التي':1,'الذي':1,'و':1,'او':1,'أو':1,'ثم':1,'مع':1,'كل':1,'بعض':1,'اي':1,
+    'أي':1,'ان':1,'أن':1,'إن':1,'كان':1,'يكون':1,'لي':1,'لك':1,'له':1,'لها':1,
+    'هم':1,'هن':1,'نحن':1,'انا':1,'أنا':1,'انت':1,'أنت':1,'ممكن':1,'عايز':1,
+    'اريد':1,'أريد':1,'فضلك':1,'لو':1,'سمحت':1,'معلومات':1,'سؤال':1,'اجابه':1,
+    'إجابة':1,'موقع':1,'الموقع':1,'الصفحه':1,'الصفحة':1
+  };
+
+  function sectionSnippet(selector, nav, label){
+    var el = document.querySelector(selector);
+    if (!el) return null;
+    var txt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!txt) return null;
+    var norm = normalize(txt);
+    return { norm: norm, txt: txt, nav: nav, label: label };
+  }
+
+  function findSiteAnswer(qNorm){
+    var words = qNorm.split(' ').filter(function(w){ return w.length >= 3 && !STOPWORDS[w]; });
+    if (!words.length) return null;
+    var sections = [
+      sectionSnippet('#page-home .intro-box', 'home', 'الصفحة الرئيسية'),
+      sectionSnippet('#page-pioneers .pioneers-banner', 'pioneers', 'القيادات التعليمية'),
+      sectionSnippet('#page-notes .notes-box', 'notes', 'الملاحظات'),
+      sectionSnippet('#page-dev .dev-card', 'dev', 'صفحة المطور')
+    ].filter(Boolean);
+
+    for (var i = 0; i < sections.length; i++){
+      var sec = sections[i];
+      var found = words.some(function(w){ return sec.norm.indexOf(w) !== -1; });
+      if (found){
+        var snippet = sec.txt.slice(0, 240);
+        if (sec.txt.length > 240) snippet += '...';
+        return '<div>📄 ' + _escapeHtml(sec.label) + ':</div>' +
+          '<div style="margin-top:4px;color:#cbd5e1">' + _escapeHtml(snippet) + '</div>' +
+          '<div><a class="ai-link" data-nav="' + sec.nav + '">الانتقال للصفحة</a></div>';
+      }
+    }
+    return null;
+  }
+
+  function buildNameResultsHtml(results){
+    var html = '<div>🔍 النتائج:</div>';
+    results.forEach(function(r){
+      var item = r.item;
+      var attrs = '';
+      if (item.type === 'tree'){
+        attrs = 'data-nav="tree" data-search-name="' + _escapeHtml(item.name) + '"';
+      } else if (item.type === 'pioneer'){
+        attrs = 'data-nav="pioneers" data-pioneer-idx="' + item.idx + '"';
+      } else {
+        attrs = 'data-nav="' + item.nav + '"';
+      }
+      html += '<div class="ai-result">' +
+        '<strong>' + _escapeHtml(item.name) + '</strong>';
+      if (item.type === 'tree'){
+        html += ' <span class="ai-role">— موجود في شجرة العائلة</span>';
+      } else if (item.role){
+        html += ' <span class="ai-role">— ' + _escapeHtml(item.role) + '</span>';
+      } else if (item.noteLabel){
+        html += ' <span class="ai-role">— ' + _escapeHtml(item.noteLabel) + '</span>';
+      }
+      html += ' <a class="ai-link" ' + attrs + '>عرض</a></div>';
+    });
+    return html;
+  }
+
+  function answerQuery(raw){
+    var trimmed = String(raw == null ? '' : raw).trim();
+    var qNorm = normalize(trimmed);
+    var qCompact = qNorm.replace(/\s+/g, '');
+    if (!qCompact) return 'اكتب سؤالك من فضلك.';
+
+    if (awaitingPassword){
+      awaitingPassword = false;
+      if (window.__checkSecret(trimmed)){
+        window.__setAdmin(true);
+        return '✅ تم تفعيل وضع الأدمن بنجاح. يمكنك الآن إضافة الصور والمنشورات وتعديل النصوص.';
+      }
+      return '❌ كلمة السر غير صحيحة.';
+    }
+
+    if (window.__checkSecret(trimmed)){
+      window.__setAdmin(true);
+      return '✅ تم تفعيل وضع الأدمن بنجاح.';
+    }
+
+    if (qNorm === 'ادمن' || qNorm === 'الادمن' || qNorm === 'وضع الادمن' || qNorm === 'تفعيل الادمن'){
+      if (window.__isAdmin()) return '🔐 وضع الأدمن مفعل حاليًا.';
+      awaitingPassword = true;
+      return '🔐 اكتب كلمة السر لتفعيل وضع الأدمن.';
+    }
+    if (window.__isAdmin() && (qNorm === 'خروج' || qNorm === 'تسجيل خروج' || qNorm === 'الغاء الادمن' || qNorm === 'ايقاف الادمن')){
+      window.__setAdmin(false);
+      return '🚪 تم إيقاف وضع الأدمن.';
+    }
+
+    if (qNorm.indexOf('السلام عليكم') !== -1 || qNorm === 'سلام' || qNorm.indexOf('مرحبا') !== -1 ||
+        qNorm.indexOf('اهلا') !== -1 || qNorm.indexOf('هاي') !== -1 || qNorm.indexOf('صباح الخير') !== -1 ||
+        qNorm.indexOf('مساء الخير') !== -1){
+      return 'وعليكم السلام ورحمة الله وبركاته! أهلاً وسهلاً بك في الموقع الرسمي لديوان العائلة. كيف أساعدك اليوم؟';
+    }
+    if (qNorm.indexOf('عامل ايه') !== -1 || qNorm.indexOf('اخبارك') !== -1 || qNorm.indexOf('كيف حالك') !== -1 ||
+        qNorm.indexOf('كيفك') !== -1 || qNorm.indexOf('ازيك') !== -1){
+      return 'أنا بخير والحمد لله، شكرًا لسؤالك! كيف أقدر أساعدك اليوم؟';
+    }
+    if (qNorm.indexOf('انت مين') !== -1 || qNorm.indexOf('من انت') !== -1 || qNorm.indexOf('مين انت') !== -1 ||
+        qNorm.indexOf('اسمك') !== -1 || qNorm.indexOf('مين حضرتك') !== -1 ||
+        qNorm === 'زين' || qNorm === 'زين اي' || qNorm === 'زين ai'){
+      return 'أنا زين AI، المساعد الذكي للموقع الرسمي لديوان عائلة أبناء إبراهيم سليمان البوقي (آل البق وأبو النجا). يمكنني مساعدتك في البحث عن الأسماء، القيادات التعليمية، شجرة العائلة، الأخبار، والصور.';
+    }
+    if (qNorm.indexOf('شكرا') !== -1 || qNorm.indexOf('تسلم') !== -1){
+      return 'العفو! سعيد بمساعدتك دائمًا.';
+    }
+    if (qNorm.indexOf('مع السلامه') !== -1 || qNorm === 'باي' || qNorm.indexOf('الى اللقاء') !== -1){
+      return 'مع السلامة! في رعاية الله.';
+    }
+
+    if (
+      qNorm.indexOf('مطور') !== -1 ||
+      qNorm.indexOf('ayman') !== -1 ||
+      qNorm.indexOf('ايمن') !== -1 ||
+      qNorm.indexOf('manko') !== -1 ||
+      qNorm.indexOf('تواصل') !== -1 ||
+      qNorm.indexOf('واتساب') !== -1 ||
+      qNorm.indexOf('فيسبوك') !== -1 ||
+      qNorm.indexOf('تيك توك') !== -1 ||
+      qNorm.indexOf('الموقع الشخصي') !== -1
+    ){
+      return '<div>👨‍💻 مطور ومصمم الموقع: <strong>Ayman Nasser</strong> (manko1pan)</div>' +
+        '<div class="ai-result">الموقع الشخصي: <a class="ai-link" href="' + DEV_SITE + '" target="_blank" rel="noopener">manko1pan</a></div>' +
+        '<div class="ai-result">فيسبوك: <a class="ai-link" href="' + DEV_FB + '" target="_blank" rel="noopener">manko1pan</a></div>' +
+        '<div class="ai-result">تيك توك: <a class="ai-link" href="' + DEV_TT + '" target="_blank" rel="noopener">m4nko.3mk</a></div>' +
+        '<div class="ai-result">واتساب: <a class="ai-link" href="' + DEV_WA + '" target="_blank" rel="noopener">تواصل واتساب</a></div>';
+    }
+
+    var nameResults = searchNames(qNorm, qCompact);
+    if (nameResults.length){
+      return buildNameResultsHtml(nameResults);
+    }
+
+    if (qNorm.indexOf('القيادات') !== -1 || qNorm.indexOf('التعليميه') !== -1 ||
+        qNorm.indexOf('المعلمين') !== -1 || qNorm.indexOf('شيوخ') !== -1 ||
+        qNorm.indexOf('المؤسسات التعليميه') !== -1){
+      return '<div>🏅 صفحة القيادات التعليمية تكرم نخبة من أبناء العائلة الذين تركوا بصمة في المؤسسات التعليمية.</div>' +
+        '<a class="ai-link" data-nav="pioneers">عرض القيادات التعليمية</a>';
+    }
+    if (qNorm.indexOf('الشجره') !== -1 || qNorm.indexOf('شجره') !== -1 ||
+        qNorm.indexOf('النسب') !== -1 || qNorm.indexOf('الانساب') !== -1 ||
+        qNorm.indexOf('الذريه') !== -1){
+      return '<div>🌳 شجرة العائلة متاحة بنسختين: تفاعلية وثابتة، ويمكنك البحث فيها بالاسم.</div>' +
+        '<a class="ai-link" data-nav="tree">اذهب إلى الشجرة</a>';
+    }
+    if (qNorm.indexOf('الاخبار') !== -1 || qNorm.indexOf('المنشورات') !== -1){
+      var posts = _lsGet('familyPosts_v1', []);
+      if (posts.length){
+        var p = posts[0];
+        return '<div>📰 آخر منشور:</div>' +
+          '<div style="margin-top:4px;color:#cbd5e1">' + _escapeHtml((p.text || '').slice(0, 220)) + '</div>' +
+          '<a class="ai-link" data-nav="news">عرض الأخبار</a>';
+      }
+      return '<div>📰 لا توجد منشورات بعد. ترقبوا أخبار العائلة قريبًا.</div>' +
+        '<a class="ai-link" data-nav="news">صفحة الأخبار</a>';
+    }
+    if (qNorm.indexOf('الصور') !== -1 || qNorm.indexOf('المعرض') !== -1 ||
+        qNorm.indexOf('جاليري') !== -1){
+      return '<div>📸 معرض صور العائلة متاح في صفحة الصور.</div>' +
+        '<a class="ai-link" data-nav="gallery">عرض الصور</a>';
+    }
+    if (qNorm.indexOf('الملاحظات') !== -1 || qNorm.indexOf('خلاصه') !== -1 ||
+        qNorm.indexOf('الاوضاع') !== -1){
+      var notesEl = document.querySelector('#page-notes .notes-box');
+      var notesTxt = notesEl ? notesEl.innerText.replace(/\s+/g, ' ').trim() : '';
+      return '<div>📋 ملاحظات:</div>' +
+        '<div style="margin-top:4px;color:#cbd5e1">' + _escapeHtml(notesTxt.slice(0, 280)) + '</div>' +
+        '<a class="ai-link" data-nav="notes">صفحة الملاحظات</a>';
+    }
+    if (qNorm.indexOf('اول من جاء') !== -1 || qNorm.indexOf('عنيبس') !== -1 ||
+        qNorm.indexOf('ابراهيم سليمان') !== -1 || qNorm.indexOf('البوق') !== -1){
+      var introEl = document.querySelector('#page-home .intro-box');
+      var introTxt = introEl ? introEl.innerText.replace(/\s+/g, ' ').trim() : '';
+      return '<div>📖 من الصفحة الرئيسية:</div>' +
+        '<div style="margin-top:4px;color:#cbd5e1">' + _escapeHtml(introTxt.slice(0, 300)) + '...</div>' +
+        '<a class="ai-link" data-nav="home">الصفحة الرئيسية</a>';
+    }
+    if (qNorm.indexOf('الرابط') !== -1 || qNorm.indexOf('الموقع الرسمي') !== -1){
+      return '<div>🔗 الموقع الرسمي للديوان:</div>' +
+        '<a class="ai-link" data-nav="home">الصفحة الرئيسية</a>';
+    }
+
+    var siteAns = findSiteAnswer(qNorm);
+    if (siteAns) return siteAns;
+
+    return '<div>عذراً، لم أجد إجابة دقيقة لهذا السؤال في الموقع حالياً. يمكنك تصفح الصفحات التالية:</div>' +
+      '<div class="ai-result"><a class="ai-link" data-nav="home">الرئيسية</a></div>' +
+      '<div class="ai-result"><a class="ai-link" data-nav="tree">شجرة العائلة</a></div>' +
+      '<div class="ai-result"><a class="ai-link" data-nav="pioneers">القيادات التعليمية</a></div>' +
+      '<div class="ai-result"><a class="ai-link" data-nav="gallery">الصور</a></div>' +
+      '<div class="ai-result"><a class="ai-link" data-nav="news">الأخبار</a></div>' +
+      '<div class="ai-result"><a class="ai-link" data-nav="dev">المطور</a></div>';
+  }
+
+  function closeChat(){
+    if (chatPanel) chatPanel.classList.remove('open');
+    if (chatFab) chatFab.classList.remove('hidden');
+  }
+
   function sendMessage(text){
-    text = String(text || '').trim();
-    if (!text) return;
+    var txt = (text || '').trim();
+    if (!txt) return;
 
-    var es = messagesEl.querySelector('.chat-empty-state');
-    if (es) es.remove();
+    var empty = chatMessages.querySelector('.chat-empty-state');
+    if (empty) empty.remove();
 
-    addMsg('user', text);
-    input.value = '';
-
-    var typingEl = addTyping();
+    var display = (awaitingPassword && window.__checkSecret(txt)) ? '••••' : txt;
+    addMsg('user', _escapeHtml(display));
+    chatInput.value = '';
+    var typing = showTyping();
 
     setTimeout(function(){
-      if (typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
-
-      /* معالجة حالات كلمة السر أولاً */
-      var stateReply = handleChatState(text);
-      if (stateReply){
-        typeMessage(stateReply.text, stateReply.links);
-        return;
-      }
-
-      var reply = getReply(text);
-      typeMessage(reply.text, reply.links);
-    }, 550 + Math.random() * 450);
+      if (typing) typing.remove();
+      var reply = answerQuery(txt);
+      addMsg('bot', reply);
+    }, 520);
   }
 
-  /* ---------- فتح / غلق / محادثة جديدة ---------- */
-  function openChat(){
-    panel.classList.add('open');
-    fab.classList.add('hidden');
-    if (!started){
-      started = true;
-      showEmptyState();
-    }
-    setTimeout(function(){ input.focus(); }, 260);
+  if (chatFab){
+    chatFab.addEventListener('click', function(){
+      if (chatPanel) chatPanel.classList.add('open');
+      chatFab.classList.add('hidden');
+      if (chatMessages && !chatMessages.children.length) renderChatEmpty();
+      scrollChat();
+    });
   }
-  function closeChat(){
-    panel.classList.remove('open');
-    fab.classList.remove('hidden');
-  }
-  function newChat(){
-    chatState = 'idle';
-    messagesEl.innerHTML = '';
-    showEmptyState();
-    input.value = '';
-    input.focus();
-  }
-
-  fab.addEventListener('click', openChat);
-  if (closeBtn) closeBtn.addEventListener('click', closeChat);
-  if (newBtn) newBtn.addEventListener('click', newChat);
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    sendMessage(input.value);
+  if (chatClose) chatClose.addEventListener('click', closeChat);
+  if (chatNew) chatNew.addEventListener('click', function(){
+    awaitingPassword = false;
+    renderChatEmpty();
+    chatInput.value = '';
   });
+  if (chatForm){
+    chatForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      sendMessage(chatInput.value);
+    });
+  }
 
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && panel.classList.contains('open')) closeChat();
-  });
+  if (chatMessages){
+    chatMessages.addEventListener('click', function(e){
+      var link = e.target.closest('.ai-link');
+      if (!link) return;
+      var nav = link.getAttribute('data-nav');
+      if (!nav) return;
+      e.preventDefault();
+      var searchName = link.getAttribute('data-search-name');
+      var pioneerIdx = link.getAttribute('data-pioneer-idx');
+      closeChat();
+      location.hash = '#' + nav;
+      setTimeout(function(){
+        if (nav === 'tree' && searchName && window.__focusTreePerson){
+          window.__focusTreePerson(searchName);
+        }
+        if (nav === 'pioneers' && pioneerIdx != null){
+          var cards = document.querySelectorAll('#pioneersGrid .pioneer-card');
+          var c = cards[parseInt(pioneerIdx, 10)];
+          if (c){
+            c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            c.style.transition = 'box-shadow .3s';
+            c.style.boxShadow = '0 0 0 4px rgba(251,191,36,.45),0 0 30px rgba(251,191,36,.45)';
+            setTimeout(function(){ c.style.boxShadow = ''; }, 2600);
+          }
+        }
+      }, 420);
+    });
+  }
+
+  renderChatEmpty();
 })();
 
 /* ============================================================
-   ====== Back to top ======
+   ====== Back to top & Init ======
    ============================================================ */
 (function(){
-  var btn = document.getElementById('backTop');
-  if (!btn) return;
-  window.addEventListener('scroll', function(){
-    btn.classList.toggle('show', window.scrollY > 320);
-  });
-  btn.addEventListener('click', function(){
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  var backTop = document.getElementById('backTop');
+  if (backTop){
+    window.addEventListener('scroll', function(){
+      if (window.scrollY > 300) backTop.classList.add('show');
+      else backTop.classList.remove('show');
+    });
+    backTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 })();
 
-/* ============================================================
-   ====== Init ======
-   ============================================================ */
-initEditables();
-router();
+document.addEventListener('DOMContentLoaded', function(){
+  initEditables();
+  router();
+  if (window.__isAdmin()) window.__setAdmin(true);
+  if ((location.hash || '').indexOf('#tree') === 0) window.__ensureTreeRendered();
+  document.querySelectorAll('[data-nav="tree"]').forEach(function(el){
+    el.addEventListener('click', function(){ setTimeout(function(){ window.__ensureTreeRendered(); }, 80); });
+  });
+});
 </script>
 </body>
 </html>
