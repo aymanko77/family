@@ -1539,7 +1539,33 @@
 
 <div class="nav-toast" id="navToast" role="status" aria-live="polite"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+/* ===== Firebase / Firestore connection ===== */
+(function(){
+  try {
+    if (!firebase.apps.length) {
+      firebase.initializeApp({
+        apiKey: "AIzaSyBrlz2FcytgOlvgYQTszjdnDlQZWJMZ-sI",
+        authDomain: "family-alboq.firebaseapp.com",
+        projectId: "family-alboq",
+        storageBucket: "family-alboq.firebasestorage.app",
+        messagingSenderId: "341300918251",
+        appId: "1:341300918251:web:be21935135b478704f0bae"
+      });
+    }
+    window.__db = firebase.firestore();
+    window.__firebaseReady = true;
+    window.__db.collection('site').doc('test').set({ok:true, at:Date.now()})
+      .then(function(){ console.log('Firebase connected'); })
+      .catch(function(e){ console.error('Firebase error', e); });
+  } catch(e) {
+    window.__firebaseReady = false;
+    console.error('Firebase initialization error', e);
+  }
+})();
+
 /* ============================================================
    ====== Storage Helpers ======
    ============================================================ */
@@ -2250,9 +2276,43 @@ window.GALLERY_URLS = [
   var feed = document.getElementById('newsFeed');
   if (!feed) return;
   function getPosts(){ return _lsGet('familyPosts_v1', []); }
-  function savePosts(a){ return _lsSet('familyPosts_v1', a); }
+  function savePosts(a){
+    var saved = _lsSet('familyPosts_v1', a);
+    if (window.__db) {
+      var col = window.__db.collection('familyPosts');
+      col.get().then(function(snapshot){
+        var batch = window.__db.batch();
+        var keep = {};
+        (a || []).forEach(function(post){
+          if (!post || !post.id) return;
+          keep[post.id] = true;
+          batch.set(col.doc(String(post.id)), post);
+        });
+        snapshot.forEach(function(doc){
+          if (!keep[doc.id]) batch.delete(doc.ref);
+        });
+        return batch.commit();
+      }).catch(function(e){ console.error('Firestore posts save error', e); });
+    }
+    return saved;
+  }
   function getLiked(){ return _lsGet('familyLikedPosts_v1', []); }
   function saveLiked(a){ return _lsSet('familyLikedPosts_v1', a); }
+
+  /* Keep every visitor's news feed synchronized in real time. */
+  if (window.__db) {
+    window.__db.collection('familyPosts').onSnapshot(function(snapshot){
+      var cloudPosts = [];
+      snapshot.forEach(function(doc){
+        var post = doc.data() || {};
+        if (!post.id) post.id = doc.id;
+        cloudPosts.push(post);
+      });
+      cloudPosts.sort(function(a,b){ return (b.timestamp || 0) - (a.timestamp || 0); });
+      _lsSet('familyPosts_v1', cloudPosts);
+      render();
+    }, function(e){ console.error('Firestore posts sync error', e); });
+  }
 
   function getCommenterName(){
     var n = _lsGet('familyCommenterName', null);
