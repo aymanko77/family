@@ -1485,7 +1485,7 @@
     <input type="text" id="photoUrlInput" placeholder="https://..." />
     <div class="modal-hint">أو ارفع صورة من جهازك (سيتم ضغطها تلقائيًا):</div>
     <label for="photoFileInput">رفع صورة</label>
-    <input type="file" id="photoFileInput" accept="image/*" />
+    <input type="file" id="photoFileInput" accept="image/jpeg,image/png,image/webp" />
     <div class="modal-actions">
       <button type="button" class="cancel" id="photoModalCancel">إلغاء</button>
       <button type="button" class="primary" id="photoModalSave">إضافة</button>
@@ -1499,7 +1499,7 @@
     <label for="postTextInput">نص المنشور</label>
     <textarea id="postTextInput" placeholder="اكتب نص المنشور هنا..."></textarea>
     <label for="postImageInput">صورة (اختياري)</label>
-    <input type="file" id="postImageInput" accept="image/*" />
+    <input type="file" id="postImageInput" accept="image/jpeg,image/png,image/webp" />
     <div class="modal-hint">يمكنك نشر نص فقط، أو نص مع صورة.</div>
     <div class="modal-actions">
       <button type="button" class="cancel" id="postModalCancel">إلغاء</button>
@@ -1540,7 +1540,6 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 <script>
 /* ===== Firebase / Firestore connection ===== */
 (function(){
@@ -1556,7 +1555,6 @@
       });
     }
     window.__db = firebase.firestore();
-    window.__storage = firebase.storage();
     window.__firebaseReady = true;
     console.log('Firebase initialized');
   } catch(e) {
@@ -2118,40 +2116,44 @@ document.querySelectorAll('[data-nav]').forEach(function(a){
    ============================================================ */
 function compressImageFile(file, cb){
   if (!file) return cb(null);
-  if (!/^image\\//i.test(file.type || '') || file.size > 20*1024*1024) return cb(null);
-  var reader = new FileReader();
-  reader.onerror = function(){ cb(null); };
-  reader.onload = function(e){
-    var source=e.target && e.target.result;
-    if(!source) return cb(null);
-    function draw(img){
-      try{
-        var iw=img.width||img.naturalWidth, ih=img.height||img.naturalHeight;
-        if(!iw||!ih) return cb(null);
-        var scale=Math.min(1,1600/iw), w=Math.max(1,Math.round(iw*scale)), h=Math.max(1,Math.round(ih*scale));
-        var canvas=document.createElement('canvas'); canvas.width=w; canvas.height=h;
-        var ctx=canvas.getContext('2d'); if(!ctx) return cb(null);
-        ctx.drawImage(img,0,0,w,h);
-        var out=canvas.toDataURL('image/jpeg',0.82);
-        cb(out && out!=='data:,' ? out : null);
-      }catch(err){console.error('Image processing failed',err);cb(null);}
-    }
-    if(window.createImageBitmap){
-      fetch(source).then(function(r){return r.blob();}).then(function(b){return createImageBitmap(b);})
-      .then(function(bitmap){draw(bitmap);if(bitmap.close)bitmap.close();})
-      .catch(function(){var img=new Image();img.onload=function(){draw(img);};img.onerror=function(){cb(null);};img.src=source;});
-    }else{var img=new Image();img.onload=function(){draw(img);};img.onerror=function(){cb(null);};img.src=source;}
-  };
-  reader.readAsDataURL(file);
+  if (file.size > 25 * 1024 * 1024) return cb(null);
+  var finished=false;
+  function done(value){if(finished)return;finished=true;cb(value);}
+  function renderImage(source){
+    try{
+      var iw=source.width||source.naturalWidth, ih=source.height||source.naturalHeight;
+      if(!iw||!ih) return done(null);
+      var scale=Math.min(1,1000/iw), canvas=document.createElement('canvas'), output='';
+      for(var pass=0;pass<6;pass++){
+        var w=Math.max(1,Math.round(iw*scale)), h=Math.max(1,Math.round(ih*scale));
+        canvas.width=w;canvas.height=h;
+        var ctx=canvas.getContext('2d');if(!ctx)return done(null);
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(source,0,0,w,h);
+        [0.72,0.62,0.52,0.42].some(function(q){output=canvas.toDataURL('image/jpeg',q);return output&&output.length<=650000;});
+        if(output&&output.length<=650000)break;
+        scale*=0.82;
+      }
+      if(source.close)source.close();
+      done(output&&output.indexOf('data:image/jpeg;base64,')===0&&output.length<=650000?output:null);
+    }catch(err){console.error('Image conversion failed:',err);done(null);}
+  }
+  if(window.createImageBitmap){
+    window.createImageBitmap(file).then(renderImage).catch(function(){
+      var reader=new FileReader();reader.onerror=function(){done(null);};
+      reader.onload=function(e){var img=new Image();img.onload=function(){renderImage(img);};img.onerror=function(){done(null);};img.src=e.target.result;};
+      reader.readAsDataURL(file);
+    });
+  }else{
+    var reader=new FileReader();reader.onerror=function(){done(null);};
+    reader.onload=function(e){var img=new Image();img.onload=function(){renderImage(img);};img.onerror=function(){done(null);};img.src=e.target.result;};
+    reader.readAsDataURL(file);
+  }
 }
-function uploadFamilyImage(dataUrl, folder){
-  if(!window.__storage) return Promise.reject(new Error('Firebase Storage غير مهيأ'));
-  var parts=String(dataUrl).split(','), mime=(parts[0].match(/data:([^;]+)/)||[])[1]||'image/jpeg';
-  var raw=atob(parts[1]||''), bytes=new Uint8Array(raw.length);
-  for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
-  var blob=new Blob([bytes],{type:mime}), ext=mime.indexOf('png')>=0?'png':'jpg';
-  var path=(folder||'family')+'/'+Date.now()+'_'+Math.random().toString(36).slice(2)+'.'+ext;
-  return window.__storage.ref().child(path).put(blob,{contentType:mime}).then(function(snap){return snap.ref.getDownloadURL();});
+/* No Firebase Storage dependency: the compressed JPEG is saved in its Firestore record. */
+function uploadFamilyImage(dataUrl){
+  if(typeof dataUrl!=='string'||dataUrl.indexOf('data:image/jpeg;base64,')!==0||dataUrl.length>650000)
+    return Promise.reject(new Error('الصورة غير صالحة أو أكبر من الحد المسموح'));
+  return Promise.resolve(dataUrl);
 }
 
 /* ============================================================
@@ -2188,20 +2190,17 @@ window.GALLERY_URLS = [
     return saved;
   }
   function getCustom(){ return _lsGet('familyCustomPhotos_v1', []); }
-  /* Upsert only: never delete other visitors' photos based on a stale local list. */
+  /* Save one new photo and wait for Firestore confirmation before closing the form. */
   function saveCustom(a){
-    var list = Array.isArray(a) ? a : [];
-    var saved = _lsSet('familyCustomPhotos_v1', list);
-    if (window.__db) {
-      var col = window.__db.collection('familyPhotos');
-      var batch = window.__db.batch();
-      list.forEach(function(c){
-        if (!c || !c.id || !c.src) return;
-        batch.set(col.doc(String(c.id)), c, {merge:true});
+    var list=Array.isArray(a)?a:[], photo=list[0];
+    if(!photo||!photo.id||!photo.src)return Promise.reject(new Error('بيانات الصورة غير مكتملة'));
+    if(window.__db){
+      return window.__db.collection('familyPhotos').doc(String(photo.id)).set(photo).then(function(){
+        _lsSet('familyCustomPhotos_v1',list);return true;
       });
-      batch.commit().catch(function(e){ console.error('Firestore photos save error',e); });
     }
-    return saved;
+    if(!_lsSet('familyCustomPhotos_v1',list))return Promise.reject(new Error('تعذر الحفظ على الجهاز'));
+    return Promise.resolve(true);
   }
   function deleteCustomPhoto(id){
     var next = getCustom().filter(function(c){ return c.id !== id; });
@@ -2320,15 +2319,11 @@ window.GALLERY_URLS = [
 
   window.__renderGallery = render;
   window.__addCustomPhoto = function(src){
-    if (typeof src !== 'string' || src.length > 850000) {
-      alert('حجم الصورة بعد الضغط كبير جدًا. اختر صورة أصغر.');
-      return false;
-    }
-    var custom = getCustom();
-    custom.unshift({ id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2,7), src: src, addedAt: Date.now() });
-    if (!saveCustom(custom)) return false;
-    render();
-    return true;
+    if(typeof src!=='string'||!src||(src.indexOf('data:image/')===0&&src.length>650000))
+      return Promise.reject(new Error('حجم الصورة كبير أو صيغة الصورة غير مدعومة'));
+    var custom=getCustom();
+    custom.unshift({id:'c_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),src:src,addedAt:Date.now()});
+    return saveCustom(custom).then(function(){render();return true;});
   };
   render();
 })();
@@ -2491,9 +2486,9 @@ window.GALLERY_URLS = [
               if(!doc.exists) throw new Error('المنشور غير موجود');
               var data=doc.data()||{}, voters=Array.isArray(data.likedBy)?data.likedBy.slice():[];
               var localLiked=getLiked().indexOf(post.id)!==-1;
-              var already=voters.indexOf(uid)!==-1 || (!Array.isArray(data.likedBy) && localLiked);
-              if(voters.indexOf(uid)!==-1) voters=voters.filter(function(x){return x!==uid;});
-              else if(!already) voters.push(uid);
+              var already=voters.indexOf(uid)!==-1 || localLiked;
+              if(already) voters=voters.filter(function(x){return x!==uid;});
+              else voters.push(uid);
               var nextCount=Math.max(0,(Number(data.likes)||0)+(already?-1:1));
               tx.update(ref,{likedBy:voters,likes:nextCount});
             });
@@ -2602,13 +2597,16 @@ window.GALLERY_URLS = [
     if (m) m.classList.add('open');
   };
   window.__addPost = function(text, image){
+    if(typeof image==='string'&&image.indexOf('data:image/')===0&&image.length>650000)return Promise.reject(new Error('الصورة أكبر من الحد المسموح'));
     var post={id:'p_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),author:'إدارة الصفحة',text:text||'',image:image||'',timestamp:Date.now(),likes:0,likedBy:[],comments:[]};
-    _lsSet('familyPosts_v1',[post].concat(getPosts()));render();
     if(window.__db){
-      return window.__db.collection('familyPosts').doc(String(post.id)).set(post).then(function(){return true;})
-        .catch(function(err){console.error('Post create failed',err);alert('تعذر حفظ المنشور على الخادم. تحقق من صلاحيات Firestore.');return false;});
+      return window.__db.collection('familyPosts').doc(String(post.id)).set(post).then(function(){
+        var list=getPosts().filter(function(x){return x.id!==post.id;});list.unshift(post);_lsSet('familyPosts_v1',list);render();return true;
+      }).catch(function(err){console.error('Post create failed',err);throw err;});
     }
-    return Promise.resolve(true);
+    var local=getPosts();local.unshift(post);
+    if(!_lsSet('familyPosts_v1',local))return Promise.reject(new Error('تعذر الحفظ على الجهاز'));
+    render();return Promise.resolve(true);
   };
   render();
 })();
@@ -2652,31 +2650,24 @@ window.GALLERY_URLS = [
   if (photoSave) photoSave.addEventListener('click', function(){
     if(photoSave.disabled)return;
     var url=(photoUrlInput.value||'').trim(),file=photoFileInput.files&&photoFileInput.files[0];
-    photoSave.disabled=true;photoSave.textContent='جارٍ الحفظ…';
+    function busy(on){photoSave.disabled=on;photoSave.textContent=on?'جارٍ الحفظ…':'إضافة';}
     function finish(src){
-      if(!src){alert('تعذر تجهيز الصورة. تأكد أنها صورة صالحة.');return;}
-      if(window.__addCustomPhoto(src)){
-        photoUrlInput.value='';photoFileInput.value='';closeModal(photoModal);
-      }else alert('تعذر حفظ الصورة. تحقق من الاتصال وصلاحيات قاعدة البيانات.');
+      if(!src){alert('تعذر قراءة الصورة. اختر JPG أو PNG أو WebP.');busy(false);return Promise.resolve(false);}
+      return window.__addCustomPhoto(src).then(function(){
+        photoUrlInput.value='';photoFileInput.value='';closeModal(photoModal);return true;
+      }).catch(function(err){console.error('Gallery save failed:',err);alert('لم يتم حفظ الصورة في Firestore. تحقق من اتصال الإنترنت وصلاحيات قاعدة البيانات.');return false;})
+        .finally(function(){busy(false);});
     }
-    if(file){
-      compressImageFile(file,function(dataUrl){
-        if(!dataUrl){alert('تعذر قراءة الصورة. جرّب صورة JPG أو PNG أو WebP.');photoSave.disabled=false;photoSave.textContent='إضافة';return;}
-        uploadFamilyImage(dataUrl,'familyPhotos').then(finish).catch(function(err){
-          console.error('Gallery upload failed',err);alert('فشل رفع الصورة إلى Firebase Storage. تأكد من تفعيل Storage وضبط قواعده.');
-        }).finally(function(){photoSave.disabled=false;photoSave.textContent='إضافة';});
-      });
-      return;
-    }
+    if(file){busy(true);compressImageFile(file,function(dataUrl){uploadFamilyImage(dataUrl).then(finish).catch(function(err){console.error(err);alert('تعذر تجهيز الصورة أو تجاوزت الحد المسموح.');busy(false);});});return;}
     if(url){
-      try{var parsed=new URL(url);if(parsed.protocol!=='https:'&&parsed.protocol!=='http:')throw new Error('bad url');}
-      catch(e){alert('أدخل رابط صورة صحيح يبدأ بـ https:// أو http://');photoSave.disabled=false;photoSave.textContent='إضافة';return;}
-      var probe=new Image();
-      probe.onload=function(){finish(url);photoSave.disabled=false;photoSave.textContent='إضافة';};
-      probe.onerror=function(){alert('الرابط لا يفتح صورة مباشرة. استخدم رابط صورة ينتهي بامتداد مناسب أو رابط مباشر للصورة.');photoSave.disabled=false;photoSave.textContent='إضافة';};
-      probe.src=url;return;
+      var parsed;try{parsed=new URL(url);if(parsed.protocol!=='https:'&&parsed.protocol!=='http:')throw new Error('bad URL');}
+      catch(e){alert('أدخل رابطًا صحيحًا يبدأ بـ https:// أو http://');return;}
+      busy(true);var probe=new Image();
+      probe.onload=function(){finish(parsed.href);};
+      probe.onerror=function(){alert('هذا ليس رابط صورة مباشرًا أو أن الصورة غير متاحة. استخدم رابط ملف الصورة نفسه، وليس رابط صفحة.');busy(false);};
+      probe.src=parsed.href;return;
     }
-    alert('أدخل رابط صورة أو اختر ملفًا.');photoSave.disabled=false;photoSave.textContent='إضافة';
+    alert('أدخل رابط صورة أو اختر ملفًا.');
   });
 
   var postCancel = document.getElementById('postModalCancel');
@@ -2699,9 +2690,9 @@ window.GALLERY_URLS = [
     }
     if(file){
       compressImageFile(file,function(dataUrl){
-        if(!dataUrl){alert('تعذر قراءة الصورة. جرّب صورة JPG أو PNG أو WebP.');postSave.disabled=false;postSave.textContent='نشر';return;}
-        uploadFamilyImage(dataUrl,'familyPosts').then(finish).catch(function(err){
-          console.error('Post image upload failed',err);alert('فشل رفع الصورة إلى Firebase Storage. تأكد من تفعيل Storage وضبط قواعده.');
+        if(!dataUrl){alert('تعذر قراءة الصورة. اختر JPG أو PNG أو WebP. بعض صيغ HEIC لا يدعمها المتصفح.');postSave.disabled=false;postSave.textContent='نشر';return;}
+        uploadFamilyImage(dataUrl).then(finish).catch(function(err){
+          console.error('Post image processing failed',err);alert('تعذر تجهيز الصورة أو تجاوزت الحد المسموح.');
           postSave.disabled=false;postSave.textContent='نشر';
         });
       });
